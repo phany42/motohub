@@ -1,11 +1,12 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
-import { Bike, Compass, LogOut, Menu, Search, User, X } from "lucide-react";
+import { Bike, Calculator, Compass, LogOut, Menu, Search, User, X } from "lucide-react";
 import { allBikes } from "../../data/bikes";
 import { useCart } from "../../context/CartContext";
 import { useAuth } from "../../context/AuthContext";
 import { useAlert } from "../../context/AlertContext";
 import { getCompareSlugs } from "../../utils/compareStorage";
+import { formatCurrency } from "../../utils/format";
 
 const primaryNav = [
   { label: "Home", to: "/" },
@@ -192,42 +193,74 @@ export default function SiteHeader() {
           </div>
         </nav>
 
-        <form onSubmit={handleSearchSubmit} className="relative ml-auto hidden w-[280px] lg:block 2xl:w-[320px]">
-          <div className="flex items-center gap-2 rounded-full border border-slate-200/15 bg-slate-900/80 px-3.5 py-1.5 text-sm">
+        <form onSubmit={handleSearchSubmit} className="relative ml-auto hidden w-[300px] lg:block 2xl:w-[350px]">
+          <div className="flex items-center gap-2 rounded-full border border-slate-200/15 bg-slate-900/80 px-3.5 py-1.5 text-sm focus-within:border-cyan-400/50">
             <Search className="h-4 w-4 text-cyan-100/70" />
             <input
               value={searchValue}
               onFocus={() => setSearchOpen(true)}
               onChange={(event) => setSearchValue(event.target.value)}
-              placeholder="Search bike or brand"
+              placeholder="Search bike, brand, engine..."
               className="w-full bg-transparent text-slate-100 outline-none placeholder:text-slate-400"
             />
+            {searchValue ? (
+              <button
+                type="button"
+                onClick={() => setSearchValue("")}
+                className="text-slate-400 hover:text-white"
+              >
+                <X className="h-3.5 w-3.5" />
+              </button>
+            ) : null}
           </div>
 
           {searchOpen && suggestions.length > 0 ? (
-            <div className="absolute left-0 top-[48px] z-20 w-full rounded-2xl border border-slate-200/10 bg-slate-950/95 p-2 shadow-xl">
-              {suggestions.map((bike) => (
-                <button
-                  key={bike.slug}
-                  type="button"
-                  onClick={() => {
-                    navigate(`/bike/${bike.brandSlug}/${bike.slug}`);
-                    setSearchValue("");
-                  }}
-                  className="bike-tap flex w-full items-center justify-between rounded-xl px-3 py-2 text-left hover:bg-slate-800/80"
-                >
-                  <div>
-                    <p className="text-sm text-slate-100">{bike.name}</p>
-                    <p className="text-xs text-slate-400">{bike.brand}</p>
-                  </div>
-                  <Compass className="h-4 w-4 text-cyan-200/70" />
-                </button>
-              ))}
+            <div className="absolute left-0 top-[48px] z-30 w-full rounded-2xl border border-slate-700/80 bg-slate-950/98 p-2 shadow-2xl backdrop-blur-xl">
+              <div className="flex items-center justify-between border-b border-slate-800 px-3 py-1.5 text-[10px] uppercase tracking-wider text-slate-400">
+                <span>Top Matches</span>
+                <span>{suggestions.length} results</span>
+              </div>
+              <div className="mt-1 space-y-1">
+                {suggestions.map((bike) => (
+                  <button
+                    key={bike.slug}
+                    type="button"
+                    onClick={() => {
+                      navigate(`/bike/${bike.brandSlug}/${bike.slug}`);
+                      setSearchValue("");
+                      setSearchOpen(false);
+                    }}
+                    className="bike-tap flex w-full items-center gap-3 rounded-xl p-2 text-left hover:bg-slate-900 transition"
+                  >
+                    <div className="h-10 w-14 flex-shrink-0 overflow-hidden rounded-lg border border-slate-800 bg-slate-900/80">
+                      <img src={bike.image} alt={bike.name} className="h-full w-full object-contain p-0.5" />
+                    </div>
+                    <div className="min-w-0 flex-1">
+                      <p className="truncate text-xs font-semibold text-white">{bike.name}</p>
+                      <p className="truncate text-[11px] text-slate-400">
+                        {bike.brand} • {bike.engineCc}cc • {bike.segmentName}
+                      </p>
+                    </div>
+                    <div className="flex-shrink-0 text-right">
+                      <p className="text-xs font-bold text-orange-300">{formatCurrency(bike.priceInr)}</p>
+                    </div>
+                  </button>
+                ))}
+              </div>
             </div>
           ) : null}
         </form>
 
         <div className="hidden items-center gap-1.5 lg:flex">
+          <button
+            type="button"
+            onClick={() => window.dispatchEvent(new CustomEvent("motohub:open-emi"))}
+            className="bike-tap flex items-center gap-1 rounded-full border border-orange-500/35 bg-orange-500/10 px-2.5 py-0.5 text-xs uppercase tracking-[0.08em] text-orange-200 transition hover:border-orange-500/60 hover:bg-orange-500/20 hover:text-white"
+            title="Open Interactive EMI & Loan Calculator"
+          >
+            <Calculator className="h-3 w-3 text-orange-400" />
+            EMI
+          </button>
           <MiniCounter label="Cart" to="/cart" value={cart.length} />
           <MiniCounter label="Saved" to="/saved" value={saved.length} />
           <MiniCounter label="Compare" to="/compare" value={compareCount} />

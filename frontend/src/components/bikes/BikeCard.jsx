@@ -118,7 +118,22 @@ export default function BikeCard({
           </div>
           <div className="text-right">
             <p className="text-lg font-bold text-orange-300">{formatCurrency(bike.priceInr)}</p>
-            <p className="text-xs text-slate-400">{bike.year} model</p>
+            <button
+              type="button"
+              onClick={(e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                window.dispatchEvent(
+                  new CustomEvent("motohub:open-emi", {
+                    detail: { price: bike.priceInr, name: bike.name },
+                  })
+                );
+              }}
+              className="mt-0.5 inline-flex items-center gap-1 rounded-md bg-orange-500/15 px-1.5 py-0.5 text-[10px] font-medium text-orange-300 transition hover:bg-orange-500/25 hover:text-orange-200"
+              title="Click to calculate exact EMI & loan terms"
+            >
+              EMI ~{formatCurrency(Math.round((bike.priceInr * 0.8 * (0.095 / 12) * Math.pow(1 + 0.095 / 12, 36)) / (Math.pow(1 + 0.095 / 12, 36) - 1)))}/mo
+            </button>
           </div>
         </div>
 

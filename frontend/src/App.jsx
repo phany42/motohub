@@ -1,9 +1,11 @@
-import React, { Suspense, lazy, useEffect } from "react";
+import React, { Suspense, lazy, useEffect, useState } from "react";
 import { Route, Routes, useLocation } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import SiteHeader from "./components/layout/SiteHeader";
 import SiteFooter from "./components/layout/SiteFooter";
 import RouteLoaderOverlay from "./components/animation/RouteLoaderOverlay";
+import QuickCompareDock from "./components/common/QuickCompareDock";
+import EmiCalculatorModal from "./components/common/EmiCalculatorModal";
 
 const Home = lazy(() => import("./pages/Home"));
 const BrandsList = lazy(() => import("./pages/BrandsList"));
@@ -24,10 +26,25 @@ const NotFound = lazy(() => import("./pages/NotFound"));
 
 export default function App() {
   const location = useLocation();
+  const [emiState, setEmiState] = useState({ open: false, price: 250000, name: "" });
 
   useEffect(() => {
     window.scrollTo({ top: 0, left: 0, behavior: "auto" });
   }, [location.pathname]);
+
+  useEffect(() => {
+    const handleOpenEmi = (event) => {
+      const detail = event?.detail || {};
+      setEmiState({
+        open: true,
+        price: detail.price || 250000,
+        name: detail.name || "",
+      });
+    };
+
+    window.addEventListener("motohub:open-emi", handleOpenEmi);
+    return () => window.removeEventListener("motohub:open-emi", handleOpenEmi);
+  }, []);
 
   return (
     <div className="site-shell min-h-screen">
@@ -65,7 +82,20 @@ export default function App() {
           </AnimatePresence>
         </Suspense>
       </main>
+
+      {/* Floating comparison dock */}
+      <QuickCompareDock />
+
+      {/* Global Interactive EMI Calculator */}
+      <EmiCalculatorModal
+        open={emiState.open}
+        onClose={() => setEmiState((s) => ({ ...s, open: false }))}
+        defaultPrice={emiState.price}
+        bikeName={emiState.name}
+      />
+
       <SiteFooter />
     </div>
   );
 }
+

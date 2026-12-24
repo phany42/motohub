@@ -1,4 +1,21 @@
-﻿const articleImage = (seed) => `https://picsum.photos/seed/motohub-news-${seed}/900/560`;
+const articlePhotos = {
+  "urban-adv": "https://images.unsplash.com/photo-1558981420-87aa9dad1c89?auto=format&fit=crop&w=900&q=80",
+  "track-school": "https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?auto=format&fit=crop&w=900&q=80",
+  middleweight: "https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=900&q=80",
+  "ev-network": "https://images.unsplash.com/photo-1558980394-4c7c9299fe96?auto=format&fit=crop&w=900&q=80",
+  "gear-standard": "https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=900&q=80",
+  "touring-demand": "https://images.unsplash.com/photo-1515777315835-281b94c9589f?auto=format&fit=crop&w=900&q=80",
+  community: "https://images.unsplash.com/photo-1558981285-6f0c94958bb6?auto=format&fit=crop&w=900&q=80",
+  "smart-helmet": "https://images.unsplash.com/photo-1558980394-4c7c9299fe96?auto=format&fit=crop&w=900&q=80",
+  winter: "https://images.unsplash.com/photo-1558980664-3a031cf67ea8?auto=format&fit=crop&w=900&q=80",
+  "used-market": "https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=900&q=80",
+  "route-app": "https://images.unsplash.com/photo-1515777315835-281b94c9589f?auto=format&fit=crop&w=900&q=80",
+  "lane-discipline": "https://images.unsplash.com/photo-1547549082-6bc09f2049ae?auto=format&fit=crop&w=900&q=80",
+};
+
+const articleImage = (seed) =>
+  articlePhotos[seed] ||
+  "https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=900&q=80";
 
 export const editorialNews = [
   {

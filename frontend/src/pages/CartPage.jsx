@@ -1,4 +1,4 @@
-﻿import React from "react";
+import React from "react";
 import { Link } from "react-router-dom";
 import { Trash2 } from "lucide-react";
 import PageHero from "../components/common/PageHero";
@@ -8,6 +8,7 @@ import SmartImage from "../components/common/SmartImage";
 import { useCart } from "../context/CartContext";
 import { useAlert } from "../context/AlertContext";
 import { formatCurrency } from "../utils/format";
+import { HERO_IMAGES } from "../utils/imagePool";
 
 export default function CartPage() {
   const { cart, cartTotal, removeFromCart, saveForLater, clearCart } = useCart();
@@ -23,7 +24,7 @@ export default function CartPage() {
         badge="Checkout Bay"
         title="Your Bike Cart"
         subtitle="Track shortlisted motorcycles and estimated ownership outflow in one view."
-        image="https://picsum.photos/seed/motohub-cart-hero/1500/680"
+        image={HERO_IMAGES.cart}
       >
         <div className="flex flex-wrap items-center gap-3 text-sm">
           <span className="rounded-full border border-cyan-300/35 bg-cyan-400/10 px-3 py-1 text-cyan-100">

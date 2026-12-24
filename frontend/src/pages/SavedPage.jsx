@@ -1,4 +1,4 @@
-﻿import React from "react";
+import React from "react";
 import { Link } from "react-router-dom";
 import { HeartCrack } from "lucide-react";
 import PageHero from "../components/common/PageHero";
@@ -8,6 +8,7 @@ import SmartImage from "../components/common/SmartImage";
 import { useCart } from "../context/CartContext";
 import { useAlert } from "../context/AlertContext";
 import { formatCurrency } from "../utils/format";
+import { HERO_IMAGES } from "../utils/imagePool";
 
 export default function SavedPage() {
   const { saved, moveSavedToCart, removeFromSaved, clearSaved } = useCart();
@@ -19,7 +20,7 @@ export default function SavedPage() {
         badge="Saved Vault"
         title="Saved for Later"
         subtitle="Hold bikes while you evaluate specs, price trends, and route readiness."
-        image="https://picsum.photos/seed/motohub-saved-hero/1500/680"
+        image={HERO_IMAGES.saved}
       >
         <div className="flex flex-wrap items-center gap-3 text-sm">
           <span className="rounded-full border border-rose-300/35 bg-rose-400/10 px-3 py-1 text-rose-100">

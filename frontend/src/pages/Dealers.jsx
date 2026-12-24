@@ -1,4 +1,4 @@
-﻿import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { Clock3, PhoneCall, RefreshCw } from "lucide-react";
 import PageHero from "../components/common/PageHero";
 import SectionHeader from "../components/common/SectionHeader";
@@ -7,6 +7,7 @@ import BikeGearLoader from "../components/animation/BikeGearLoader";
 import { useAlert } from "../context/AlertContext";
 import { dealerCities } from "../data/dealers";
 import { getContent, getLiveDealers } from "../services/apiClient";
+import { HERO_IMAGES } from "../utils/imagePool";
 
 function normalizeDealer(item) {
   return {
@@ -84,7 +85,7 @@ export default function Dealers() {
         badge="Dealer Network"
         title="Find Nearby Dealers"
         subtitle="Search real OSM dealer data or switch to CMS managed outlets."
-        image="https://picsum.photos/seed/motohub-dealers-hero/1500/680"
+        image={HERO_IMAGES.dealers}
       >
         <div className="grid gap-3 md:grid-cols-[1.2fr_0.8fr]">
           <input

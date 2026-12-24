@@ -4,6 +4,7 @@ import PageHero from "../components/common/PageHero";
 import SectionHeader from "../components/common/SectionHeader";
 import SmartImage from "../components/common/SmartImage";
 import { allBikes } from "../data/bikes";
+import { HERO_IMAGES } from "../utils/imagePool";
 
 const initialTasks = [
   { id: "task-1", label: "Engine oil check", done: true },
@@ -32,7 +33,7 @@ export default function Garage() {
         badge="Personal Workspace"
         title="Rider Garage"
         subtitle="Create a simple maintenance dashboard and prep checklist for your bike."
-        image="https://picsum.photos/seed/motohub-garage-hero/1500/680"
+        image={HERO_IMAGES.garage}
       />
 
       <section className="grid gap-6 xl:grid-cols-[0.95fr_1.05fr]">

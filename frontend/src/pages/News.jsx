@@ -1,4 +1,4 @@
-﻿import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { MessageSquare, RefreshCw } from "lucide-react";
 import PageHero from "../components/common/PageHero";
 import SectionHeader from "../components/common/SectionHeader";
@@ -9,6 +9,7 @@ import { useAlert } from "../context/AlertContext";
 import { getContent, getLiveNews } from "../services/apiClient";
 import { editorialNews, newsCategories } from "../data/news";
 import { formatDate } from "../utils/format";
+import { HERO_IMAGES } from "../utils/imagePool";
 
 const PAGE_SIZE = 6;
 
@@ -22,7 +23,9 @@ function normalizeNewsItem(item) {
     readTime: item.readTime || "4 min",
     source: item.source || "MotoHub",
     url: item.url || "",
-    image: item.image || "https://picsum.photos/seed/motohub-news-fallback/900/560",
+    image: (item.image && !item.image.includes("picsum.photos"))
+      ? item.image
+      : "https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=900&q=80",
   };
 }
 
@@ -109,7 +112,7 @@ export default function News() {
         badge="Editorial Desk"
         title="MotoHub News"
         subtitle="Live motorcycle news stream plus CMS-curated content from the admin console."
-        image="https://picsum.photos/seed/motohub-news-hero/1500/680"
+        image={HERO_IMAGES.news}
       >
         <div className="grid gap-3 md:grid-cols-[1.2fr_0.8fr]">
           <input

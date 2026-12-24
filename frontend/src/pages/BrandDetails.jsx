@@ -1,4 +1,4 @@
-﻿import React, { useMemo, useState } from "react";
+import React, { useMemo, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { BarChart3, Filter } from "lucide-react";
 import PageHero from "../components/common/PageHero";
@@ -7,6 +7,7 @@ import BikeCard from "../components/bikes/BikeCard";
 import EmptyState from "../components/common/EmptyState";
 import { getBrandBySlug, getBrandBikes } from "../data/bikes";
 import { formatCurrency } from "../utils/format";
+import { HERO_IMAGES } from "../utils/imagePool";
 
 export default function BrandDetails() {
   const { brandSlug } = useParams();
@@ -63,11 +64,27 @@ export default function BrandDetails() {
     <div className="space-y-10">
       <PageHero
         compact
-        badge={`${brand.country} since ${brand.founded}`}
+        badge={`${brand.country} • Since ${brand.founded}`}
         title={brand.name}
         subtitle={brand.description}
-        image={brand.logoImage || brand.heroImage}
+        image={HERO_IMAGES.dealers}
       >
+        <div className="mb-5 flex items-center gap-4">
+          {brand.logoImage && (
+            <div className="flex h-16 w-36 items-center justify-center rounded-2xl border border-slate-700/60 bg-slate-950/80 p-2.5 backdrop-blur-md shadow-lg">
+              <img
+                src={brand.logoImage}
+                alt={`${brand.name} official logo`}
+                className="h-full w-auto max-w-full object-contain"
+              />
+            </div>
+          )}
+          <div>
+            <p className="text-sm font-bold uppercase tracking-wider text-cyan-300">{brand.tagline}</p>
+            <p className="text-xs text-slate-400">Official Manufacturer Dossier</p>
+          </div>
+        </div>
+
         <div className="grid gap-3 sm:grid-cols-3">
           <div className="rounded-2xl border border-slate-200/10 bg-slate-950/55 p-3">
             <p className="text-xs uppercase tracking-[0.12em] text-cyan-200/70">Models</p>

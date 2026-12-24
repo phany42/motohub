@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import { CircleDollarSign, Gauge, Heart, ShoppingCart, Shuffle } from "lucide-react";
+import { CircleDollarSign, Gauge, Heart, Share2, ShoppingCart, Shuffle } from "lucide-react";
 import EmptyState from "../components/common/EmptyState";
 import SectionHeader from "../components/common/SectionHeader";
 import BikeCard from "../components/bikes/BikeCard";
@@ -246,6 +246,19 @@ export default function BikeDetails() {
 
   const related = getRelatedBikes(bike, 4);
 
+  const handleShare = async () => {
+    try {
+      if (navigator.clipboard) {
+        await navigator.clipboard.writeText(window.location.href);
+        showAlert("Bike spec link copied to clipboard!", "success");
+      } else {
+        showAlert("Link: " + window.location.href, "info");
+      }
+    } catch {
+      showAlert("Unable to copy link", "error");
+    }
+  };
+
   return (
     <div className="space-y-10">
       <section className="overflow-hidden rounded-[2rem] border border-slate-200/10 bg-slate-900/70">
@@ -288,6 +301,12 @@ export default function BikeDetails() {
               <span className="rounded-full border border-emerald-300/35 bg-emerald-400/10 px-3 py-1 text-xs uppercase tracking-[0.12em] text-emerald-100">
                 Rating {bike.rating}
               </span>
+              {activeColor ? (
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-slate-700 bg-slate-900/80 px-2.5 py-1 text-xs text-slate-200">
+                  <span className="h-2.5 w-2.5 rounded-full" style={colorStyle(activeColor)} />
+                  {activeColor.name}
+                </span>
+              ) : null}
             </div>
 
             <div className="rounded-2xl border border-slate-200/10 bg-slate-950/50 p-4">
@@ -340,12 +359,22 @@ export default function BikeDetails() {
               </button>
             </div>
 
-            <Link
-              to={`/brands/${brand.slug}`}
-              className="inline-flex rounded-xl border border-slate-200/20 px-4 py-2 text-sm text-slate-100"
-            >
-              Back to {brand.name}
-            </Link>
+            <div className="flex flex-wrap items-center gap-2">
+              <Link
+                to={`/brands/${brand.slug}`}
+                className="inline-flex rounded-xl border border-slate-200/20 px-4 py-2 text-sm text-slate-100 hover:border-slate-200/40"
+              >
+                Back to {brand.name}
+              </Link>
+              <button
+                type="button"
+                onClick={handleShare}
+                className="bike-tap inline-flex items-center gap-1.5 rounded-xl border border-slate-200/20 bg-slate-900/60 px-4 py-2 text-sm text-slate-200 hover:border-cyan-400/40 hover:text-cyan-200"
+              >
+                <Share2 className="h-4 w-4 text-cyan-300" />
+                Share
+              </button>
+            </div>
           </div>
         </div>
       </section>
@@ -408,12 +437,66 @@ export default function BikeDetails() {
               <div className="border-t border-slate-200/10 pt-3">
                 <div className="flex items-center justify-between">
                   <span className="inline-flex items-center gap-1 text-sm font-semibold text-orange-100">
-                    <CircleDollarSign className="h-4 w-4" />
+                    <CircleDollarSign className="h-4 w-4 text-orange-400" />
                     On-road estimate
                   </span>
-                  <span className="text-lg font-bold text-orange-200">{formatCurrency(onRoadQuote.onRoadInr)}</span>
+                  <span className="text-xl font-bold text-orange-300">{formatCurrency(onRoadQuote.onRoadInr)}</span>
                 </div>
               </div>
+
+              {onRoadQuote.onRoadInr > 0 ? (
+                <div className="mt-3 space-y-1.5 pt-1">
+                  <div className="flex h-2 w-full overflow-hidden rounded-full bg-slate-800">
+                    <div
+                      className="bg-orange-400 transition-all duration-300"
+                      style={{ width: `${Math.round((onRoadQuote.exShowroomInr / onRoadQuote.onRoadInr) * 100)}%` }}
+                      title={`Ex-showroom: ${Math.round((onRoadQuote.exShowroomInr / onRoadQuote.onRoadInr) * 100)}%`}
+                    />
+                    <div
+                      className="bg-cyan-400 transition-all duration-300"
+                      style={{ width: `${Math.round(((onRoadQuote.charges?.rtoInr || 0) / onRoadQuote.onRoadInr) * 100)}%` }}
+                      title={`RTO: ${Math.round(((onRoadQuote.charges?.rtoInr || 0) / onRoadQuote.onRoadInr) * 100)}%`}
+                    />
+                    <div
+                      className="bg-emerald-400 transition-all duration-300"
+                      style={{ width: `${Math.round(((onRoadQuote.charges?.insuranceInr || 0) / onRoadQuote.onRoadInr) * 100)}%` }}
+                      title={`Insurance: ${Math.round(((onRoadQuote.charges?.insuranceInr || 0) / onRoadQuote.onRoadInr) * 100)}%`}
+                    />
+                    <div
+                      className="bg-purple-400 transition-all duration-300"
+                      style={{
+                        width: `${Math.max(
+                          2,
+                          100 -
+                            Math.round((onRoadQuote.exShowroomInr / onRoadQuote.onRoadInr) * 100) -
+                            Math.round(((onRoadQuote.charges?.rtoInr || 0) / onRoadQuote.onRoadInr) * 100) -
+                            Math.round(((onRoadQuote.charges?.insuranceInr || 0) / onRoadQuote.onRoadInr) * 100)
+                        )}%`,
+                      }}
+                      title="Other charges & fees"
+                    />
+                  </div>
+                  <div className="flex flex-wrap items-center justify-between gap-1 text-[10px] text-slate-400 pt-1">
+                    <span className="flex items-center gap-1">
+                      <span className="h-1.5 w-1.5 rounded-full bg-orange-400" />
+                      Ex-showroom ({Math.round((onRoadQuote.exShowroomInr / onRoadQuote.onRoadInr) * 100)}%)
+                    </span>
+                    <span className="flex items-center gap-1">
+                      <span className="h-1.5 w-1.5 rounded-full bg-cyan-400" />
+                      RTO
+                    </span>
+                    <span className="flex items-center gap-1">
+                      <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                      Insurance
+                    </span>
+                    <span className="flex items-center gap-1">
+                      <span className="h-1.5 w-1.5 rounded-full bg-purple-400" />
+                      Fees
+                    </span>
+                  </div>
+                </div>
+              ) : null}
+
               <p className="text-[11px] text-slate-400">
                 Includes financing-ready charges for {onRoadQuote.city?.name || "selected city"}.
               </p>
@@ -476,8 +559,13 @@ export default function BikeDetails() {
                 className="mt-1 w-full rounded-lg border border-slate-200/15 bg-slate-950/70 px-3 py-2 text-sm text-slate-100 outline-none"
               />
             </label>
-            <label className="text-xs uppercase tracking-[0.08em] text-slate-400 sm:col-span-2">
-              Loan tenure (months)
+            <div className="text-xs uppercase tracking-[0.08em] text-slate-400 sm:col-span-2">
+              <div className="flex items-center justify-between">
+                <span>Loan tenure</span>
+                <span className="font-semibold text-cyan-200">
+                  {tenureMonths} months ({(tenureMonths / 12).toFixed(1)} yrs)
+                </span>
+              </div>
               <input
                 type="range"
                 min={12}
@@ -485,10 +573,25 @@ export default function BikeDetails() {
                 step={6}
                 value={tenureMonths}
                 onChange={(event) => setTenureMonths(Number(event.target.value))}
-                className="mt-2 w-full"
+                className="mt-2 w-full accent-cyan-400"
               />
-              <span className="text-cyan-100">{tenureMonths} months</span>
-            </label>
+              <div className="mt-2 flex flex-wrap items-center gap-1.5">
+                {[12, 24, 36, 48, 60, 72].map((months) => (
+                  <button
+                    key={months}
+                    type="button"
+                    onClick={() => setTenureMonths(months)}
+                    className={`bike-tap rounded-lg px-2.5 py-1 text-xs font-semibold transition ${
+                      tenureMonths === months
+                        ? "bg-cyan-400 text-slate-950 shadow-sm"
+                        : "border border-slate-700/60 bg-slate-900/60 text-slate-300 hover:border-slate-500"
+                    }`}
+                  >
+                    {months}m
+                  </button>
+                ))}
+              </div>
+            </div>
           </div>
 
           {ownershipQuote ? (

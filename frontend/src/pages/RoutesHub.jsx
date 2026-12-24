@@ -1,8 +1,9 @@
-﻿import React, { useMemo, useState } from "react";
+import React, { useMemo, useState } from "react";
 import PageHero from "../components/common/PageHero";
 import SectionHeader from "../components/common/SectionHeader";
 import EmptyState from "../components/common/EmptyState";
 import { difficultyBands, routes } from "../data/routes";
+import { HERO_IMAGES } from "../utils/imagePool";
 
 export default function RoutesHub() {
   const [difficulty, setDifficulty] = useState("All");
@@ -23,7 +24,7 @@ export default function RoutesHub() {
         badge="Route Atlas"
         title="Ride Route Planner"
         subtitle="Distance, terrain ratio, checkpoints, and season guidance for major touring corridors."
-        image="https://picsum.photos/seed/motohub-routes-hero/1500/680"
+        image={HERO_IMAGES.routes}
       >
         <div className="grid gap-3 md:grid-cols-[0.8fr_1.2fr]">
           <select
