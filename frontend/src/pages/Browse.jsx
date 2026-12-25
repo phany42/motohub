@@ -1,7 +1,9 @@
-import { useSearchParams } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import { bikes, brands, searchBikes, segments, sorters } from "../data/bikes";
 import { shortInr } from "../lib/format";
-import { BikeGrid, PageHead } from "../shell/bikes";
+import { PageHero } from "../heroes/PageHero";
+import { makePistons } from "../heroes/pistons";
+import { BikeGrid } from "../shell/bikes";
 import { Button, Chips, Empty, Field } from "../ui";
 
 const BUDGETS = [100000, 150000, 200000, 300000, 500000, 1000000];
@@ -10,6 +12,7 @@ const ENGINES = { small: ["Up to 160 cc", 0, 160], mid: ["161 to 400 cc", 161, 4
 export default function Browse() {
   // The address holds every filter, so a filtered list can be shared or bookmarked.
   const [params, setParams] = useSearchParams();
+  const go = useNavigate();
   const get = (key) => params.get(key) || "";
   const set = (key, value) => setParams((now) => {
     const next = new URLSearchParams(now);
@@ -30,7 +33,9 @@ export default function Browse() {
 
   return (
     <>
-      <PageHead title="Bikes sold in India">Ex-showroom prices, real mileage and full specs for {bikes.length} motorcycles and scooters.</PageHead>
+      <PageHero lines={["Bikes sold", "in India"]} lead={`Ex-showroom prices, real mileage and full specs for ${bikes.length} motorcycles and scooters.`} make={makePistons} data={new Set(list.map((bike) => bike.slug))} onHit={go}>
+        <p className="page-hero-note">One piston for each petrol engine, from least to most power. The ones that match your filters keep running.</p>
+      </PageHero>
       <section className="wrap filters" aria-label="Filters">
         <Chips label="Type" value={type} onChange={(value) => set("type", value)} options={[["", "All types"], ...Object.entries(segments).filter(([key]) => bikes.some((bike) => bike.segment === key))]} />
         <div className="filter-row">

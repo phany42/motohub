@@ -9,6 +9,8 @@ import { markViewed, setState, useStore } from "../lib/store";
 import { BikeGrid, BikePhoto, headline, PhotoCredit, useBikeActions } from "../shell/bikes";
 import { Costs } from "../shell/Costs";
 import { useToast } from "../shell/toast";
+import { flood } from "../heroes/flood";
+import { RevDial } from "../heroes/RevDial";
 import { Button, Empty } from "../ui";
 
 const unit = (value, suffix) => (value === undefined || value === null ? null : `${typeof value === "number" ? num(value) : value}${suffix}`);
@@ -38,7 +40,7 @@ function Paints({ bike, value, onChange }) {
     <div className="paint-pick">
       <p>{color.name}</p>
       <div className="paints" role="group" aria-label="Colours on sale">
-        {bike.colors.map((entry, index) => <button key={entry.name} type="button" aria-pressed={index === value} aria-label={entry.name} title={entry.name} style={{ "--swatch": entry.hex[0], "--swatch-2": entry.hex[1] || entry.hex[0] }} onClick={() => onChange(index)} />)}
+        {bike.colors.map((entry, index) => <button key={entry.name} type="button" aria-pressed={index === value} aria-label={entry.name} title={entry.name} style={{ "--swatch": entry.hex[0], "--swatch-2": entry.hex[1] || entry.hex[0] }} onClick={(event) => flood(event, () => onChange(index))} />)}
       </div>
     </div>
   );
@@ -68,6 +70,7 @@ function BikePage({ bike }) {
             <dl className="figures key-figures">{figures.map(([value, label]) => <div key={label}><dt>{label}</dt><dd>{num(value)}</dd></div>)}</dl>
           </div>
           <div className="stack bay-words" data-field="paint" data-two={color?.[1] ? "" : undefined} style={color?.[1] && { "--paint-2": color[1] }}>
+            <RevDial bike={bike} />
             <Link to={`/brands/${bike.brand}`} className="link">{bike.brandName}</Link>
             <h1>{bike.name}</h1>
             <div>

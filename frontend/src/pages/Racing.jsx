@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { api, useLive } from "../lib/api";
 import { dateRange, num } from "../lib/format";
-import { PageHead } from "../shell/bikes";
+import { StartGame } from "../heroes/StartGame";
 import { Button, Chips, Empty, Failed, Loading } from "../ui";
 
 const time = new Intl.DateTimeFormat("en-IN", { weekday: "short", day: "numeric", month: "short", hour: "numeric", minute: "2-digit", timeZone: "Asia/Kolkata" });
@@ -49,7 +49,7 @@ export default function Racing() {
   const leader = table.data?.riders[0]?.points || 1;
   return (
     <>
-      <PageHead title="Racing">The MotoGP season in Indian time, the championship table, and rider events near you.</PageHead>
+      <StartGame lines={["Racing"]} lead="The MotoGP season in Indian time, the championship table, and rider events near you." />
       {calendar.loading && <Loading>Fetching the calendar</Loading>}
       {calendar.error && <Failed error={calendar.error} retry={calendar.retry} />}
       {next && (
