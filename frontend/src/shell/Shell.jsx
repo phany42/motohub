@@ -3,7 +3,7 @@ import { Link, NavLink, useLocation } from "react-router-dom";
 import { Bookmark, Menu, Search, User, Volume2, VolumeX, X } from "lucide-react";
 import { catalogueDate } from "../data/bikes";
 import { setState, useStore } from "../lib/store";
-import { play } from "../lib/sounds";
+import { hush, play } from "../lib/sounds";
 import { Button } from "../ui";
 import { AccountDialog } from "./AccountDialog";
 import { SearchDialog } from "./SearchDialog";
@@ -36,15 +36,16 @@ export function Header() {
     return () => window.removeEventListener("keydown", keys);
   }, [panel]);
   const toggleSound = () => {
+    if (sound) hush();
     setState({ sound: !sound });
     play("on");
   };
 
   return (
-    <header className="head">
+    <header className="head" data-field="paint">
       <a className="skip" href="#main">Skip to content</a>
       <div className="wrap head-row">
-        <Link to="/" className="logo" aria-label="MotoHub home">Moto<b>Hub</b></Link>
+        <Link to="/" className="logo">MotoHub</Link>
         <nav aria-label="Main" className="nav">
           {NAV.map(([to, text]) => <NavLink key={to} to={to}>{text}</NavLink>)}
         </nav>
@@ -52,6 +53,7 @@ export function Header() {
           <Button kind="quiet" icon={Search} label="Search" onClick={() => setPanel("search")} />
           <Link to="/saved" className="btn head-wide" data-kind="quiet" data-icon="" aria-label={`Saved bikes, ${saved}`} title="Saved bikes"><Bookmark aria-hidden="true" />{saved > 0 && <span className="count">{saved}</span>}</Link>
           <Button kind="quiet" icon={User} label={user ? `Account, ${user.name}` : "Sign in"} onClick={() => setPanel("account")} />
+          <Button kind="quiet" icon={sound ? Volume2 : VolumeX} label={sound ? "Mute sounds" : "Turn sounds on"} onClick={toggleSound} />
           <span ref={menuButton}><Button kind="quiet" icon={panel === "menu" ? X : Menu} label={panel === "menu" ? "Close menu" : "Open menu"} aria-expanded={panel === "menu"} aria-controls="menu" onClick={() => setPanel(panel === "menu" ? null : "menu")} /></span>
         </div>
       </div>
@@ -61,7 +63,6 @@ export function Header() {
           <nav id="menu" aria-label="All pages" className="menu">
             <ul className="menu-main">{NAV.map(([to, text]) => <li key={to}><NavLink to={to}>{text}</NavLink></li>)}</ul>
             <ul>{MORE.map(([to, text]) => <li key={to}><NavLink to={to}>{text}</NavLink></li>)}</ul>
-            <Button icon={sound ? Volume2 : VolumeX} aria-pressed={sound} onClick={toggleSound}>{sound ? "Sounds are on" : "Sounds are off"}</Button>
           </nav>
         </>
       )}
@@ -74,10 +75,10 @@ export function Header() {
 export function Footer() {
   const checked = new Intl.DateTimeFormat("en-IN", { dateStyle: "long" }).format(new Date(catalogueDate));
   return (
-    <footer className="foot">
+    <footer className="foot" data-field="ink">
       <div className="wrap foot-grid">
         <div className="stack">
-          <span className="logo">Moto<b>Hub</b></span>
+          <span className="logo">MotoHub</span>
           <p className="muted small">Prices are ex-showroom and were checked on {checked}. They differ by city and change often, so confirm with a dealer before you pay.</p>
         </div>
         <ul>{NAV.map(([to, text]) => <li key={to}><Link to={to}>{text}</Link></li>)}</ul>

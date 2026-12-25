@@ -4,7 +4,7 @@ import { fetchJson, useLive } from "../lib/api";
 import { num } from "../lib/format";
 import { PageHead } from "../shell/bikes";
 import { WikiText } from "../shell/WikiText";
-import { Button, Chips, Dialog, Empty, Failed, Field, Loading } from "../ui";
+import { Button, Chips, Dialog, Empty, Failed, Field, Loading, Plate } from "../ui";
 
 const STEP = 48;
 
@@ -19,8 +19,7 @@ const originalUrl = (path) => `https://upload.wikimedia.org/wikipedia/commons/${
 function ModelPhoto({ model, width, ...rest }) {
   // Small originals have no larger thumbnail, so fall back to the original file.
   const [tries, setTries] = useState(0);
-  if (tries > 1) return <span className="photo-missing muted small">Photo did not load</span>;
-  return <img src={tries ? originalUrl(model.photo) : photoUrl(model.photo, width)} alt={model.name} crossOrigin="anonymous" decoding="async" onError={() => setTries(tries + 1)} {...rest} />;
+  return <Plate src={tries ? originalUrl(model.photo) : photoUrl(model.photo, width)} alt={model.name} width={width} note="Photo did not load" crossOrigin="anonymous" onError={() => tries === 0 && (setTries(1), true)} {...rest} />;
 }
 
 export default function Library() {
@@ -70,9 +69,9 @@ export default function Library() {
         {file.loading && <Loading>Opening the library</Loading>}
         {file.error && <Failed error={file.error} retry={file.retry} />}
         {file.data && !found.length && <Empty title="No match" action={<Button kind="main" onClick={() => set({ q: "", maker: "" })}>Clear search</Button>}>Wikidata has no photo of that model, or spells it differently. Try the maker’s name on its own.</Empty>}
-        <ul className="models">
+        <ul className="models cascade">
           {found.slice(0, count).map((model) => (
-            <li key={model.id}><button type="button" onClick={() => setOpen(model)}><span className="model-photo"><ModelPhoto model={model} width={330} loading="lazy" /></span><strong>{model.name}</strong><span className="muted small">{[model.maker, model.year || null].filter(Boolean).join(", ")}</span></button></li>
+            <li key={model.id}><button type="button" onClick={() => setOpen(model)}><ModelPhoto model={model} width={330} /><strong>{model.name}</strong><span className="muted small">{[model.maker, model.year || null].filter(Boolean).join(", ")}</span></button></li>
           ))}
         </ul>
         {found.length > count && <div className="more"><Button onClick={() => setCount(count + STEP)}>Show {Math.min(STEP, found.length - count)} more</Button></div>}
@@ -80,7 +79,7 @@ export default function Library() {
       <Dialog open={Boolean(open)} onClose={() => setOpen(null)} title={open?.name || ""} width="46rem">
         {open && (
           <>
-            <span className="model-photo model-large"><ModelPhoto model={open} width={960} /></span>
+            <ModelPhoto key={open.id} model={open} width={960} fit="contain" />
             <p className="small muted"><a href={`https://commons.wikimedia.org/wiki/File:${encodeURIComponent(open.photo.slice(3))}`} target="_blank" rel="noreferrer">Photographer and licence on Wikimedia Commons</a></p>
             {open.wiki ? <WikiText title={open.wiki} /> : <p>{[open.maker && `Made by ${open.maker}.`, open.year && `First recorded in ${open.year}.`, "It has no English Wikipedia article yet."].filter(Boolean).join(" ")}</p>}
           </>

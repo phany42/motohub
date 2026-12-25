@@ -1,7 +1,8 @@
 import {
-  BoxGeometry, BufferAttribute, BufferGeometry, CapsuleGeometry, CatmullRomCurve3, CylinderGeometry, ExtrudeGeometry, Group,
+  Box3, BoxGeometry, BufferAttribute, BufferGeometry, CapsuleGeometry, CatmullRomCurve3, Color, CylinderGeometry, DoubleSide, ExtrudeGeometry, Group,
   LatheGeometry, Mesh, MeshPhysicalMaterial, MeshStandardMaterial, Path, Shape, SphereGeometry, TorusGeometry, TubeGeometry, Vector2, Vector3,
 } from "three";
+import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 
 // The site's own motorcycle, built from code so it costs no download. It is a generic
 // roadster, not a model of any bike on sale. One unit is about a metre, it faces +x and
@@ -11,37 +12,45 @@ const REAR = -0.7;
 const FRONT = 0.74;
 const quarter = Math.PI / 2;
 
+// A smooth value through a row of numbers, so bodies have no steps between sections.
+function through(values, at) {
+  const i = Math.min(values.length - 2, Math.floor(at));
+  const t = at - i;
+  const [a, b, c, d] = [values[Math.max(0, i - 1)], values[i], values[i + 1], values[Math.min(values.length - 1, i + 2)]];
+  return b + 0.5 * t * (c - a + t * (2 * a - 5 * b + 4 * c - d + t * (3 * (b - c) + d - a)));
+}
+
 // Skins a smooth body over ovals placed along x: [x, y, halfHeight, halfWidth, squareness].
-function loft(sections, around = 28) {
-  const curve = (index) => new CatmullRomCurve3(sections.map((s) => new Vector3(s[index[0]], s[index[1]], s[index[2]])), false, "centripetal");
-  const place = curve([0, 1, 2]);
-  const steps = (sections.length - 1) * 7;
+// A patch covers only part of it, from one angle to another and slightly proud: a stripe or a pad.
+function loft(sections, around = 28, patch = null) {
+  const last = sections.length - 1;
+  const [start, end, first, final, proud] = patch || [0, last, 0, Math.PI * 2, 0];
+  const steps = Math.round((end - start) * 8);
+  const column = [0, 1, 2, 3, 4].map((key) => sections.map((section) => section[key]));
+  const ring = patch ? around + 1 : around;
   const positions = [];
   const faces = [];
   for (let i = 0; i <= steps; i += 1) {
-    const t = i / steps;
-    const at = place.getPoint(t);
-    const span = Math.min(sections.length - 2, Math.floor(t * (sections.length - 1)));
-    const local = t * (sections.length - 1) - span;
-    const ease = local * local * (3 - 2 * local);
-    const mix = (key) => sections[span][key] + (sections[span + 1][key] - sections[span][key]) * ease;
-    const [height, width, square] = [mix(2), mix(3), mix(4)];
-    for (let j = 0; j < around; j += 1) {
-      const angle = (j / around) * Math.PI * 2;
+    const at = start + (i / steps) * (end - start);
+    const [x, y, height, width, square] = column.map((values) => through(values, at));
+    // A patch narrows to a point at both ends.
+    const middle = (first + final) / 2;
+    const taper = patch ? Math.sin((i / steps) * Math.PI) ** 0.45 : 1;
+    for (let j = 0; j < ring; j += 1) {
+      const angle = middle + (first + (j / around) * (final - first) - middle) * taper;
       const [c, s] = [Math.cos(angle), Math.sin(angle)];
       const power = 2 / square;
-      positions.push(at.x, at.y + Math.sign(s) * Math.abs(s) ** power * height, Math.sign(c) * Math.abs(c) ** power * width);
-      if (i < steps) {
-        const a = i * around + j;
-        const b = i * around + ((j + 1) % around);
-        faces.push(a, b, a + around, b, b + around, a + around);
+      positions.push(x, y + Math.sign(s) * Math.abs(s) ** power * (height + proud), Math.sign(c) * Math.abs(c) ** power * (width + proud));
+      if (i < steps && (!patch || j < around)) {
+        const a = i * ring + j;
+        const b = i * ring + ((j + 1) % ring);
+        faces.push(a, b, a + ring, b, b + ring, a + ring);
       }
     }
   }
-  for (const end of [0, steps]) {
+  for (const end of patch ? [] : [0, steps]) {
     const centre = positions.length / 3;
-    const at = place.getPoint(end / steps);
-    positions.push(at.x, at.y, 0);
+    positions.push(sections[end ? last : 0][0], sections[end ? last : 0][1], 0);
     for (let j = 0; j < around; j += 1) {
       const a = end * around + j;
       const b = end * around + ((j + 1) % around);
@@ -53,6 +62,56 @@ function loft(sections, around = 28) {
   geometry.setIndex(faces);
   geometry.computeVertexNormals();
   return geometry;
+}
+
+// A thin curved mudguard that follows a wheel: radius, arc, half width.
+function guard(radius, from, to, halfWidth) {
+  const [long, wide] = [36, 12];
+  const positions = [];
+  const faces = [];
+  for (let i = 0; i <= long; i += 1) {
+    const angle = from + (i / long) * (to - from);
+    const narrow = 1 - 0.35 * Math.abs((i / long) * 2 - 1) ** 6;
+    for (let j = 0; j <= wide; j += 1) {
+      const side = (j / wide) * 2 - 1;
+      const r = radius - 0.05 * Math.abs(side) ** 3;
+      positions.push(Math.cos(angle) * r, Math.sin(angle) * r, side * halfWidth * narrow);
+      if (i < long && j < wide) {
+        const a = i * (wide + 1) + j;
+        faces.push(a, a + wide + 1, a + 1, a + 1, a + wide + 1, a + wide + 2);
+      }
+    }
+  }
+  const geometry = new BufferGeometry();
+  geometry.setAttribute("position", new BufferAttribute(new Float32Array(positions), 3));
+  geometry.setIndex(faces);
+  geometry.computeVertexNormals();
+  return geometry;
+}
+
+// Joins every mesh that shares a material and moves together, so the whole bike takes a
+// few dozen draw calls instead of several hundred.
+function join(root) {
+  root.updateMatrixWorld(true);
+  const toRoot = root.matrixWorld.clone().invert();
+  const byMaterial = new Map();
+  const visit = (node) => {
+    [...node.children].forEach((child) => {
+      if (child.userData.turns) return join(child);
+      visit(child);
+      if (!child.isMesh) return undefined;
+      const geometry = child.geometry.index ? child.geometry.toNonIndexed() : child.geometry.clone();
+      Object.keys(geometry.attributes).forEach((name) => name !== "position" && name !== "normal" && geometry.deleteAttribute(name));
+      geometry.applyMatrix4(toRoot.clone().multiply(child.matrixWorld));
+      byMaterial.set(child.material, [...(byMaterial.get(child.material) || []), geometry]);
+      child.geometry.dispose();
+      child.removeFromParent();
+      return undefined;
+    });
+  };
+  visit(root);
+  root.children.filter((child) => !child.userData.turns).forEach((child) => child.removeFromParent());
+  byMaterial.forEach((list, material) => root.add(new Mesh(mergeGeometries(list), material)));
 }
 
 function plate(points, depth, holes = [], bevel = 0.008) {
@@ -81,7 +140,8 @@ export function makeBike(paintColor = "#fb923c") {
   const bike = new Group();
   const parts = [];
   const steel = (color, roughness, metalness = 0.95) => new MeshStandardMaterial({ color, roughness, metalness });
-  const paint = new MeshPhysicalMaterial({ color: paintColor, metalness: 0.25, roughness: 0.32, clearcoat: 1, clearcoatRoughness: 0.08 });
+  const paint = new MeshPhysicalMaterial({ color: paintColor, metalness: 0.25, roughness: 0.32, clearcoat: 1, clearcoatRoughness: 0.08, side: DoubleSide });
+  const trim = new MeshPhysicalMaterial({ color: "#f3f6fb", metalness: 0.1, roughness: 0.35, clearcoat: 1 });
   const rubber = steel("#14181f", 0.82, 0);
   const seat = steel("#1c2028", 0.62, 0);
   const frame = steel("#3a4558", 0.42, 0.75);
@@ -121,14 +181,18 @@ export function makeBike(paintColor = "#fb923c") {
     const holder = part(name, away);
     holder.position.set(x, AXLE, 0);
     const spin = new Group();
+    spin.userData.turns = true;
     holder.add(spin);
     const tread = [[0.215, -width * 0.8], [0.262, -width], [0.291, -width * 0.72], [0.307, -width * 0.3], [0.31, 0], [0.307, width * 0.3], [0.291, width * 0.72], [0.262, width], [0.215, width * 0.8]];
     add(spin, new LatheGeometry(tread.map(([r, z]) => new Vector2(r, z)), 64), rubber, [0, 0], [quarter]);
-    // Tread grooves catch the light and make the turning visible.
-    for (let i = 0; i < 28; i += 1) {
-      const angle = (i / 28) * Math.PI * 2;
-      const groove = add(spin, new BoxGeometry(0.006, 0.012, width * 1.05), dark, [Math.cos(angle) * 0.304, Math.sin(angle) * 0.304, (i % 2 ? 1 : -1) * width * 0.3], [0, 0, angle]);
-      groove.rotateX(i % 2 ? 0.5 : -0.5);
+    // Tread blocks catch the light and make the turning visible.
+    for (let i = 0; i < 40; i += 1) {
+      const angle = (i / 40) * Math.PI * 2;
+      for (const side of [-1, 1]) {
+        const block = add(spin, new BoxGeometry(0.007, 0.03, width * 0.62), rubber, [Math.cos(angle + side * 0.04) * 0.3035, Math.sin(angle + side * 0.04) * 0.3035, side * width * 0.42], [0, 0, angle + side * 0.04]);
+        block.rotateY(-side * 0.42);
+        block.rotateX(side * 0.35);
+      }
     }
     const rim = [[0.197, -width * 0.72], [0.224, -width * 0.8], [0.224, -width * 0.66], [0.205, -width * 0.5], [0.205, width * 0.5], [0.224, width * 0.66], [0.224, width * 0.8], [0.197, width * 0.72], [0.197, -width * 0.72]];
     add(spin, new LatheGeometry(rim.map(([r, z]) => new Vector2(r, z)), 56), alloy, [0, 0], [quarter]);
@@ -137,6 +201,10 @@ export function makeBike(paintColor = "#fb923c") {
       add(spin, spoke, dark, [0, 0], [0, 0, (i / 5) * Math.PI * 2]);
     }
     add(spin, new CylinderGeometry(0.042, 0.042, width * 1.5, 24), alloy, [0, 0], [quarter]);
+    add(spin, new CylinderGeometry(0.02, 0.02, width * 1.9, 20), chrome, [0, 0], [quarter]);
+    // A thin painted line around each rim.
+    for (const side of [-1, 1]) add(spin, new TorusGeometry(0.2175, 0.0026, 6, 64), paint, [0, 0, side * width * 0.8]);
+    rod(spin, [0.197, 0, 0], [0.172, 0, width * 0.3], 0.0045, dark);
     return { holder, spin };
   };
 
@@ -178,8 +246,16 @@ export function makeBike(paintColor = "#fb923c") {
     bolt(fork, FRONT, AXLE, z * 0.13, 0.018);
   }
   for (const [x, y] of [[0.555, 0.71], [0.463, 0.912]]) add(fork, new BoxGeometry(0.065, 0.026, 0.25), alloy, [x, y], [0, 0, 0.43 + quarter - quarter]);
-  const guard = new TorusGeometry(0.335, 0.046, 8, 28, 1.55);
-  add(fork, guard, paint, [FRONT, AXLE], [0, 0, 0.75]).scale.z = 1.45;
+  const nose = add(fork, guard(0.352, 0.5, 2.62, 0.082), paint, [FRONT, AXLE]);
+  nose.name = "Front mudguard";
+  for (const z of sides) {
+    rod(fork, [FRONT + Math.cos(0.72) * 0.31, AXLE + Math.sin(0.72) * 0.31, z * 0.077], [FRONT, AXLE + 0.012, z * 0.098], 0.0055, dark);
+    rod(fork, [FRONT + Math.cos(2.3) * 0.31, AXLE + Math.sin(2.3) * 0.31, z * 0.077], [FRONT - 0.075, AXLE + 0.16, z * 0.098], 0.0055, dark);
+    // Rubber gaiters where the fork slides.
+    for (let i = 0; i < 6; i += 1) add(fork, new TorusGeometry(0.026, 0.006, 8, 20), rubber, [FRONT - 0.118 - i * 0.0065, AXLE + 0.257 + i * 0.0142, z * 0.098], [quarter, 0.43, 0]);
+  }
+  // Brake hose from the bar to the front caliper.
+  tube(fork, [[0.45, 0.98, 0.16], [0.56, 0.9, 0.17], [0.57, 0.7, 0.135], [0.6, 0.52, 0.12], [FRONT - 0.14, AXLE + 0.12, 0.09]], 0.0048, rubber, 40);
 
   const bars = part("Handlebar", [0.28, 0.55, 0], [0, 0, 0.12]);
   tube(bars, [[0.36, 1.045, -0.37], [0.4, 1.06, -0.24], [0.445, 0.975, -0.08], [0.445, 0.975, 0.08], [0.4, 1.06, 0.24], [0.36, 1.045, 0.37]], 0.0125, chrome, 48);
@@ -197,6 +273,8 @@ export function makeBike(paintColor = "#fb923c") {
   add(lamp, new SphereGeometry(0.098, 32, 20, 0, Math.PI * 2, 0, quarter), dark, [0.575, 0.87], [0, 0, quarter]);
   add(lamp, new TorusGeometry(0.095, 0.01, 10, 40), chrome, [0.578, 0.87], [0, quarter]);
   add(lamp, new SphereGeometry(0.09, 32, 16, 0, Math.PI * 2, 0, 0.75), new MeshStandardMaterial({ color: "#fff6dc", emissive: "#ffe3a8", emissiveIntensity: 1.5, roughness: 0.2 }), [0.52, 0.87], [0, 0, -quarter]);
+  add(lamp, new TorusGeometry(0.05, 0.004, 8, 36), chrome, [0.603, 0.87], [0, quarter]);
+  for (const z of sides) rod(lamp, [0.56, 0.87, z * 0.098], [0.5, 0.86, z * 0.108], 0.009, dark);
   for (const z of sides) add(lamp, new CapsuleGeometry(0.014, 0.04, 4, 10), new MeshStandardMaterial({ color: "#ffa13d", emissive: "#ff8a1f", emissiveIntensity: 0.6 }), [0.53, 0.8, z * 0.14], [quarter]);
 
   const spine = part("Frame", [0, 0, 0]);
@@ -206,8 +284,24 @@ export function makeBike(paintColor = "#fb923c") {
     tube(spine, [[0.485, 0.77, z * 0.03], [0.4, 0.55, z * 0.1], [0.33, 0.31, z * 0.11], [0.12, 0.215, z * 0.11], [-0.14, 0.24, z * 0.1], [-0.2, 0.37, z * 0.1]], 0.016, frame);
     tube(spine, [[-0.1, 0.7, z * 0.11], [-0.42, 0.75, z * 0.09], [-0.7, 0.83, z * 0.06]], 0.013, frame);
     tube(spine, [[-0.2, 0.46, z * 0.1], [-0.42, 0.66, z * 0.09], [-0.6, 0.79, z * 0.065]], 0.011, frame);
-    rod(spine, [-0.16, 0.3, z * 0.12], [-0.17, 0.3, z * 0.24], 0.012, alloy);
+    rod(spine, [-0.16, 0.3, z * 0.12], [-0.17, 0.3, z * 0.2], 0.009, alloy);
+    rod(spine, [-0.168, 0.3, z * 0.19], [-0.172, 0.3, z * 0.275], 0.015, rubber);
+    add(spine, plate([[-0.2, 0.27], [-0.13, 0.28], [-0.14, 0.4], [-0.2, 0.39]], 0.008, [[-0.165, 0.36, 0.012]], 0.003), alloy, [0, 0, z * 0.118]);
+    // Gear lever on one side, brake pedal on the other.
+    rod(spine, [-0.15, 0.292, z * 0.16], [0.0, 0.262, z * 0.175], 0.006, chrome);
+    rod(spine, [0.0, 0.262, z * 0.16], [0.0, 0.262, z * 0.215], 0.009, rubber);
   }
+
+  // Airbox and side panels fill the triangle behind the engine, as on a real roadster.
+  const box = part("Side panels", [-0.22, 0.14, 0.5]);
+  add(box, loft([[-0.33, 0.655, 0.02, 0.05, 3], [-0.27, 0.64, 0.055, 0.075, 3.4], [-0.16, 0.615, 0.085, 0.084, 3.6], [-0.06, 0.61, 0.08, 0.08, 3.4], [-0.02, 0.61, 0.05, 0.06, 3]], 28), dark);
+  for (const z of sides) {
+    add(box, plate([[-0.34, 0.69], [-0.13, 0.67], [-0.075, 0.6], [-0.12, 0.53], [-0.2, 0.545]], 0.01, [], 0.012), paint, [0, 0, z * 0.1]);
+    add(box, plate([[-0.255, 0.645], [-0.15, 0.632], [-0.13, 0.606], [-0.21, 0.612]], 0.004, [], 0.003), trim, [0, 0, z * 0.119]);
+  }
+  // Throttle body between the airbox and the cylinder.
+  rod(box, [-0.03, 0.6, 0], [0.06, 0.585, 0], 0.034, rubber, 0.028);
+  rod(box, [0.0, 0.596, 0], [0.035, 0.59, 0], 0.041, alloy);
 
   const swing = part("Swingarm and shock", [-0.3, -0.34, 0]);
   for (const z of sides) tube(swing, [[-0.2, 0.37, z * 0.085], [-0.42, 0.35, z * 0.115], [REAR, AXLE, z * 0.125]], 0.024, alloy);
@@ -227,6 +321,9 @@ export function makeBike(paintColor = "#fb923c") {
     add(engine, new CylinderGeometry(r * 0.66, r * 0.7, 0.012, 40), dark, [x, 0.34, 0.157], [quarter]);
     for (let i = 0; i < 6; i += 1) bolt(engine, x + Math.cos(i * 1.047) * r * 0.87, 0.34 + Math.sin(i * 1.047) * r * 0.87, 0.156, 0.007);
   }
+  // Oil line, sump fins and drain bolt.
+  tube(engine, [[0.14, 0.4, 0.125], [0.2, 0.44, 0.13], [0.2, 0.55, 0.1], [0.165, 0.62, 0.09]], 0.006, chrome, 24);
+  for (let i = 0; i < 6; i += 1) add(engine, new BoxGeometry(0.2, 0.006, 0.15), dark, [0.01, 0.222 - i * 0.0001, -0.05 + i * 0.02], [quarter]);
   const barrel = new Group();
   barrel.position.set(0.12, 0.43, 0);
   barrel.rotation.z = -0.26;
@@ -243,47 +340,108 @@ export function makeBike(paintColor = "#fb923c") {
   add(top, new CylinderGeometry(0.02, 0.02, 0.195, 20), alloy, [-0.03, 0.262], [quarter]);
   add(top, new CylinderGeometry(0.02, 0.02, 0.195, 20), alloy, [0.03, 0.262], [quarter]);
 
+  // Spark plug and its lead.
+  add(top, new CylinderGeometry(0.011, 0.011, 0.04, 12), trim, [0.0, 0.255, 0.1], [quarter]);
+  tube(top, [[0, 0.255, 0.12], [-0.03, 0.29, 0.13], [-0.09, 0.3, 0.09]], 0.005, rubber, 20);
+  for (const x of [-0.07, 0.07]) for (const z of [-0.06, 0.06]) add(top, new CylinderGeometry(0.008, 0.008, 0.012, 6), chrome, [x * 0.72, 0.297, z]);
+
   const pipes = part("Exhaust", [0.12, -0.5, 0.4]);
   tube(pipes, [[0.235, 0.585, 0.03], [0.32, 0.55, 0.05], [0.36, 0.41, 0.075], [0.3, 0.235, 0.1], [0.1, 0.17, 0.125], [-0.18, 0.18, 0.145], [-0.34, 0.235, 0.162]], 0.0225, chrome, 60);
   rod(pipes, [-0.31, 0.225, 0.16], [-0.75, 0.43, 0.185], 0.042, alloy, 0.054);
   rod(pipes, [-0.745, 0.428, 0.185], [-0.785, 0.447, 0.187], 0.054, dark, 0.04);
   rod(pipes, [-0.33, 0.234, 0.161], [-0.35, 0.243, 0.162], 0.05, chrome);
+  // Heat shield and a flange at the cylinder head.
+  tube(pipes, [[0.325, 0.29, 0.118], [0.2, 0.205, 0.137], [0.04, 0.186, 0.152]], 0.012, dark, 24);
+  rod(pipes, [0.225, 0.588, 0.028], [0.245, 0.582, 0.031], 0.034, dark);
 
   const cooler = part("Radiator", [0.4, -0.34, 0.3]);
   add(cooler, new BoxGeometry(0.03, 0.2, 0.22), dark, [0.405, 0.545], [0, 0, 0.25]);
   for (let i = 0; i < 11; i += 1) add(cooler, new BoxGeometry(0.036, 0.004, 0.2), alloy, [0.427 - i * 0.0043, 0.46 + i * 0.0172], [0, 0, 0.25]);
 
   const tank = part("Fuel tank", [0.02, 0.42, 0]);
-  add(tank, loft([
-    [-0.115, 0.785, 0.028, 0.07, 2.6], [-0.05, 0.808, 0.072, 0.1, 2.5], [0.07, 0.845, 0.108, 0.128, 2.4], [0.2, 0.868, 0.118, 0.152, 2.4],
-    [0.31, 0.872, 0.105, 0.148, 2.5], [0.39, 0.868, 0.07, 0.1, 2.5], [0.425, 0.862, 0.024, 0.05, 2.4],
-  ], 40), paint);
+  const shell = [
+    [-0.125, 0.79, 0.012, 0.045, 2.3], [-0.09, 0.8, 0.045, 0.082, 2.3], [-0.01, 0.822, 0.078, 0.108, 2.35], [0.1, 0.848, 0.106, 0.136, 2.4],
+    [0.21, 0.863, 0.116, 0.153, 2.45], [0.31, 0.868, 0.104, 0.146, 2.45], [0.385, 0.866, 0.074, 0.112, 2.4], [0.428, 0.86, 0.032, 0.062, 2.3], [0.44, 0.858, 0.008, 0.02, 2.2],
+  ];
+  add(tank, loft(shell, 48), paint);
+  // Stripe and knee pads are cut from the tank's own surface, so they never sink into it.
+  for (const flip of [0, 1]) {
+    const across = (angle) => (flip ? Math.PI - angle : angle);
+    const [a, b] = flip ? [across(0.62), across(0.34)] : [0.34, 0.62];
+    add(tank, loft(shell, 14, [1.2, 7, a, b, 0.0022]), trim);
+    const [c, d] = flip ? [across(0.02), across(-0.62)] : [-0.62, 0.02];
+    add(tank, loft(shell, 14, [1.2, 3.6, c, d, 0.006]), rubber);
+  }
   add(tank, new CylinderGeometry(0.036, 0.038, 0.014, 28), chrome, [0.19, 0.987], [0, 0, 0.03]);
-  for (const z of sides) add(tank, plate([[-0.08, -0.02], [0.09, -0.012], [0.12, 0.018], [-0.06, 0.02]], 0.006), chrome, [0.18, 0.86, z * 0.153], [0, 0, 0]);
 
   const saddle = part("Seat", [-0.16, 0.42, 0]);
   add(saddle, loft([[-0.62, 0.888, 0.024, 0.07, 2.8], [-0.5, 0.872, 0.036, 0.105, 2.9], [-0.36, 0.836, 0.04, 0.125, 3], [-0.24, 0.818, 0.038, 0.118, 3], [-0.12, 0.822, 0.034, 0.08, 2.8]], 32), seat);
+  // Stitched ribs across the seat.
+  for (let i = 0; i < 9; i += 1) {
+    const t = i / 8;
+    add(saddle, new TorusGeometry(0.092 + 0.012 * Math.sin(t * Math.PI), 0.0035, 6, 20, 1.5), rubber, [-0.5 + t * 0.26, 0.818 - t * 0.043 - 0.012 * Math.sin(t * Math.PI), 0], [0, quarter, 0]).rotateZ(0.82);
+  }
 
   const tail = part("Tail", [-0.52, 0.3, 0]);
   add(tail, loft([[-0.8, 0.872, 0.014, 0.035, 2.6], [-0.7, 0.848, 0.036, 0.07, 2.6], [-0.54, 0.808, 0.046, 0.095, 2.6], [-0.34, 0.765, 0.04, 0.1, 2.6], [-0.2, 0.75, 0.024, 0.08, 2.6]], 32), paint);
   add(tail, new BoxGeometry(0.014, 0.022, 0.09), new MeshStandardMaterial({ color: "#ff3b30", emissive: "#ff2415", emissiveIntensity: 1.6 }), [-0.803, 0.868], [0, 0, 0.2]);
   rod(tail, [-0.7, 0.82, 0], [-0.87, 0.64, 0], 0.01, dark);
+  for (const z of sides) {
+    rod(tail, [-0.76, 0.76, 0], [-0.77, 0.765, z * 0.11], 0.005, dark);
+    add(tail, new CapsuleGeometry(0.012, 0.035, 4, 10), new MeshStandardMaterial({ color: "#ffa13d", emissive: "#ff8a1f", emissiveIntensity: 0.6 }), [-0.77, 0.765, z * 0.13], [quarter]);
+  }
   add(tail, new BoxGeometry(0.008, 0.1, 0.15), alloy, [-0.878, 0.615], [0, 0, -0.55]);
 
-  parts.forEach((entry) => entry.home.copy(entry.group.position));
+  // Each part gets its own copy of the materials, so one can stay lit while the rest dim.
+  parts.forEach((entry) => {
+    entry.home.copy(entry.group.position);
+    join(entry.group);
+    entry.centre = new Box3().setFromObject(entry.group).getCenter(new Vector3()).sub(entry.home);
+    entry.lit = 1;
+    entry.lift = 0;
+    const own = new Map();
+    entry.group.traverse((node) => {
+      if (!node.isMesh) return;
+      if (!own.has(node.material)) {
+        const copy = node.material.clone();
+        own.set(node.material, { copy, full: node.material === paint ? paint.color : node.material.color.clone(), glow: copy.emissiveIntensity, coat: copy.clearcoat || 0 });
+      }
+      node.material = own.get(node.material).copy;
+    });
+    entry.skins = [...own.values()];
+  });
+  const byName = new Map(parts.map((entry) => [entry.group.name, entry]));
+  const scratch = new Color();
 
   return {
     group: bike,
     paint,
-    // 0 is a complete bike, 1 is fully apart. Later parts leave a little later.
-    explode(amount) {
-      parts.forEach(({ group, away, twist, home }, index) => {
+    // 0 is a complete bike, 1 is fully apart. Later parts leave a little later. A named
+    // part comes forward and stays lit while the others go dark.
+    pose(amount, chosen, ease) {
+      parts.forEach((entry, index) => {
+        const { group, away, twist, home, centre, skins } = entry;
         const delay = (index / parts.length) * 0.35;
         const t = Math.min(1, Math.max(0, (amount - delay) / 0.65));
-        const ease = t * t * (3 - 2 * t);
-        group.position.copy(home).addScaledVector(away, ease);
-        group.rotation.set(twist[0] * ease, twist[1] * ease, twist[2] * ease);
+        const out = t * t * (3 - 2 * t);
+        const mine = group.name === chosen;
+        entry.lit += ((!chosen || mine ? 1 : 0.2) - entry.lit) * ease;
+        entry.lift += ((mine ? 1 : 0) - entry.lift) * ease;
+        const size = 1 + entry.lift * 0.22;
+        group.scale.setScalar(size);
+        group.position.copy(home).addScaledVector(away, out).addScaledVector(centre, 1 - size);
+        group.rotation.set(twist[0] * out, twist[1] * out, twist[2] * out);
+        skins.forEach(({ copy, full, glow, coat }) => {
+          copy.color.copy(scratch.copy(full).multiplyScalar(entry.lit));
+          copy.emissiveIntensity = glow * entry.lit;
+          if (coat) copy.clearcoat = coat * entry.lit;
+        });
       });
+    },
+    // Where a part's middle is right now, in world space.
+    find(name, target) {
+      const entry = byName.get(name);
+      return entry.group.localToWorld(target.copy(entry.centre));
     },
     roll(distance) {
       rear.spin.rotation.z -= distance / AXLE;

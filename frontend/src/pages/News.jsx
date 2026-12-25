@@ -1,8 +1,9 @@
 import { useState } from "react";
+import { Newspaper } from "lucide-react";
 import { api, useLive } from "../lib/api";
 import { timeAgo } from "../lib/format";
 import { PageHead } from "../shell/bikes";
-import { Button, Chips, Empty, Failed, Loading } from "../ui";
+import { Button, Chips, Empty, Failed, Loading, Plate } from "../ui";
 
 export default function News() {
   const news = useLive("news", ({ signal }) => api("/live/news", { signal }).then((response) => response.data));
@@ -22,11 +23,11 @@ export default function News() {
             <Chips label="Topic" value={topic} onChange={(value) => { setTopic(value); setCount(24); }} options={[["", "Everything"], ...topics.map((name) => [name, name])]} />
             {!articles.length && <Empty title="No stories right now" action={<Button onClick={news.retry}>Check again</Button>}>The publishers’ feeds are quiet or not answering.</Empty>}
             <h2 className="hidden-text">Stories</h2>
-            <ul className="stories">
-              {articles.slice(0, count).map((story) => (
+            <ul className="stories cascade">
+              {articles.slice(0, count).map((story, index) => (
                 <li key={story.id}>
                   <a href={story.url} target="_blank" rel="noreferrer">
-                    {story.image && <img src={story.image} alt="" loading="lazy" decoding="async" referrerPolicy="no-referrer" onError={(event) => event.currentTarget.remove()} />}
+                    <Plate src={story.image} width={640} eager={index === 0} icon={Newspaper} note="" referrerPolicy="no-referrer" />
                     <div><h3>{story.title}</h3><p className="muted">{story.summary}</p><span className="small muted">{story.source}, {timeAgo(story.publishedAt)}</span></div>
                   </a>
                 </li>

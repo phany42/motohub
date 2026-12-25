@@ -4,6 +4,7 @@ import { Bookmark, Scale, Warehouse } from "lucide-react";
 import { useTitle } from "../App";
 import { getBike, similarBikes, statuses } from "../data/bikes";
 import { num, priceRange } from "../lib/format";
+import { usePaint } from "../lib/paint";
 import { markViewed, setState, useStore } from "../lib/store";
 import { BikeGrid, BikePhoto, headline, PhotoCredit, useBikeActions } from "../shell/bikes";
 import { Costs } from "../shell/Costs";
@@ -35,9 +36,9 @@ function Paints({ bike, value, onChange }) {
   const color = bike.colors[value];
   return (
     <div className="paint-pick">
-      <p><span className="muted">Paint: </span>{color.name}</p>
+      <p>{color.name}</p>
       <div className="paints" role="group" aria-label="Colours on sale">
-        {bike.colors.map((entry, index) => <button key={entry.name} type="button" aria-pressed={index === value} aria-label={entry.name} title={entry.name} style={{ "--paint": entry.hex[0], "--paint-2": entry.hex[1] || entry.hex[0] }} onClick={() => onChange(index)} />)}
+        {bike.colors.map((entry, index) => <button key={entry.name} type="button" aria-pressed={index === value} aria-label={entry.name} title={entry.name} style={{ "--swatch": entry.hex[0], "--swatch-2": entry.hex[1] || entry.hex[0] }} onClick={() => onChange(index)} />)}
       </div>
     </div>
   );
@@ -51,6 +52,7 @@ function BikePage({ bike }) {
   useTitle(bike.fullName);
   useEffect(() => { markViewed(bike.slug); }, [bike.slug]);
   const color = bike.colors[paint]?.hex;
+  usePaint(color?.[0]);
   const park = () => {
     setState((state) => ({ garage: [...state.garage, { id: crypto.randomUUID(), slug: bike.slug }] }));
     toast(`${bike.name} is in your garage`, { link: ["/garage", "Open garage"] });
@@ -59,10 +61,13 @@ function BikePage({ bike }) {
 
   return (
     <>
-      <section className="bay" style={color && { "--paint": color[0], "--paint-2": color[1] || color[0] }}>
-        <div className="wrap bay-grid">
-          <div className="bay-photo"><BikePhoto key={bike.slug} bike={bike} width={1000} eager /><PhotoCredit bike={bike} /></div>
-          <div className="stack bay-words">
+      <section className="bay">
+          <div className="bay-photo">
+            <BikePhoto key={bike.slug} bike={bike} width={1000} eager />
+            <PhotoCredit bike={bike} />
+            <dl className="figures key-figures">{figures.map(([value, label]) => <div key={label}><dt>{label}</dt><dd>{num(value)}</dd></div>)}</dl>
+          </div>
+          <div className="stack bay-words" data-field="paint" data-two={color?.[1] ? "" : undefined} style={color?.[1] && { "--paint-2": color[1] }}>
             <Link to={`/brands/${bike.brand}`} className="link">{bike.brandName}</Link>
             <h1>{bike.name}</h1>
             <div>
@@ -76,8 +81,6 @@ function BikePage({ bike }) {
               {owned ? <Button to="/garage" icon={Warehouse}>In your garage</Button> : <Button icon={Warehouse} onClick={park}>I own this</Button>}
             </div>
           </div>
-        </div>
-        <dl className="wrap figures key-figures">{figures.map(([value, label]) => <div key={label}><dt>{label}</dt><dd>{num(value)}</dd></div>)}</dl>
       </section>
       <section className="section wrap"><div className="section-head"><h2>What it costs to own</h2></div><Costs key={bike.slug} bike={bike} /></section>
       <section className="section wrap">
@@ -89,7 +92,7 @@ function BikePage({ bike }) {
           })}
         </div>
       </section>
-      <section className="section wrap"><div className="section-head"><h2>Close rivals</h2></div><BikeGrid bikes={similarBikes(bike)} /></section>
+      <section className="section wrap"><div className="section-head"><h2>Close rivals</h2></div><BikeGrid row bikes={similarBikes(bike)} /></section>
     </>
   );
 }

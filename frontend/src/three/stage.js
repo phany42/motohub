@@ -1,4 +1,4 @@
-import { WebGLRenderer, Scene, PerspectiveCamera, SRGBColorSpace, ACESFilmicToneMapping, DirectionalLight, PointLight, AmbientLight } from "three";
+import { WebGLRenderer, Scene, PerspectiveCamera, SRGBColorSpace, NeutralToneMapping, DirectionalLight, PointLight, AmbientLight } from "three";
 import { studioLight, disposeScene } from "./parts";
 
 export const calmMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -9,17 +9,17 @@ export const calmMotion = () => window.matchMedia("(prefers-reduced-motion: redu
 export function createStage(canvas, { fov = 32, onFrame, onSize, still = false }) {
   const renderer = new WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: "low-power" });
   renderer.outputColorSpace = SRGBColorSpace;
-  renderer.toneMapping = ACESFilmicToneMapping;
+  renderer.toneMapping = NeutralToneMapping;
   const scene = new Scene();
   const camera = new PerspectiveCamera(fov, 1, 0.1, 100);
   scene.environment = studioLight(renderer);
   scene.environmentIntensity = 0.55;
 
-  const key = new DirectionalLight("#eaf4ff", 2.2);
+  const key = new DirectionalLight("#fff6ea", 2.6);
   key.position.set(3, 6, 6);
-  const cool = new PointLight("#22d3ee", 60, 40);
+  const cool = new PointLight("#dcecff", 30, 40);
   cool.position.set(-6, 2.5, 3);
-  const warm = new PointLight("#fb923c", 60, 40);
+  const warm = new PointLight("#ffffff", 34, 40);
   warm.position.set(6, -1.5, 3.5);
   scene.add(key, cool, warm, new AmbientLight("#8fa7c8", 0.4));
 
@@ -69,7 +69,10 @@ export function createStage(canvas, { fov = 32, onFrame, onSize, still = false }
       sight.observe(canvas);
       start();
     },
-    redraw: () => draw(performance.now()),
+    // A new colour reaches the parts one draw after it is set, so a still scene can ask for two.
+    redraw(times = 1) {
+      for (let i = 0; i < times; i += 1) draw(performance.now());
+    },
     dispose() {
       stop();
       sizes.disconnect();

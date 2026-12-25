@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { getState } from "../lib/store";
 import { Gears } from "../ui";
 
 // Shows the flat gears straight away, then swaps in the 3D ones once they are ready.
@@ -12,7 +13,7 @@ export function Loader({ children = "Starting engine" }) {
     import("../three/ride")
       .then(({ mountLoader }) => {
         if (gone) return;
-        dispose = mountLoader(canvas.current);
+        dispose = mountLoader(canvas.current, getState().paint);
         setReady(true);
       })
       .catch(() => {});
@@ -65,5 +66,5 @@ export function Intro() {
     };
   }, [stage]);
   if (stage === "gone") return null;
-  return <div className="intro" data-done={stage === "done" || undefined}><Loader /></div>;
+  return <div className="intro" data-field="paint" data-done={stage === "done" || undefined}><Loader /></div>;
 }

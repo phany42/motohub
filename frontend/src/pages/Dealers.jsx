@@ -66,11 +66,11 @@ export default function Dealers() {
         {place && (
           <>
             <div className="section-head dealer-head"><h2>Near {place.name}</h2><div className="row"><Chips label="Kind of place" value={kind} onChange={setKind} options={[["", "All"], ["showroom", "Showrooms"], ["workshop", "Workshops"]]} /><Field label="Within" value={radius} onChange={(event) => setRadius(event.target.value)}>{["4", "8", "15", "25"].map((km) => <option key={km} value={km}>{km} km</option>)}</Field></div></div>
-            {listed.length > 0 && <ul className="places">{listed.map((entry) => <li key={entry.id}><div><h3>{entry.name}</h3><p className="muted">{[entry.brand, entry.address].filter(Boolean).join(", ")}</p></div>{entry.phone && <Button href={`tel:${entry.phone}`} icon={Phone}>Call</Button>}</li>)}</ul>}
+            {listed.length > 0 && <ul className="places cascade">{listed.map((entry) => <li key={entry.id}><div><h3>{entry.name}</h3><p className="muted">{[entry.brand, entry.address].filter(Boolean).join(", ")}</p></div>{entry.phone && <Button href={`tel:${entry.phone}`} icon={Phone}>Call</Button>}</li>)}</ul>}
             {found.loading && <Loading>Searching the map</Loading>}
             {found.error && <Failed error={found.error} retry={found.retry} />}
             {found.data && !list.length && <Empty title="Nothing mapped here">Try a wider circle. Volunteers draw OpenStreetMap, so some towns have gaps.</Empty>}
-            <ul className="places">
+            <ul className="places cascade">
               {list.map((entry) => (
                 <li key={entry.id}>
                   <div><h3>{entry.name}</h3><p className="muted">{[entry.kind === "showroom" ? "Showroom" : "Workshop", entry.address].filter(Boolean).join(", ")}</p>{entry.hours && <p className="small muted">Hours: {entry.hours}</p>}</div>

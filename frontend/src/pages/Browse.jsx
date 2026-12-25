@@ -44,7 +44,7 @@ export default function Browse() {
       </section>
       <div className="wrap page-end">
         <h2 className="hidden-text">Results</h2>
-        {list.length ? <BikeGrid bikes={list} /> : <Empty title="No bike fits all of that" action={<Button kind="main" onClick={() => setParams({}, { replace: true })}>Clear filters</Button>}>Try a higher budget or another type. Older and foreign models are in the world library.</Empty>}
+        {list.length ? <BikeGrid bikes={list} eager={4} /> : <Empty title="No bike fits all of that" action={<Button kind="main" onClick={() => setParams({}, { replace: true })}>Clear filters</Button>}>Try a higher budget or another type. Older and foreign models are in the world library.</Empty>}
       </div>
     </>
   );

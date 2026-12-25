@@ -12,7 +12,7 @@ export function Costs({ bike }) {
   const cost = costOf(bike, { ...settings, price });
   const set = (key) => (value) => setState((state) => ({ cost: { ...state.cost, [key]: value } }));
   const lines = [["Ex-showroom price", cost.price], ["Road tax and registration", cost.roadTax], ["Third-party insurance, 5 years", cost.thirdParty], ["Own-damage insurance, 1 year", cost.ownDamage], ["Handling and accessories", cost.fees]];
-  const parts = [["Loan", cost.loan, "var(--cyan)"], ["Interest", cost.interest, "var(--orange)"], ["Down payment", cost.down, "var(--muted)"]];
+  const parts = [["Loan", cost.loan, "var(--text)"], ["Interest", cost.interest, "var(--mark)"], ["Down payment", cost.down, "var(--control)"]];
   const total = parts.reduce((sum, [, value]) => sum + value, 0);
 
   return (

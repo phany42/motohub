@@ -53,14 +53,14 @@ export default function Racing() {
       {calendar.loading && <Loading>Fetching the calendar</Loading>}
       {calendar.error && <Failed error={calendar.error} retry={calendar.retry} />}
       {next && (
-        <section className="live"><div className="wrap race-next">
+        <section className="live" data-field="ink"><div className="wrap race-next">
           <div className="stack"><p className="muted">Round {next.round}, {dateRange(next.localStart, next.localEnd)}</p><h2>{next.name}</h2><p>{next.circuit}</p><Countdown to={next.sessions[0]?.startsAt || next.startsAt} /></div>
           <Weekend round={next} />
         </div></section>
       )}
       <div className="wrap section race-grid">
         {rounds.length > 0 && <section><div className="section-head"><h2>{calendar.data.season} calendar</h2></div>
-          <ol className="rounds">{rounds.map((round) => <li key={round.id} data-past={new Date(round.endsAt) < new Date() || undefined}><b className="figures">{round.round}</b><div><h3>{round.name}</h3><p className="muted">{round.circuit}</p></div><span className="figures">{dateRange(round.localStart, round.localEnd)}</span></li>)}</ol>
+          <ol className="rounds cascade">{rounds.map((round) => <li key={round.id} data-past={new Date(round.endsAt) < new Date() || undefined}><b className="figures">{round.round}</b><div><h3>{round.name}</h3><p className="muted">{round.circuit}</p></div><span className="figures">{dateRange(round.localStart, round.localEnd)}</span></li>)}</ol>
         </section>}
         <section><div className="section-head"><h2>{table.data ? `${table.data.season} riders` : "Riders"}</h2></div>
           {table.loading && <Loading>Fetching the table</Loading>}

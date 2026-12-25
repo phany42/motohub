@@ -4,7 +4,7 @@ import { getBike } from "../data/bikes";
 // Everything a visitor keeps on the site lives here, in this browser. Signing in
 // copies it to their account (see account.jsx).
 const KEY = "motohub_v2";
-const EMPTY = { saved: [], compare: [], recent: [], garage: [], cost: {}, drills: {}, sound: false };
+const EMPTY = { saved: [], compare: [], recent: [], garage: [], cost: {}, drills: {}, paint: "#fb923c", sound: !window.matchMedia("(prefers-reduced-motion: reduce)").matches };
 export const COMPARE_LIMIT = 3;
 
 const known = (list) => [...new Set(Array.isArray(list) ? list : [])].filter(getBike);
@@ -25,6 +25,7 @@ function tidy(state) {
     compare: known(state.compare).slice(0, COMPARE_LIMIT),
     recent: known(state.recent).slice(0, 12),
     garage: (Array.isArray(state.garage) ? state.garage : []).filter((entry) => getBike(entry?.slug)).map((entry) => ({ services: [], odometer: 0, nickname: "", ...entry })),
+    paint: /^#[0-9a-f]{6}$/i.test(state.paint) ? state.paint : EMPTY.paint,
     cost: state.cost && typeof state.cost === "object" ? state.cost : {},
     drills: state.drills && typeof state.drills === "object" ? state.drills : {},
   };

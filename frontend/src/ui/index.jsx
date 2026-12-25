@@ -1,6 +1,7 @@
-import { useEffect, useId, useRef } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { Bike, Cog, X } from "lucide-react";
+import { play } from "../lib/sounds";
 
 export function Button({ to, href, kind = "plain", icon: Icon, label, children, type = "button", ...rest }) {
   const props = { className: "btn", "data-kind": kind, "data-icon": children ? undefined : "", "aria-label": label, title: children ? undefined : label, ...rest };
@@ -26,7 +27,7 @@ export function Slider({ label, value, show, onChange, min, max, step = 1 }) {
   return (
     <div className="slider">
       <div className="slider-top"><label htmlFor={id}>{label}</label><output htmlFor={id}>{show(value)}</output></div>
-      <input id={id} type="range" min={min} max={max} step={step} value={value} aria-valuetext={show(value)} style={{ "--fill": fill }} onChange={(event) => onChange(Number(event.target.value))} />
+      <input id={id} type="range" min={min} max={max} step={step} value={value} aria-valuetext={show(value)} style={{ "--at": fill }} onChange={(event) => onChange(Number(event.target.value))} />
     </div>
   );
 }
@@ -38,6 +39,19 @@ export function Chips({ label, options, value, onChange }) {
         <button key={key} type="button" className="chip" aria-pressed={value === key} onClick={() => onChange(key)}>{text}</button>
       ))}
     </div>
+  );
+}
+
+// Every photo on the site goes through here: same shape, same pale floor, and the same
+// stand-in when there is no photo or it does not load.
+export function Plate({ src, alt = "", width = 480, eager = false, fit, note = "No photo", icon: Icon = Bike, onError, ...rest }) {
+  const [broken, setBroken] = useState(null);
+  if (!src || broken === src) return <span className="plate plate-none"><Icon aria-hidden="true" strokeWidth={1.25} />{note && <small>{note}</small>}</span>;
+  return (
+    <span className="plate" data-fit={fit}>
+      <img key={src} src={src} alt={alt} width={width} height={Math.round((width * 2) / 3)} loading={eager ? "eager" : "lazy"} fetchpriority={eager ? "high" : undefined} decoding="async"
+        onError={() => (onError?.() ? undefined : setBroken(src))} {...rest} />
+    </span>
   );
 }
 
@@ -76,13 +90,14 @@ export function Dialog({ open, onClose, title, width, children }) {
     const dialog = ref.current;
     if (open && !dialog.open) {
       dialog.showModal();
+      play("open");
       // The browser would focus the close button. A form should start in its first field.
       dialog.querySelector(".dialog-body :is(input, select, textarea)")?.focus();
     }
     if (!open && dialog.open) dialog.close();
   }, [open]);
   return (
-    <dialog ref={ref} className="dialog" style={width && { "--dialog": width }} aria-label={title} onClose={onClose} onMouseDown={(event) => event.target === ref.current && ref.current.close()}>
+    <dialog ref={ref} className="dialog" data-field="floor" style={width && { "--dialog": width }} aria-label={title} onClose={() => { play("close"); onClose(); }} onMouseDown={(event) => event.target === ref.current && ref.current.close()}>
       {open && (
         <>
           <div className="dialog-head"><h3>{title}</h3><Button kind="quiet" icon={X} label="Close" onClick={() => ref.current.close()} /></div>

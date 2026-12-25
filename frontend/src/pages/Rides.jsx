@@ -26,7 +26,7 @@ function MapLine({ ride, at }) {
   const seen = new Set();
   const here = at !== null && view(ride.line[Math.min(at, ride.line.length - 1)]);
   return (
-    <svg className="route-map" viewBox="0 0 700 440" role="img" aria-label={`Route through ${ride.stops.map((stop) => stop.name).join(", ")}`}>
+    <svg className="route-map" data-field="ink" viewBox="0 0 700 440" role="img" aria-label={`Route through ${ride.stops.map((stop) => stop.name).join(", ")}`}>
       <polyline className="route-under" points={ride.line.map((p) => view(p).join(",")).join(" ")} />
       <polyline key={ride.slug} className="route-line" pathLength="1" points={ride.line.map((p) => view(p).join(",")).join(" ")} />
       {ride.stops.map((stop) => {

@@ -10,7 +10,7 @@ export function ToastProvider({ children }) {
   const timer = useRef(0);
   const show = useCallback((text, { kind = "done", link } = {}) => {
     clearTimeout(timer.current);
-    play(kind);
+    play(kind === "tap" ? "off" : kind);
     setToast({ id: Date.now(), text, kind, link });
     timer.current = setTimeout(() => setToast(null), 5000);
   }, []);
@@ -19,7 +19,7 @@ export function ToastProvider({ children }) {
       {children}
       <div className="toasts" role="status">
         {toast && (
-          <div key={toast.id} className="toast" data-kind={toast.kind}>
+          <div key={toast.id} className="toast" data-field="ink" data-kind={toast.kind}>
             {toast.text}
             {toast.link && <Link to={toast.link[0]} onClick={() => setToast(null)}>{toast.link[1]}</Link>}
           </div>

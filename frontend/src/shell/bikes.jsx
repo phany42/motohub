@@ -1,29 +1,18 @@
-import { useState } from "react";
 import { Link } from "react-router-dom";
-import { Bookmark, Scale, X } from "lucide-react";
+import { Bike, Bookmark, Scale, X } from "lucide-react";
 import { getBikes, statuses } from "../data/bikes";
-import { studioUrl, useCutout } from "../lib/cutout";
+import { studioUrl } from "../lib/cutout";
 import { priceRange, shortInr } from "../lib/format";
 import { COMPARE_LIMIT, setState, toggleCompare, toggleSaved, useStore } from "../lib/store";
-import { Button } from "../ui";
+import { Button, Plate } from "../ui";
+import { Gear } from "./Gear";
+import { play } from "../lib/sounds";
 import { useToast } from "./toast";
 
 export function BikePhoto({ bike, width = 480, eager = false }) {
   const { image } = bike;
-  const studio = image?.kind === "studio" ? studioUrl(image.src, width) : null;
-  const cut = useCutout(studio);
-  const [broken, setBroken] = useState(false);
-  if (!image || cut.failed || broken) {
-    return <div className="photo photo-none"><span>{bike.name}</span><small>{image ? "Photo did not load" : "No free photo yet"}</small></div>;
-  }
-  if (studio) {
-    return <div className="photo" data-ready={cut.url ? "" : undefined}>{cut.url && <img src={cut.url} alt={bike.fullName} width={width} height={Math.round((width * 2) / 3)} />}</div>;
-  }
-  return (
-    <div className="photo" data-ready="" data-kind={image.kind}>
-      <img src={width < 500 ? image.src.replace("/960px-", "/500px-") : image.src} crossOrigin="anonymous" onError={() => setBroken(true)} alt={bike.fullName} loading={eager ? "eager" : "lazy"} decoding="async" width={width} height={Math.round((width * 2) / 3)} />
-    </div>
-  );
+  const src = image && (image.kind === "studio" ? studioUrl(image.src, width) : image.src);
+  return <Plate src={src} alt={bike.fullName} width={width} eager={eager} note={image ? "Photo did not load" : "No photo yet"} />;
 }
 
 export function PhotoCredit({ bike }) {
@@ -41,6 +30,7 @@ export function useBikeActions(bike) {
     save: () => (toggleSaved(bike.slug) ? toast(`Saved ${bike.name}`, { link: ["/saved", "See saved"] }) : toast(`Removed ${bike.name}`, { kind: "tap" })),
     compare: () => {
       const result = toggleCompare(bike.slug);
+      play(result === "added" ? "on" : "off");
       if (result === "full") toast(`You can compare ${COMPARE_LIMIT} bikes at a time`, { kind: "fail", link: ["/compare", "Change them"] });
     },
   };
@@ -51,13 +41,12 @@ export function headline(bike) {
   return [[bike.cc, "cc"], [bike.hp, "hp"], [bike.kmpl, "km/l"]];
 }
 
-export function BikeCard({ bike }) {
+export function BikeCard({ bike, eager }) {
   const { saved, compared, save, compare } = useBikeActions(bike);
-  const paint = bike.colors.find((color) => color.hex[0])?.hex[0];
   return (
-    <article className="card" style={paint && { "--paint": paint }}>
+    <article className="card">
       <Link to={bike.path} className="card-link">
-        <BikePhoto bike={bike} />
+        <BikePhoto bike={bike} eager={eager} />
         <span className="card-brand">{bike.brandName}</span>
         <h3>{bike.name}</h3>
         <span className="card-price">{bike.status === "on-sale" ? `From ${shortInr(bike.priceLow)}` : statuses[bike.status]}</span>
@@ -73,13 +62,13 @@ export function BikeCard({ bike }) {
   );
 }
 
-export const BikeGrid = ({ bikes }) => <ul className="bikes">{bikes.map((bike) => <li key={bike.slug}><BikeCard bike={bike} /></li>)}</ul>;
+export const BikeGrid = ({ bikes, eager = 0, row }) => <ul className="bikes cascade" data-row={row || undefined}>{bikes.map((bike, index) => <li key={bike.slug}><BikeCard bike={bike} eager={index < eager} /></li>)}</ul>;
 
 export function CompareDock({ hidden }) {
   const slugs = useStore((state) => state.compare);
   if (hidden || !slugs.length) return null;
   return (
-    <aside className="dock" aria-label="Bikes to compare">
+    <aside className="dock" data-field="ink" aria-label="Bikes to compare">
       <ul>
         {getBikes(slugs).map((bike) => (
           <li key={bike.slug}><span title={priceRange(bike)}>{bike.name}</span><button type="button" aria-label={`Remove ${bike.name}`} onClick={() => toggleCompare(bike.slug)}><X aria-hidden="true" /></button></li>
@@ -91,11 +80,24 @@ export function CompareDock({ hidden }) {
   );
 }
 
+// The bike on its gears again, behind each page title. Scrolling the page turns them.
+function Gears() {
+  return (
+    <div className="page-gears" aria-hidden="true">
+      <Gear teeth={32} className="big" />
+      <Gear teeth={13} className="small" drivenBy={32} at={2.45} />
+      <Bike className="rider" strokeWidth={1.8} />
+    </div>
+  );
+}
+
 export function PageHead({ title, children, aside }) {
   return (
-    <div className="page-head wrap">
-      <div className="stack"><h1>{title}</h1>{children && <p className="lead">{children}</p>}</div>
-      {aside}
+    <div className="page-top" data-field="paint">
+      <Gears />
+      <div className="page-head wrap">
+        <div className="stack"><h1>{title}</h1>{children && <p className="lead">{children}</p>}{aside && <div>{aside}</div>}</div>
+      </div>
     </div>
   );
 }

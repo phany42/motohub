@@ -1,11 +1,12 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { bikes, catalogueDate, segments } from "../data/bikes";
+import { Gauge } from "lucide-react";
+import { bikes, catalogueDate, getBikes, segments } from "../data/bikes";
 import rides from "../data/rides.json";
 import { api, useLive } from "../lib/api";
 import { dateRange, num, timeAgo } from "../lib/format";
-import { useStore } from "../lib/store";
-import { getBikes } from "../data/bikes";
+import { play } from "../lib/sounds";
+import { getState, setState, useStore } from "../lib/store";
 import { BikeGrid } from "../shell/bikes";
 import { Button, Chips } from "../ui";
 
@@ -13,27 +14,38 @@ const onSale = bikes.filter((bike) => bike.status === "on-sale");
 const best = (key, low) => onSale.filter((bike) => bike[key]).reduce((a, b) => ((low ? b[key] < a[key] : b[key] > a[key]) ? b : a));
 const PAINTS = [["Sunrise orange", "#fb923c"], ["Signal cyan", "#16b4cd"], ["Racing red", "#c81e24"], ["Forest green", "#2f6b46"], ["Pearl white", "#e8ecf2"], ["Midnight", "#1b2438"]];
 
+// Each stop on the way down lights one part of the bike and shows the record it holds.
+const STOPS = (() => {
+  const [power, tank, mileage, seat] = [best("hp"), best("fullTankKm"), best("kmpl"), best("seat", true)];
+  return [
+    ["Engine", `${num(power.hp)} hp`, "Most powerful engine", power],
+    ["Fuel tank", `${num(tank.fullTankKm)} km`, "Longest ride on one tank", tank],
+    ["Cylinder head", `${num(mileage.kmpl)} km/l`, "Best mileage", mileage],
+    ["Seat", `${num(seat.seat)} mm`, "Lowest seat", seat],
+  ];
+})();
+
 function Hero() {
   const track = useRef(null);
   const canvas = useRef(null);
   const scene = useRef(null);
-  const [paint, setPaint] = useState(PAINTS[0][1]);
+  const marker = useRef(null);
+  const started = useRef(false);
+  const paint = useStore((state) => state.paint);
   const [flat, setFlat] = useState(false);
-  const records = useMemo(() => {
-    const [power, seat, mileage, tank] = [best("hp"), best("seat", true), best("kmpl"), best("fullTankKm")];
-    return [
-      [`${num(power.hp)} hp`, "Most powerful engine", power],
-      [`${num(tank.fullTankKm)} km`, "Longest ride on one tank", tank],
-      [`${num(mileage.kmpl)} km/l`, "Best mileage", mileage],
-      [`${num(seat.seat)} mm`, "Lowest seat", seat],
-    ];
-  }, []);
+  const [stop, setStop] = useState(-1);
 
   useEffect(() => {
     let gone = false;
     import("../three/ride")
       .then(({ mountHero }) => {
-        if (!gone) scene.current = mountHero(canvas.current, track.current);
+        if (gone) return;
+        scene.current = mountHero(canvas.current, track.current, {
+          paint: getState().paint,
+          stops: STOPS.map(([part]) => part),
+          onStop: setStop,
+          onPoint: (x, y) => { marker.current.style.translate = `${x}cqw ${y}cqh`; },
+        });
       })
       .catch(() => !gone && setFlat(true));
     return () => {
@@ -43,27 +55,41 @@ function Hero() {
     };
   }, []);
 
+  useEffect(() => { scene.current?.paint(paint); }, [paint]);
+
+  const rev = () => {
+    play(started.current ? "rev" : "start");
+    started.current = true;
+    scene.current?.rev();
+  };
+
   return (
-    <section className="hero" ref={track} data-flat={flat || undefined} aria-label="MotoHub">
+    <section className="hero" data-field="paint" ref={track} data-flat={flat || undefined} aria-label="MotoHub">
+      <div className="wrap hero-title"><h1>{["Know the bike", "before you", "buy it"].map((line) => <span key={line}><span>{line} </span></span>)}</h1></div>
       <div className="hero-stage">
         <canvas ref={canvas} role="img" aria-label="A 3D motorcycle riding on two meshed gears. It comes apart as you scroll." />
+        <div className="hero-marker" ref={marker} data-on={stop >= 0 || undefined} aria-hidden="true"><i key={stop} /></div>
       </div>
       <div className="wrap hero-words">
         <div className="hero-open">
-          <h1>Know the bike before you buy it</h1>
           <p className="lead">{bikes.length} motorcycles and scooters sold in India, with specs and prices checked on {dateRange(catalogueDate)}.</p>
           <div className="row"><Button to="/browse" kind="main">Find a bike</Button><Button to="/compare">Compare three</Button></div>
-          <div className="paints" role="group" aria-label="Paint the bike">
-            {PAINTS.map(([name, hex]) => <button key={hex} type="button" style={{ "--paint": hex }} aria-pressed={paint === hex} aria-label={name} title={name} onClick={() => { setPaint(hex); scene.current?.paint(hex); }} />)}
+          <div className="row hero-play">
+            <div className="paints" role="group" aria-label="Paint the bike">
+              {PAINTS.map(([name, hex]) => <button key={hex} type="button" style={{ "--swatch": hex }} aria-pressed={paint === hex} aria-label={name} title={name} onClick={() => setState({ paint: hex })} />)}
+            </div>
+            <Button kind="quiet" icon={Gauge} onClick={rev}>Rev the engine</Button>
           </div>
         </div>
-        <div className="hero-records">
-          <h2>Every part has a number</h2>
-          <ul>
-            {records.map(([value, text, bike]) => (
-              <li key={text}><Link to={bike.path}><b className="figures">{value}</b><span>{text}<strong>{bike.fullName}</strong></span></Link></li>
-            ))}
-          </ul>
+        <div className="hero-tour">
+          <div className="hero-records" data-touring={stop >= 0 || undefined}>
+            <h2>Every part has a number</h2>
+            <ul>
+              {STOPS.map(([part, value, text, bike], index) => (
+                <li key={part} data-on={index === stop || undefined}><Link to={bike.path}><b className="figures">{value}</b><span>{text}<strong>{bike.fullName}</strong></span></Link></li>
+              ))}
+            </ul>
+          </div>
         </div>
       </div>
     </section>
@@ -91,7 +117,7 @@ function Lineup() {
         <Button to={`/browse?type=${segment}`}>All {segments[segment].toLowerCase()} bikes</Button>
       </div>
       <Chips label="Kind of bike" value={segment} onChange={setSegment} options={Object.keys(PICKS).map((key) => [key, segments[key]])} />
-      <BikeGrid bikes={shown} />
+      <BikeGrid row bikes={shown} />
     </section>
   );
 }
@@ -103,7 +129,7 @@ function Live() {
   const stories = news.data?.articles.slice(0, 5) || [];
   const days = next && Math.max(0, Math.ceil((new Date(next.startsAt) - Date.now()) / 86_400_000));
   return (
-    <section className="live">
+    <section className="live" data-field="ink">
       <div className="wrap live-grid">
         <Link to="/events" className="next-race">
           {next ? (
@@ -156,7 +182,7 @@ function RidesStrip() {
 function Recent() {
   const recent = getBikes(useStore((state) => state.recent)).slice(0, 4);
   if (recent.length < 2) return null;
-  return <section className="section wrap"><div className="section-head"><h2>You looked at</h2></div><BikeGrid bikes={recent} /></section>;
+  return <section className="section wrap"><div className="section-head"><h2>You looked at</h2></div><BikeGrid row bikes={recent} /></section>;
 }
 
 export default function Home() {
@@ -166,7 +192,7 @@ export default function Home() {
       <Lineup />
       <Live />
       <RidesStrip />
-      <section className="library-call">
+      <section className="library-call" data-field="paint">
         <div className="wrap">
           <h2>And 11,700 more from the rest of the world</h2>
           <p className="lead">From 1890s motorcycles to this year’s cars: every model on Wikidata that has a photo.</p>

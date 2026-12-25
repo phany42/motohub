@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import { drills, guides } from "../data/academy";
-import { play } from "../lib/sounds";
 import { setState, useStore } from "../lib/store";
 import { PageHead } from "../shell/bikes";
 import { useToast } from "../shell/toast";
@@ -31,7 +30,7 @@ function Timer({ drill }) {
   return (
     <div className="row">
       <span className="timer figures" role="timer">{clock(left)}</span>
-      <Button kind={end ? "plain" : "main"} onClick={() => { play("tap"); setEnd(end ? null : Date.now() + left * 1000); }}>{end ? "Pause" : left < drill.minutes * 60 ? "Carry on" : `Start ${drill.minutes} minutes`}</Button>
+      <Button kind={end ? "plain" : "main"} onClick={() => { setEnd(end ? null : Date.now() + left * 1000); }}>{end ? "Pause" : left < drill.minutes * 60 ? "Carry on" : `Start ${drill.minutes} minutes`}</Button>
       {!end && left < drill.minutes * 60 && <Button kind="quiet" onClick={() => setLeft(drill.minutes * 60)}>Reset</Button>}
     </div>
   );

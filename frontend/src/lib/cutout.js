@@ -11,8 +11,3 @@ export function studioUrl(src, width) {
   url.searchParams.set("h", String(Math.round((w * 2) / 3)));
   return url.href;
 }
-
-// Kept so the photo component does not need to know that photos are no longer cut out.
-export function useCutout(src) {
-  return { url: src, failed: false };
-}
