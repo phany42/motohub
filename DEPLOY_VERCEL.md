@@ -25,6 +25,7 @@ This backend writes CMS data to JSON files in `backend/data`. That pattern is no
    - `PORT=5000` (or Render default)
    - `DATA_DIR=/opt/render/project/src/backend/data`
    - `CORS_ORIGINS=https://<your-vercel-domain>,https://<your-custom-domain>`
+   - `ADMIN_TOKEN=<a long random value>`
 3. Deploy and verify `https://<backend-domain>/api/ping`.
 
 ## 3) Connect CORS

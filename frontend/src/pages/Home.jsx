@@ -1,306 +1,179 @@
-import React, { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, CalendarDays, MapPin, Newspaper, RefreshCw, SlidersHorizontal } from "lucide-react";
-import SectionHeader from "../components/common/SectionHeader";
-import BikeCard from "../components/bikes/BikeCard";
-import { allBikes, brandShowcase, findBikeBySlug, segmentList, topRatedBikes } from "../data/bikes";
-import { upcomingEvents } from "../data/events";
-import { routes } from "../data/routes";
-import { editorialNews } from "../data/news";
-import { formatCurrency } from "../utils/format";
-import { preconnectOrigins, warmImageCache } from "../utils/imagePipeline";
-import { getRecentlyViewedSlugs } from "../utils/recentlyViewed";
+import { bikes, catalogueDate, segments } from "../data/bikes";
+import rides from "../data/rides.json";
+import { api, useLive } from "../lib/api";
+import { dateRange, num, timeAgo } from "../lib/format";
+import { useStore } from "../lib/store";
+import { getBikes } from "../data/bikes";
+import { BikeGrid } from "../shell/bikes";
+import { Button, Chips } from "../ui";
 
-export default function Home() {
-  const [segment, setSegment] = useState("all");
-  const [sortBy, setSortBy] = useState("score");
-  const [inStockOnly, setInStockOnly] = useState(false);
-  const [recentSlugs, setRecentSlugs] = useState(() => getRecentlyViewedSlugs());
+const onSale = bikes.filter((bike) => bike.status === "on-sale");
+const best = (key, low) => onSale.filter((bike) => bike[key]).reduce((a, b) => ((low ? b[key] < a[key] : b[key] > a[key]) ? b : a));
+const PAINTS = [["Sunrise orange", "#fb923c"], ["Signal cyan", "#16b4cd"], ["Racing red", "#c81e24"], ["Forest green", "#2f6b46"], ["Pearl white", "#e8ecf2"], ["Midnight", "#1b2438"]];
 
-  useEffect(() => {
-    preconnectOrigins(["https://wsrv.nl", "https://cdn.bikedekho.com", "https://upload.wikimedia.org"]);
-    warmImageCache(
-      topRatedBikes.slice(0, 8).map((bike) => bike.image),
-      { highPriorityCount: 4 }
-    );
+function Hero() {
+  const track = useRef(null);
+  const canvas = useRef(null);
+  const scene = useRef(null);
+  const [paint, setPaint] = useState(PAINTS[0][1]);
+  const [flat, setFlat] = useState(false);
+  const records = useMemo(() => {
+    const [power, seat, mileage, tank] = [best("hp"), best("seat", true), best("kmpl"), best("fullTankKm")];
+    return [
+      [`${num(power.hp)} hp`, "Most powerful engine", power],
+      [`${num(tank.fullTankKm)} km`, "Longest ride on one tank", tank],
+      [`${num(mileage.kmpl)} km/l`, "Best mileage", mileage],
+      [`${num(seat.seat)} mm`, "Lowest seat", seat],
+    ];
   }, []);
 
-  const stats = useMemo(
-    () => [
-      { label: "Bikes in Catalog", value: allBikes.length },
-      { label: "Global Brands", value: brandShowcase.length },
-      { label: "Upcoming Events", value: upcomingEvents.length },
-      { label: "Route Blueprints", value: routes.length },
-    ],
-    []
-  );
-
-  const filteredBikes = useMemo(() => {
-    const filtered = topRatedBikes
-      .filter((bike) => (segment === "all" ? true : bike.segment === segment))
-      .filter((bike) => (inStockOnly ? bike.inventory >= 5 : true));
-
-    const sorted = [...filtered].sort((left, right) => {
-      if (sortBy === "price-low") {
-        return left.priceInr - right.priceInr;
-      }
-      if (sortBy === "price-high") {
-        return right.priceInr - left.priceInr;
-      }
-      if (sortBy === "mileage") {
-        return right.mileageKmpl - left.mileageKmpl;
-      }
-      if (sortBy === "power") {
-        return right.horsepower - left.horsepower;
-      }
-
-      return right.rating - left.rating || right.horsepower - left.horsepower;
-    });
-
-    return sorted.slice(0, 9);
-  }, [inStockOnly, segment, sortBy]);
-
   useEffect(() => {
-    warmImageCache(
-      filteredBikes.slice(0, 6).map((bike) => bike.image),
-      { highPriorityCount: 2 }
-    );
-  }, [filteredBikes]);
-
-  useEffect(() => {
-    const syncRecent = () => setRecentSlugs(getRecentlyViewedSlugs());
-    syncRecent();
-
-    window.addEventListener("motohub:recent-change", syncRecent);
-    window.addEventListener("storage", syncRecent);
+    let gone = false;
+    import("../three/ride")
+      .then(({ mountHero }) => {
+        if (!gone) scene.current = mountHero(canvas.current, track.current);
+      })
+      .catch(() => !gone && setFlat(true));
     return () => {
-      window.removeEventListener("motohub:recent-change", syncRecent);
-      window.removeEventListener("storage", syncRecent);
+      gone = true;
+      scene.current?.dispose();
+      scene.current = null;
     };
   }, []);
 
-  const recentlyViewedBikes = useMemo(
-    () => recentSlugs.map((slug) => findBikeBySlug(slug)).filter(Boolean).slice(0, 6),
-    [recentSlugs]
-  );
-
-  useEffect(() => {
-    if (!recentlyViewedBikes.length) {
-      return;
-    }
-
-    warmImageCache(recentlyViewedBikes.map((bike) => bike.image), { highPriorityCount: 1 });
-  }, [recentlyViewedBikes]);
-
-  const resetFilters = () => {
-    setSegment("all");
-    setSortBy("score");
-    setInStockOnly(false);
-  };
-
   return (
-    <div className="space-y-8 pb-8">
-      {recentlyViewedBikes.length ? (
-        <section>
-          <SectionHeader
-            eyebrow="Quick Return"
-            title="Recently Viewed Bikes"
-            subtitle="Jump back into bikes you inspected in the latest session."
-          />
-          <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-            {recentlyViewedBikes.map((bike) => (
-              <BikeCard key={`recent-${bike.slug}`} bike={bike} compact showCompactInsights={false} />
-            ))}
+    <section className="hero" ref={track} data-flat={flat || undefined} aria-label="MotoHub">
+      <div className="hero-stage">
+        <canvas ref={canvas} role="img" aria-label="A 3D motorcycle riding on two meshed gears. It comes apart as you scroll." />
+      </div>
+      <div className="wrap hero-words">
+        <div className="hero-open">
+          <h1>Know the bike before you buy it</h1>
+          <p className="lead">{bikes.length} motorcycles and scooters sold in India, with specs and prices checked on {dateRange(catalogueDate)}.</p>
+          <div className="row"><Button to="/browse" kind="main">Find a bike</Button><Button to="/compare">Compare three</Button></div>
+          <div className="paints" role="group" aria-label="Paint the bike">
+            {PAINTS.map(([name, hex]) => <button key={hex} type="button" style={{ "--paint": hex }} aria-pressed={paint === hex} aria-label={name} title={name} onClick={() => { setPaint(hex); scene.current?.paint(hex); }} />)}
           </div>
-        </section>
-      ) : null}
+        </div>
+        <div className="hero-records">
+          <h2>Every part has a number</h2>
+          <ul>
+            {records.map(([value, text, bike]) => (
+              <li key={text}><Link to={bike.path}><b className="figures">{value}</b><span>{text}<strong>{bike.fullName}</strong></span></Link></li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+  );
+}
 
-      <section>
-        <SectionHeader
-          eyebrow="Discovery"
-          title="Featured Performance Grid"
-          subtitle="Main bike cards are prioritized. Snapshot and event modules are moved below."
-        />
+const PICKS = {
+  commuter: "Cheap to buy, cheaper to run.",
+  naked: "Quick, light and upright for city streets.",
+  retro: "Old looks, relaxed engines.",
+  adventure: "Long suspension and big tanks for bad roads.",
+  sports: "Clip-ons and full fairings.",
+  cruiser: "Low seats and long highways.",
+  electric: "Charged at home, no gears to learn.",
+};
 
-        <div className="grid gap-4 lg:grid-cols-[240px_minmax(0,1fr)]">
-          <aside className="rounded-3xl border border-slate-200/10 bg-slate-900/65 p-4 h-fit lg:sticky lg:top-24">
-            <div className="inline-flex items-center gap-2 rounded-xl border border-slate-200/12 bg-slate-950/50 px-3 py-2">
-              <SlidersHorizontal className="h-4 w-4 text-cyan-200/75" />
-              <span className="text-xs uppercase tracking-[0.1em] text-slate-300">Filters</span>
-            </div>
+function Lineup() {
+  const [segment, setSegment] = useState("naked");
+  const list = onSale.filter((bike) => bike.segment === segment || (segment === "commuter" && bike.segment === "scooter"));
+  const shown = [...list].sort((a, b) => Boolean(b.image) - Boolean(a.image) || a.priceLow - b.priceLow).slice(0, 4);
+  return (
+    <section className="section wrap">
+      <div className="section-head">
+        <div className="stack"><h2>Pick your kind of riding</h2><p className="muted" aria-live="polite">{PICKS[segment]}</p></div>
+        <Button to={`/browse?type=${segment}`}>All {segments[segment].toLowerCase()} bikes</Button>
+      </div>
+      <Chips label="Kind of bike" value={segment} onChange={setSegment} options={Object.keys(PICKS).map((key) => [key, segments[key]])} />
+      <BikeGrid bikes={shown} />
+    </section>
+  );
+}
 
-            <p className="mt-4 text-[11px] uppercase tracking-[0.12em] text-slate-400">Segment</p>
-            <div className="mt-2 grid gap-2">
-              <button
-                type="button"
-                onClick={() => setSegment("all")}
-                className={`bike-filter-pill rounded-xl px-3 py-2 text-xs font-semibold uppercase tracking-[0.1em] ${
-                  segment === "all"
-                    ? "bg-orange-500 text-slate-950"
-                    : "border border-slate-200/20 text-slate-200"
-                }`}
-              >
-                All
-              </button>
-              {segmentList.slice(0, 7).map((item) => (
-                <button
-                  key={item.slug}
-                  type="button"
-                  onClick={() => setSegment(item.slug)}
-                  className={`bike-filter-pill rounded-xl px-3 py-2 text-xs font-semibold uppercase tracking-[0.1em] ${
-                    segment === item.slug
-                      ? "bg-cyan-400 text-slate-950"
-                      : "border border-slate-200/20 text-slate-200"
-                  }`}
-                >
-                  {item.name}
-                </button>
-              ))}
-            </div>
-
-            <p className="mt-4 text-[11px] uppercase tracking-[0.12em] text-slate-400">Sort</p>
-            <select
-              value={sortBy}
-              onChange={(event) => setSortBy(event.target.value)}
-              className="mt-2 w-full rounded-xl border border-slate-200/15 bg-slate-950/75 px-3 py-2 text-sm text-slate-100 outline-none"
-            >
-              <option value="score">Top rated</option>
-              <option value="price-low">Price: Low to high</option>
-              <option value="price-high">Price: High to low</option>
-              <option value="mileage">Best mileage</option>
-              <option value="power">Highest power</option>
-            </select>
-
-            <label className="mt-4 inline-flex w-full items-center gap-2 rounded-xl border border-slate-200/15 bg-slate-950/75 px-3 py-2 text-sm text-slate-200">
-              <input
-                type="checkbox"
-                checked={inStockOnly}
-                onChange={(event) => setInStockOnly(event.target.checked)}
-                className="h-4 w-4 accent-cyan-400"
-              />
-              In-stock only
-            </label>
-
-            <button
-              type="button"
-              onClick={resetFilters}
-              className="bike-tap mt-4 inline-flex w-full items-center justify-center gap-2 rounded-xl border border-slate-200/20 px-3 py-2 text-xs font-semibold uppercase tracking-[0.1em] text-slate-200 hover:border-slate-200/40"
-            >
-              <RefreshCw className="h-3.5 w-3.5" />
-              Reset
-            </button>
-          </aside>
-
-          {filteredBikes.length === 0 ? (
-            <div className="rounded-3xl border border-dashed border-slate-200/25 bg-slate-900/40 p-8 text-center text-slate-300">
-              No bikes match this filter.
-            </div>
+function Live() {
+  const calendar = useLive("calendar", ({ signal }) => api("/live/calendar", { signal }).then((r) => r.data));
+  const news = useLive("news", ({ signal }) => api("/live/news", { signal }).then((r) => r.data));
+  const next = calendar.data?.rounds.find((round) => new Date(round.endsAt) > new Date());
+  const stories = news.data?.articles.slice(0, 5) || [];
+  const days = next && Math.max(0, Math.ceil((new Date(next.startsAt) - Date.now()) / 86_400_000));
+  return (
+    <section className="live">
+      <div className="wrap live-grid">
+        <Link to="/events" className="next-race">
+          {next ? (
+            <>
+              <span className="next-days figures">{days}</span>
+              <div><h3>{days === 1 ? "day" : "days"} to the {next.name}</h3><p className="muted">{next.circuit}, {dateRange(next.localStart, next.localEnd)}</p></div>
+            </>
           ) : (
-            <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-              {filteredBikes.map((bike) => (
-                <BikeCard key={bike.slug} bike={bike} compact showCompactInsights={false} />
-              ))}
-            </div>
+            <div><h3>MotoGP calendar</h3><p className="muted">{calendar.error ? "The race feed is not answering. Open the page to try again." : "Fetching the next race"}</p></div>
           )}
+        </Link>
+        <div>
+          <div className="section-head"><h2>Fresh from the press</h2><Button to="/news">All news</Button></div>
+          <ul className="headlines">
+            {stories.map((story) => <li key={story.id}><a href={story.url} target="_blank" rel="noreferrer"><span>{story.title}</span><small className="muted">{story.source}, {timeAgo(story.publishedAt)}</small></a></li>)}
+            {!stories.length && <li className="muted">{news.error ? "News is not loading right now." : "Fetching headlines"}</li>}
+          </ul>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function RideLine({ ride }) {
+  const low = Math.min(...ride.elevation);
+  const high = Math.max(...ride.elevation);
+  const points = ride.elevation.map((height, i) => `${((i / (ride.elevation.length - 1)) * 300).toFixed(1)},${(78 - ((height - low) / (high - low || 1)) * 70).toFixed(1)}`);
+  return <svg viewBox="0 0 300 80" preserveAspectRatio="none" aria-hidden="true"><polyline points={points.join(" ")} vectorEffect="non-scaling-stroke" /></svg>;
+}
+
+function RidesStrip() {
+  return (
+    <section className="section wrap">
+      <div className="section-head"><h2>Roads worth a full tank</h2><Button to="/routes">All {rides.length} rides</Button></div>
+      <ul className="ride-strip">
+        {["ladakh-axis", "western-ghats-loop", "eastern-rainline"].map((slug) => rides.find((ride) => ride.slug === slug)).filter(Boolean).map((ride) => (
+          <li key={ride.slug}>
+            <Link to={`/routes?ride=${ride.slug}`}>
+              <RideLine ride={ride} />
+              <h3>{ride.name}</h3>
+              <p className="muted">{ride.distanceKm} km through {ride.region}. Highest point {num(Math.max(...ride.elevation))} m.</p>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+function Recent() {
+  const recent = getBikes(useStore((state) => state.recent)).slice(0, 4);
+  if (recent.length < 2) return null;
+  return <section className="section wrap"><div className="section-head"><h2>You looked at</h2></div><BikeGrid bikes={recent} /></section>;
+}
+
+export default function Home() {
+  return (
+    <>
+      <Hero />
+      <Lineup />
+      <Live />
+      <RidesStrip />
+      <section className="library-call">
+        <div className="wrap">
+          <h2>And 11,700 more from the rest of the world</h2>
+          <p className="lead">From 1890s motorcycles to this year’s cars: every model on Wikidata that has a photo.</p>
+          <Button to="/library" kind="main">Open the library</Button>
         </div>
       </section>
-
-      <section className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-        <article className="rounded-3xl border border-slate-200/10 bg-slate-900/65 p-4">
-          <p className="text-xs uppercase tracking-[0.16em] text-cyan-200/80">Catalog Snapshot</p>
-          <div className="mt-3 space-y-2">
-            {stats.map((item) => (
-              <div
-                key={item.label}
-                className="flex items-center justify-between rounded-xl border border-slate-200/10 bg-slate-950/45 px-3 py-2"
-              >
-                <span className="text-xs uppercase tracking-[0.08em] text-slate-300">{item.label}</span>
-                <span className="text-sm font-semibold text-white">{item.value}</span>
-              </div>
-            ))}
-          </div>
-        </article>
-
-        <article className="rounded-3xl border border-slate-200/10 bg-slate-900/65 p-4">
-          <p className="text-xs uppercase tracking-[0.16em] text-cyan-200/80">Upcoming Events</p>
-          <div className="mt-3 space-y-2">
-            {upcomingEvents.slice(0, 3).map((event) => (
-              <div key={event.id} className="rounded-xl border border-slate-200/10 bg-slate-950/45 px-3 py-2">
-                <p className="text-xs uppercase tracking-[0.08em] text-slate-400">{event.type}</p>
-                <p className="text-sm font-semibold text-white">{event.name}</p>
-                <p className="mt-1 inline-flex items-center gap-1 text-xs text-slate-300">
-                  <CalendarDays className="h-3.5 w-3.5" />
-                  {event.city}
-                </p>
-              </div>
-            ))}
-          </div>
-          <Link to="/events" className="mt-3 inline-flex items-center gap-1 text-xs text-cyan-200">
-            Open events
-            <ArrowRight className="h-3.5 w-3.5" />
-          </Link>
-        </article>
-
-        <article className="rounded-3xl border border-slate-200/10 bg-slate-900/65 p-4">
-          <p className="text-xs uppercase tracking-[0.16em] text-cyan-200/80">Popular Routes</p>
-          <div className="mt-3 space-y-2">
-            {routes.slice(0, 3).map((route) => (
-              <div key={route.id} className="rounded-xl border border-slate-200/10 bg-slate-950/45 px-3 py-2">
-                <p className="text-sm font-semibold text-white">{route.name}</p>
-                <p className="mt-1 inline-flex items-center gap-1 text-xs text-slate-300">
-                  <MapPin className="h-3.5 w-3.5" />
-                  {route.region}
-                </p>
-              </div>
-            ))}
-          </div>
-          <Link to="/routes" className="mt-3 inline-flex items-center gap-1 text-xs text-cyan-200">
-            Open routes
-            <ArrowRight className="h-3.5 w-3.5" />
-          </Link>
-        </article>
-
-        <article className="rounded-3xl border border-slate-200/10 bg-slate-900/65 p-4">
-          <p className="text-xs uppercase tracking-[0.16em] text-cyan-200/80">News Desk</p>
-          <div className="mt-3 space-y-2">
-            {editorialNews.slice(0, 3).map((article) => (
-              <div key={article.id} className="rounded-xl border border-slate-200/10 bg-slate-950/45 px-3 py-2">
-                <p className="text-[10px] uppercase tracking-[0.08em] text-slate-400">{article.category}</p>
-                <p className="text-sm font-semibold text-white line-clamp-2">{article.title}</p>
-                <p className="mt-1 inline-flex items-center gap-1 text-xs text-slate-300">
-                  <Newspaper className="h-3.5 w-3.5" />
-                  {article.source}
-                </p>
-              </div>
-            ))}
-          </div>
-          <Link to="/news" className="mt-3 inline-flex items-center gap-1 text-xs text-cyan-200">
-            Open news
-            <ArrowRight className="h-3.5 w-3.5" />
-          </Link>
-        </article>
-
-        <article className="rounded-3xl border border-slate-200/10 bg-gradient-to-br from-slate-900/80 via-cyan-950/20 to-orange-950/20 p-4 md:col-span-2 xl:col-span-1">
-          <p className="text-xs uppercase tracking-[0.14em] text-cyan-200/80">Quick Actions</p>
-          <p className="mt-2 text-sm text-slate-300">
-            Avg catalog price {formatCurrency(Math.round(allBikes.reduce((sum, bike) => sum + bike.priceInr, 0) / allBikes.length))}
-          </p>
-          <div className="mt-3 flex flex-wrap gap-2">
-            <Link
-              to="/compare"
-              className="inline-flex rounded-lg bg-orange-400 px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.08em] text-slate-950"
-            >
-              Compare
-            </Link>
-            <Link
-              to="/brands"
-              className="inline-flex rounded-lg border border-slate-200/25 px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.08em] text-slate-100"
-            >
-              Brands
-            </Link>
-          </div>
-        </article>
-      </section>
-    </div>
+      <Recent />
+    </>
   );
 }

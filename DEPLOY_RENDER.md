@@ -14,10 +14,11 @@ This repo is configured to run frontend + backend on a single Render Web Service
 3. Select this repository and deploy using `render.yaml`.
 4. Wait for first build to complete.
 5. Open the generated `https://<service>.onrender.com` URL.
-6. Add `CORS_ORIGINS` in service environment variables if frontend is on a different domain.
+6. Set `ADMIN_TOKEN` to a long random value. The admin page stays locked without it.
+7. Add `CORS_ORIGINS` in service environment variables if frontend is on a different domain.
 
-## Optional persistence for CMS data
-- Current JSON CMS storage is file-based in `backend/data`.
+## Keeping accounts and listings
+- Accounts, saved garages, events and dealers are stored in files in `backend/data`.
 - `DATA_DIR` is already set in `render.yaml`.
 - Current default `DATA_DIR` is `/tmp/motohub-data` (writable but ephemeral on restart).
 - For full persistence across redeploy/restart, attach a persistent disk and point `DATA_DIR` to disk mount path.

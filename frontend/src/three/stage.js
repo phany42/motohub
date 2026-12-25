@@ -1,0 +1,83 @@
+import { WebGLRenderer, Scene, PerspectiveCamera, SRGBColorSpace, ACESFilmicToneMapping, DirectionalLight, PointLight, AmbientLight } from "three";
+import { studioLight, disposeScene } from "./parts";
+
+export const calmMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+// Shared set-up for both 3D scenes: draws only while on screen and in a visible tab,
+// and hands everything back when the page moves on. Three.js needs a frame loop, so
+// this is the one place that animates with JavaScript.
+export function createStage(canvas, { fov = 32, onFrame, onSize, still = false }) {
+  const renderer = new WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: "low-power" });
+  renderer.outputColorSpace = SRGBColorSpace;
+  renderer.toneMapping = ACESFilmicToneMapping;
+  const scene = new Scene();
+  const camera = new PerspectiveCamera(fov, 1, 0.1, 100);
+  scene.environment = studioLight(renderer);
+  scene.environmentIntensity = 0.55;
+
+  const key = new DirectionalLight("#eaf4ff", 2.2);
+  key.position.set(3, 6, 6);
+  const cool = new PointLight("#22d3ee", 60, 40);
+  cool.position.set(-6, 2.5, 3);
+  const warm = new PointLight("#fb923c", 60, 40);
+  warm.position.set(6, -1.5, 3.5);
+  scene.add(key, cool, warm, new AmbientLight("#8fa7c8", 0.4));
+
+  let frame = 0;
+  let last = 0;
+  let visible = true;
+  const draw = (now) => {
+    const delta = Math.min(0.05, (now - last) / 1000 || 0);
+    last = now;
+    onFrame(delta, now / 1000);
+    renderer.render(scene, camera);
+  };
+  const loop = (now) => {
+    frame = 0;
+    draw(now);
+    start();
+  };
+  function start() {
+    if (!frame && visible && !still && !document.hidden) frame = requestAnimationFrame(loop);
+  }
+  function stop() {
+    cancelAnimationFrame(frame);
+    frame = 0;
+  }
+  const sizes = new ResizeObserver(([entry]) => {
+    const { width, height } = entry.contentRect;
+    if (!width || !height) return;
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.75));
+    renderer.setSize(width, height, false);
+    camera.aspect = width / height;
+    onSize?.(camera, width, height);
+    camera.updateProjectionMatrix();
+    draw(performance.now());
+  });
+  const sight = new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    if (visible) start();
+    else stop();
+  });
+  const onTab = () => (document.hidden ? stop() : start());
+  document.addEventListener("visibilitychange", onTab);
+
+  return {
+    scene, camera, lights: { key, cool, warm },
+    run() {
+      sizes.observe(canvas);
+      sight.observe(canvas);
+      start();
+    },
+    redraw: () => draw(performance.now()),
+    dispose() {
+      stop();
+      sizes.disconnect();
+      sight.disconnect();
+      document.removeEventListener("visibilitychange", onTab);
+      disposeScene(scene);
+      renderer.dispose();
+      renderer.forceContextLoss();
+    },
+  };
+}

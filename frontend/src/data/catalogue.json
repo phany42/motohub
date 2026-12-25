@@ -1,0 +1,4968 @@
+{
+ "checked": "2026-12-25",
+ "bikes": [
+  {
+   "brand": "royal-enfield",
+   "slug": "hunter-350",
+   "name": "Hunter 350",
+   "segment": "retro",
+   "electric": false,
+   "cc": 349,
+   "cylinders": 1,
+   "cooling": "Air and oil",
+   "hp": 20.2,
+   "hpRpm": 6100,
+   "nm": 27,
+   "nmRpm": 4000,
+   "gears": 5,
+   "gearbox": "5 Speed Manual",
+   "drive": "Chain Drive",
+   "clutch": "Assist And Slipper Clutch",
+   "kmpl": 35,
+   "kmplSource": "owners",
+   "tank": 13,
+   "topSpeed": 130,
+   "weight": 181,
+   "seat": 790,
+   "clearance": 160,
+   "wheelbase": 1370,
+   "brakes": "Single Channel ABS",
+   "frontBrake": "Disc, 300 mm, 2 piston caliper",
+   "rearBrake": "Drum, 153 mm",
+   "frontSuspension": "Telescopic, 41mm forks, 130mm travel",
+   "rearSuspension": "Twin tube emulsion shock absorbers with 6-step adjustable preload",
+   "frontTyre": "100/80 - 17",
+   "rearTyre": "120/80 - 17",
+   "tubeless": false,
+   "traction": false,
+   "priceLow": 137640,
+   "priceHigh": 172445,
+   "colors": [
+    {
+     "name": "Factory Black",
+     "hex": [
+      "#0B0C0D"
+     ]
+    },
+    {
+     "name": "Tarmac Black",
+     "hex": [
+      "#0A1728"
+     ]
+    },
+    {
+     "name": "Graphite Grey",
+     "hex": [
+      "#494E52"
+     ]
+    },
+    {
+     "name": "Dapper Grey",
+     "hex": [
+      "#43474C"
+     ]
+    },
+    {
+     "name": "Rio White",
+     "hex": [
+      "#F1F0EC"
+     ]
+    },
+    {
+     "name": "Mumbai Yellow",
+     "hex": [
+      "#E9BB42",
+      "#183963"
+     ]
+    },
+    {
+     "name": "Moonshot White",
+     "hex": [
+      "#ECF1F6"
+     ]
+    },
+    {
+     "name": "Tokyo Black",
+     "hex": [
+      "#D6DBD7",
+      "#242529"
+     ]
+    }
+   ],
+   "image": {
+    "kind": "studio",
+    "src": "https://wsrv.nl/?url=cdn.bikedekho.com%2Fprocessedimages%2Froyal-enfield%2Froadstar%2Fsource%2Froadstar68c28d299fba9.jpg&output=png&w=1200&h=800&fit=contain"
+   },
+   "status": "on-sale"
+  },
+  {
+   "brand": "royal-enfield",
+   "slug": "classic-350",
+   "name": "Classic 350",
+   "segment": "retro",
+   "electric": false,
+   "cc": 349,
+   "cylinders": 1,
+   "cooling": "Air and oil",
+   "hp": 20.2,
+   "hpRpm": 6100,
+   "nm": 27,
+   "nmRpm": 4000,
+   "gears": 5,
+   "gearbox": "5 Speed Manual",
+   "drive": "Chain Drive",
+   "clutch": "Wet Multiplate",
+   "kmpl": 35,
+   "kmplSource": "owners",
+   "tank": 13,
+   "topSpeed": 115,
+   "weight": 195,
+   "seat": 805,
+   "clearance": 170,
+   "wheelbase": 1390,
+   "brakes": "Single Channel ABS",
+   "frontBrake": "Disc, 300 mm, 2 piston caliper",
+   "rearBrake": "Drum, 152.5 mm",
+   "frontSuspension": "Telescopic, 41 mm forks, 130 mm travel",
+   "rearSuspension": "Twin tube emulsion shock absorbers with 6-step adjustable preload",
+   "frontTyre": "100/90 - 19",
+   "rearTyre": "120/80 - 18",
+   "tubeless": false,
+   "traction": false,
+   "priceLow": 188934,
+   "priceHigh": 226069,
+   "colors": [
+    {
+     "name": "Redditch Red",
+     "hex": [
+      "#92060F"
+     ]
+    },
+    {
+     "name": "Madras Red",
+     "hex": [
+      "#9A011F"
+     ]
+    },
+    {
+     "name": "Medallion Bronze",
+     "hex": [
+      "#7C6A5E",
+      "#E7E4DD"
+     ]
+    },
+    {
+     "name": "Commando Sand",
+     "hex": [
+      "#77613D"
+     ]
+    },
+    {
+     "name": "Gorkha Green",
+     "hex": [
+      "#6E6757"
+     ]
+    },
+    {
+     "name": "Gun Grey",
+     "hex": [
+      "#454545"
+     ]
+    },
+    {
+     "name": "Stealth Black",
+     "hex": [
+      "#191919"
+     ]
+    },
+    {
+     "name": "Signature White",
+     "hex": [
+      "#FAFAFA"
+     ]
+    }
+   ],
+   "image": {
+    "kind": "studio",
+    "src": "https://wsrv.nl/?url=cdn.bikedekho.com%2Fprocessedimages%2Froyal-enfield%2Fclassic350%2Fsource%2Fclassic35068b6db31f3948.jpg&output=png&w=1200&h=800&fit=contain"
+   },
+   "status": "on-sale"
+  },
+  {
+   "brand": "royal-enfield",
+   "slug": "interceptor-650",
+   "name": "Interceptor 650",
+   "segment": "retro",
+   "electric": false,
+   "cc": 648,
+   "cylinders": 2,
+   "cooling": "Air and oil",
+   "hp": 47,
+   "hpRpm": 7150,
+   "nm": 52,
+   "nmRpm": 5250,
+   "gears": 6,
+   "gearbox": "6 Speed Manual",
+   "drive": "Chain Drive",
+   "clutch": "Assist And Slipper Clutch",
+   "kmpl": 24,
+   "kmplSource": "owners",
+   "tank": 13.7,
+   "topSpeed": 169,
+   "weight": 218,
+   "seat": 804,
+   "clearance": 174,
+   "wheelbase": 1398,
+   "brakes": "Dual Channel ABS",
+   "frontBrake": "Disc, 320 mm, 2 piston caliper",
+   "rearBrake": "Disc, 240 mm, 1 piston caliper",
+   "frontSuspension": "41mm dia front fork, 110mm travel",
+   "rearSuspension": "Twin, Coil-over Shocks, 88mm travel",
+   "frontTyre": "100/90 - 18",
+   "rearTyre": "130/70 - 18",
+   "tubeless": false,
+   "traction": false,
+   "priceLow": 337909,
+   "priceHigh": 369137,
+   "colors": [
+    {
+     "name": "Cali Green",
+     "hex": [
+      "#004E47"
+     ]
+    },
+    {
+     "name": "Canyon Red",
+     "hex": [
+      "#D30707"
+     ]
+    },
+    {
+     "name": "Sunset Strip",
+     "hex": [
+      "#1C1C1B",
+      "#872124"
+     ]
+    },
+    {
+     "name": "Black Ray",
+     "hex": [
+      "#3E3E3E"
+     ]
+    },
+    {
+     "name": "Mark 2",
+     "hex": [
+      "#F9F3F0"
+     ]
+    }
+   ],
+   "image": {
+    "kind": "studio",
+    "src": "https://wsrv.nl/?url=cdn.bikedekho.com%2Fprocessedimages%2Froyal-enfield%2Finterceptor-650%2Fsource%2Finterceptor-65068d2a18d38989.jpg&output=png&w=1200&h=800&fit=contain"
+   },
+   "status": "on-sale"
+  },
+  {
+   "brand": "royal-enfield",
+   "slug": "himalayan-450",
+   "name": "Himalayan 450",
+   "segment": "adventure",
+   "electric": false,
+   "cc": 451.65,
+   "cylinders": 1,
+   "cooling": "Liquid",
+   "hp": 39.47,
+   "hpRpm": 8000,
+   "nm": 40,
+   "nmRpm": 5500,
+   "gears": 6,
+   "gearbox": "6 Speed Manual",
+   "drive": "Chain Drive",
+   "clutch": "Assist And Slipper Clutch",
+   "kmpl": 30,
+   "kmplSource": "owners",
+   "tank": 17,
+   "topSpeed": 165,
+   "weight": 196,
+   "seat": 825,
+   "clearance": 230,
+   "wheelbase": 1510,
+   "brakes": "Switchable ABS",
+   "frontBrake": "Disc, 320 mm, 2 piston caliper",
+   "rearBrake": "Disc, 270 mm, 1 piston caliper",
+   "frontSuspension": "Upside Down Fork, 43mm",
+   "rearSuspension": "Linkage Type Monoshock",
+   "frontTyre": "90/90 - 21",
+   "rearTyre": "140/80 - R17",
+   "tubeless": false,
+   "traction": false,
+   "priceLow": 308029,
+   "priceHigh": 339564,
+   "colors": [
+    {
+     "name": "Kaza Brown",
+     "hex": [
+      "#D2CFCA"
+     ]
+    },
+    {
+     "name": "Slate Poppy Blue",
+     "hex": [
+      "#55565D"
+     ]
+    },
+    {
+     "name": "Kamet White",
+     "hex": [
+      "#DBE2E1"
+     ]
+    },
+    {
+     "name": "Hanle Black",
+     "hex": [
+      "#5B5D5F"
+     ]
+    },
+    {
+     "name": "Mana Black",
+     "hex": [
+      "#44494C"
+     ]
+    }
+   ],
+   "image": {
+    "kind": "studio",
+    "src": "https://wsrv.nl/?url=cdn.bikedekho.com%2Fprocessedimages%2Froyal-enfield%2Fhimalayan-450%2Fsource%2Fhimalayan-45068a7118d1ae55.jpg&output=png&w=1200&h=800&fit=contain"
+   },
+   "status": "on-sale"
+  },
+  {
+   "brand": "yamaha",
+   "slug": "r15m",
+   "name": "R15 V4",
+   "segment": "sports",
+   "electric": false,
+   "cc": 155,
+   "cylinders": 1,
+   "cooling": "Liquid",
+   "hp": 18.1,
+   "hpRpm": 10000,
+   "nm": 14.2,
+   "nmRpm": 7500,
+   "gears": 6,
+   "gearbox": "6 Speed Manual",
+   "drive": "Chain Drive",
+   "clutch": "Assist And Slipper Clutch",
+   "kmpl": 46,
+   "kmplSource": "owners",
+   "tank": 11,
+   "topSpeed": 140,
+   "weight": 141,
+   "seat": 815,
+   "clearance": 170,
+   "wheelbase": 1325,
+   "brakes": "Dual Channel ABS",
+   "frontBrake": "Disc, 282 mm, 2 piston caliper",
+   "rearBrake": "Disc, 220 mm, 1 piston caliper",
+   "frontSuspension": "Upside Down Front Forks",
+   "rearSuspension": "Linked-Type Monocross Suspension",
+   "frontTyre": "100/80 - 17",
+   "rearTyre": "140/70 - R17",
+   "tubeless": true,
+   "modes": "Track and Street",
+   "traction": true,
+   "priceLow": 177273,
+   "priceHigh": 202930,
+   "colors": [
+    {
+     "name": "Intensity White",
+     "hex": [
+      "#D9D7D8"
+     ]
+    },
+    {
+     "name": "Racing Blue",
+     "hex": [
+      "#6573C4"
+     ]
+    },
+    {
+     "name": "Matte Pearl White",
+     "hex": [
+      "#E6E6E6"
+     ]
+    },
+    {
+     "name": "Metallic Black",
+     "hex": [
+      "#000000"
+     ]
+    },
+    {
+     "name": "Dark Knight",
+     "hex": [
+      "#010005"
+     ]
+    },
+    {
+     "name": "MotoGP Edition New",
+     "hex": [
+      "#242424",
+      "#2E47D2"
+     ]
+    },
+    {
+     "name": "Matte White Pearl",
+     "hex": [
+      "#F8F8F8",
+      "#6397E0"
+     ]
+    },
+    {
+     "name": "Metallic Grey",
+     "hex": [
+      "#D7D7D7",
+      "#2D2D2D"
+     ]
+    }
+   ],
+   "image": {
+    "kind": "studio",
+    "src": "https://wsrv.nl/?url=cdn.bikedekho.com%2Fprocessedimages%2Fyamaha%2Fr15-v4%2Fsource%2Fr15-v468bbb605ad77f.jpg&output=png&w=1200&h=800&fit=contain"
+   },
+   "status": "on-sale"
+  },
+  {
+   "brand": "yamaha",
+   "slug": "mt-15-v2",
+   "name": "MT-15 V2",
+   "segment": "naked",
+   "electric": false,
+   "cc": 155,
+   "cylinders": 1,
+   "cooling": "Liquid",
+   "hp": 18.1,
+   "hpRpm": 10000,
+   "nm": 14.1,
+   "nmRpm": 7500,
+   "gears": 6,
+   "gearbox": "6 Speed Manual",
+   "drive": "Chain Drive",
+   "clutch": "Assist And Slipper Clutch",
+   "kmpl": 47,
+   "kmplSource": "owners",
+   "tank": 10,
+   "topSpeed": 130,
+   "weight": 141,
+   "seat": 810,
+   "clearance": 170,
+   "wheelbase": 1325,
+   "brakes": "Dual Channel ABS",
+   "frontBrake": "Disc, 282 mm, 2 piston caliper",
+   "rearBrake": "Disc, 220 mm, 1 piston caliper",
+   "frontSuspension": "Upside Down Front Forks",
+   "rearSuspension": "Linked-type Monocross suspension",
+   "frontTyre": "100/80 - 17",
+   "rearTyre": "140/70 - R17",
+   "tubeless": true,
+   "traction": true,
+   "priceLow": 168179,
+   "priceHigh": 178303,
+   "colors": [
+    {
+     "name": "Metallic Black",
+     "hex": [
+      "#323232"
+     ]
+    },
+    {
+     "name": "Metallic Silver Cyan",
+     "hex": [
+      "#D8D8D8"
+     ]
+    },
+    {
+     "name": "MotoGP Edition",
+     "hex": [
+      "#222222"
+     ]
+    },
+    {
+     "name": "Ice Storm",
+     "hex": [
+      "#F6F8F7"
+     ]
+    },
+    {
+     "name": "Vivid Violet Metallic",
+     "hex": [
+      "#4F417F"
+     ]
+    },
+    {
+     "name": "Metallic Black DLX",
+     "hex": [
+      "#6A6A6A"
+     ]
+    }
+   ],
+   "image": {
+    "kind": "studio",
+    "src": "https://wsrv.nl/?url=cdn.bikedekho.com%2Fprocessedimages%2Fyamaha%2Fmt-15-v2%2Fsource%2Fmt-15-v26911d208c13e4.jpg&output=png&w=1200&h=800&fit=contain"
+   },
+   "status": "on-sale"
+  },
+  {
+   "brand": "yamaha",
+   "slug": "fz-x",
+   "name": "FZ-X",
+   "segment": "commuter",
+   "electric": false,
+   "cc": 149,
+   "cylinders": 1,
+   "cooling": "Air",
+   "hp": 12.2,
+   "hpRpm": 7250,
+   "nm": 13.3,
+   "nmRpm": 5500,
+   "gears": 5,
+   "gearbox": "5 Speed Manual",
+   "drive": "Chain Drive",
+   "clutch": "Wet Multiplate",
+   "kmpl": 47,
+   "kmplSource": "owners",
+   "tank": 10,
+   "topSpeed": 110,
+   "weight": 139,
+   "seat": 810,
+   "clearance": 165,
+   "wheelbase": 1330,
+   "brakes": "Single Channel ABS",
+   "frontBrake": "Disc, 282 mm, 2 piston caliper",
+   "rearBrake": "Disc, 220 mm, 1 piston caliper",
+   "frontSuspension": "Telescopic Fork, 41mm Inner Tube Diameter, with Fork Boot",
+   "rearSuspension": "7-Step Adjustable Monocross Suspension",
+   "frontTyre": "100/80 - 17",
+   "rearTyre": "140/60 - R17",
+   "tubeless": true,
+   "traction": true,
+   "priceLow": 127114,
+   "priceHigh": 134922,
+   "colors": [
+    {
+     "name": "Metallic Black",
+     "hex": [
+      "#3A3A3A"
+     ]
+    },
+    {
+     "name": "Dark Matte Blue",
+     "hex": [
+      "#2A3866"
+     ]
+    },
+    {
+     "name": "Dark Matte Blue Purple",
+     "hex": [
+      "#4A609F"
+     ]
+    }
+   ],
+   "image": {
+    "kind": "studio",
+    "src": "https://wsrv.nl/?url=cdn.bikedekho.com%2Fprocessedimages%2Fyamaha%2Ffz-x%2Fsource%2Ffz-x692e7191ae8ec.jpg&output=png&w=1200&h=800&fit=contain"
+   },
+   "status": "on-sale"
+  },
+  {
+   "brand": "yamaha",
+   "slug": "r3",
+   "name": "R3",
+   "segment": "sports",
+   "electric": false,
+   "cc": 321,
+   "cylinders": 2,
+   "cooling": "Liquid",
+   "hp": 41.4,
+   "hpRpm": 10750,
+   "nm": 29.5,
+   "nmRpm": 9000,
+   "gears": 6,
+   "gearbox": "6 Speed Manual",
+   "drive": "Chain Drive",
+   "clutch": "Wet Multiplate",
+   "kmpl": 29.5,
+   "kmplSource": "owners",
+   "tank": 14,
+   "topSpeed": 170,
+   "weight": 169,
+   "seat": 780,
+   "clearance": 160,
+   "wheelbase": 1380,
+   "brakes": "Dual Channel ABS",
+   "frontBrake": "Disc, 298 mm, 2 piston caliper",
+   "rearBrake": "Disc, 220 mm, 1 piston caliper",
+   "frontSuspension": "USD Telescopic Forks",
+   "rearSuspension": "Mono-cross Rear Suspension",
+   "frontTyre": "110/70 - R17",
+   "rearTyre": "140/70 - R17",
+   "tubeless": true,
+   "traction": false,
+   "priceLow": 339332,
+   "priceHigh": 339332,
+   "colors": [
+    {
+     "name": "Yamaha Black",
+     "hex": [
+      "#252525"
+     ]
+    },
+    {
+     "name": "Icon Blue",
+     "hex": [
+      "#03056A"
+     ]
+    }
+   ],
+   "image": {
+    "kind": "studio",
+    "src": "https://wsrv.nl/?url=cdn.bikedekho.com%2Fprocessedimages%2Fyamaha%2F2021-r3%2Fsource%2F2021-r36911d35207841.jpg&output=png&w=1200&h=800&fit=contain"
+   },
+   "status": "discontinued"
+  },
+  {
+   "brand": "honda",
+   "slug": "cb350-rs",
+   "name": "CB350RS",
+   "segment": "retro",
+   "electric": false,
+   "cc": 348.36,
+   "cylinders": 1,
+   "cooling": "Air",
+   "hp": 20.78,
+   "hpRpm": 5500,
+   "nm": 30,
+   "nmRpm": 3000,
+   "gears": 5,
+   "gearbox": "5 Speed Manual",
+   "drive": "Chain Drive",
+   "clutch": "Wet Multiplate",
+   "kmpl": 35,
+   "kmplSource": "owners",
+   "tank": 15,
+   "topSpeed": 122,
+   "weight": 180,
+   "seat": 800,
+   "clearance": 168,
+   "wheelbase": 1441,
+   "brakes": "Dual Channel ABS",
+   "frontBrake": "Disc, 310 mm, 2 piston caliper",
+   "rearBrake": "Disc, 240 mm, 1 piston caliper",
+   "frontSuspension": "Telescopic",
+   "rearSuspension": "Twin Shock",
+   "frontTyre": "100/90 - 19",
+   "rearTyre": "150/70 - 17",
+   "tubeless": true,
+   "traction": true,
+   "priceLow": 199900,
+   "priceHigh": 199900,
+   "colors": [
+    {
+     "name": "Pearl Siren Blue",
+     "hex": [
+      "#023576"
+     ]
+    },
+    {
+     "name": "Rebel Red Metallic",
+     "hex": [
+      "#301212"
+     ]
+    },
+    {
+     "name": "Pearl Deep Ground Grey",
+     "hex": [
+      "#5B5E55"
+     ]
+    },
+    {
+     "name": "Pearl Igneous Black",
+     "hex": [
+      "#0F0F0F"
+     ]
+    },
+    {
+     "name": "Matt Axis Gray Metallic",
+     "hex": [
+      "#393939"
+     ]
+    }
+   ],
+   "image": {
+    "kind": "studio",
+    "src": "https://wsrv.nl/?url=cdn.bikedekho.com%2Fprocessedimages%2Fhonda%2Fcb-350-x-scrambler%2Fsource%2Fcb-350-x-scrambler68ce3f673820a.jpg&output=png&w=1200&h=800&fit=contain"
+   },
+   "status": "expected"
+  },
+  {
+   "brand": "honda",
+   "slug": "hornet-2-0",
+   "name": "Hornet 2.0",
+   "segment": "naked",
+   "electric": false,
+   "cc": 184.4,
+   "cylinders": 1,
+   "cooling": "Air",
+   "hp": 17.03,
+   "hpRpm": 8500,
+   "nm": 15.9,
+   "nmRpm": 6000,
+   "gears": 5,
+   "gearbox": "5 Speed Manual",
+   "drive": "Chain Drive",
+   "clutch": "Assist And Slipper Clutch",
+   "kmpl": 45,
+   "kmplSource": "owners",
+   "tank": 12,
+   "topSpeed": 130,
+   "weight": 142,
+   "seat": 790,
+   "clearance": 168,
+   "wheelbase": 1356,
+   "brakes": "Dual Channel ABS",
+   "frontBrake": "Disc, 276 mm, 2 piston caliper",
+   "rearBrake": "Disc, 220 mm, 1 piston caliper",
+   "frontSuspension": "Upside down Fork (USD)",
+   "rearSuspension": "Monoshock",
+   "frontTyre": "110/70 - 17",
+   "rearTyre": "140/70 - 17",
+   "tubeless": true,
+   "traction": true,
+   "priceLow": 150312,
+   "priceHigh": 150312,
+   "colors": [
+    {
+     "name": "Radiant Red Metallic",
+     "hex": [
+      "#D20320"
+     ]
+    },
+    {
+     "name": "Athletic Blue Metallic",
+     "hex": [
+      "#005CAB"
+     ]
+    },
+    {
+     "name": "Pearl Igneous Black",
+     "hex": [
+      "#505155"
+     ]
+    },
+    {
+     "name": "Matte Axis Grey Metallic",
+     "hex": [
+      "#606267"
+     ]
+    }
+   ],
+   "image": {
+    "kind": "studio",
+    "src": "https://wsrv.nl/?url=cdn.bikedekho.com%2Fprocessedimages%2Fhonda%2Fhornet-20%2Fsource%2Fhornet-2068a6fd6482456.jpg&output=png&w=1200&h=800&fit=contain"
+   },
+   "status": "on-sale"
+  },
+  {
+   "brand": "honda",
+   "slug": "cbr650r",
+   "name": "CBR650R",
+   "segment": "sports",
+   "electric": false,
+   "cc": 649,
+   "cylinders": 4,
+   "cooling": "Liquid",
+   "hp": 93.8,
+   "hpRpm": 12000,
+   "nm": 63,
+   "nmRpm": 9500,
+   "gears": 6,
+   "gearbox": "6 Speed Manual",
+   "drive": "Chain Drive",
+   "clutch": "E-Clutch",
+   "kmpl": 19,
+   "kmplSource": "owners",
+   "tank": 15.4,
+   "weight": 209,
+   "seat": 810,
+   "clearance": 130,
+   "wheelbase": 1450,
+   "brakes": "Dual Channel ABS",
+   "frontBrake": "Disc, 310 mm, 4 piston caliper",
+   "rearBrake": "Disc, 240 mm, 1 piston caliper",
+   "frontSuspension": "Showa SFF USD fork",
+   "rearSuspension": "Monoshock damper with 10 stage pre-load adjuster",
+   "frontTyre": "120/70 - 17",
+   "rearTyre": "180/55 - 17",
+   "tubeless": true,
+   "traction": true,
+   "priceLow": 1114362,
+   "priceHigh": 1114362,
+   "colors": [
+    {
+     "name": "Matte Gunpowder Black Metallic",
+     "hex": [
+      "#242324"
+     ]
+    },
+    {
+     "name": "Grand Prix Red",
+     "hex": [
+      "#E2383F"
+     ]
+    }
+   ],
+   "image": {
+    "kind": "studio",
+    "src": "https://wsrv.nl/?url=cdn.bikedekho.com%2Fprocessedimages%2Fhonda%2F2025-cbr650r%2Fsource%2F2025-cbr650r68ce410bb5c8b.jpg&output=png&w=1200&h=800&fit=contain"
+   },
+   "status": "discontinued"
+  },
+  {
+   "brand": "honda",
+   "slug": "transalp-xl750",
+   "name": "Transalp XL750",
+   "segment": "adventure",
+   "electric": false,
+   "cc": 755,
+   "cylinders": 2,
+   "cooling": "Liquid",
+   "hp": 90.5,
+   "hpRpm": 9500,
+   "nm": 75,
+   "nmRpm": 7250,
+   "gears": 6,
+   "gearbox": "6 Speed Manual",
+   "drive": "Chain Drive",
+   "clutch": "E-Clutch",
+   "tank": 16.9,
+   "topSpeed": 180,
+   "weight": 208,
+   "seat": 850,
+   "clearance": 210,
+   "wheelbase": 1560,
+   "brakes": "Dual Channel ABS",
+   "frontBrake": "Disc, 310 mm, 4 piston caliper",
+   "rearBrake": "Disc, 256 mm, 1 piston caliper",
+   "frontSuspension": "Showa SFF-CA USD Forks",
+   "rearSuspension": "Pro-Link rear monoshock",
+   "frontTyre": "90/90 - 21",
+   "rearTyre": "150/70 R18",
+   "tubeless": false,
+   "modes": "Sport, Standard, Rain, Gravel and User",
+   "traction": true,
+   "priceLow": 1320000,
+   "priceHigh": 1320000,
+   "colors": [
+    {
+     "name": "Pearl Deep Mud Gray",
+     "hex": [
+      "#3B3839"
+     ]
+    },
+    {
+     "name": "Ross White",
+     "hex": [
+      "#D3D1D1",
+      "#0B153F"
+     ]
+    }
+   ],
+   "image": {
+    "kind": "studio",
+    "src": "https://wsrv.nl/?url=cdn.bikedekho.com%2Fprocessedimages%2Fhonda%2Fxl750-transalp-2025%2Fsource%2Fxl750-transalp-202568ce4dae498a4.jpg&output=png&w=1200&h=800&fit=contain"
+   },
+   "status": "on-sale"
+  },
+  {
+   "brand": "ktm",
+   "slug": "duke-250",
+   "name": "250 Duke",
+   "segment": "naked",
+   "electric": false,
+   "cc": 249.07,
+   "cylinders": 1,
+   "cooling": "Liquid",
+   "hp": 30.57,
+   "hpRpm": 9250,
+   "nm": 25,
+   "nmRpm": 7250,
+   "gears": 6,
+   "gearbox": "6 Speed Manual",
+   "drive": "Chain Drive",
+   "clutch": "Assist And Slipper Clutch",
+   "kmpl": 32,
+   "kmplSource": "owners",
+   "tank": 15,
+   "topSpeed": 148,
+   "weight": 162.8,
+   "seat": 800,
+   "clearance": 176,
+   "wheelbase": 1370,
+   "brakes": "Supermoto ABS",
+   "frontBrake": "Disc, 320 mm, 4 piston caliper",
+   "rearBrake": "Disc, 240 mm, 2 piston caliper",
+   "frontSuspension": "WP APEX USD forks, 43mm diameter",
+   "rearSuspension": "WP APEX Monoshock, 10-step preload adjustable",
+   "frontTyre": "110/70 - R17",
+   "rearTyre": "150/60 - R17",
+   "tubeless": true,
+   "modes": "Track and Street",
+   "traction": false,
+   "priceLow": 227635,
+   "priceHigh": 227635,
+   "colors": [
+    {
+     "name": "Metallic Silver",
+     "hex": [
+      "#BFBFBF"
+     ]
+    },
+    {
+     "name": "Slate Grey",
+     "hex": [
+      "#C0C0C0"
+     ]
+    },
+    {
+     "name": "Ebony Black",
+     "hex": [
+      "#000004"
+     ]
+    }
+   ],
+   "image": {
+    "kind": "studio",
+    "src": "https://wsrv.nl/?url=cdn.bikedekho.com%2Fprocessedimages%2Fktm%2F2024-250-duke%2Fsource%2F2024-250-duke68ce501b2f5b7.jpg&output=png&w=1200&h=800&fit=contain"
+   },
+   "status": "on-sale"
+  },
+  {
+   "brand": "ktm",
+   "slug": "duke-390",
+   "name": "390 Duke",
+   "segment": "naked",
+   "electric": false,
+   "cc": 349.32,
+   "cylinders": 1,
+   "cooling": "Liquid",
+   "hp": 40.9,
+   "hpRpm": 8600,
+   "nm": 33.5,
+   "nmRpm": 7000,
+   "gears": 6,
+   "gearbox": "6 Speed Manual",
+   "drive": "Chain Drive",
+   "clutch": "Assist And Slipper Clutch",
+   "kmpl": 28,
+   "kmplSource": "owners",
+   "tank": 15,
+   "topSpeed": 160,
+   "weight": 168.3,
+   "seat": 800,
+   "clearance": 183,
+   "wheelbase": 1354,
+   "brakes": "Supermoto ABS",
+   "frontBrake": "Disc, 320 mm, 4 piston caliper",
+   "rearBrake": "Disc, 240 mm, 2 piston caliper",
+   "frontSuspension": "Adj (5 step Damping) - Inverted telescopic fork, 43mm dia (open cartridge)",
+   "rearSuspension": "Adj (5 step Damping ) - Mono shox - 10 steps (prelaod Adj)",
+   "frontTyre": "110/70 - 17",
+   "rearTyre": "150/60 - 17",
+   "tubeless": true,
+   "modes": "Street, Rain and Track",
+   "traction": true,
+   "priceLow": 286987,
+   "priceHigh": 286987,
+   "colors": [
+    {
+     "name": "Atlantic Blue",
+     "hex": [
+      "#0D1F3F"
+     ]
+    },
+    {
+     "name": "Gun Metal Grey",
+     "hex": [
+      "#656565"
+     ]
+    },
+    {
+     "name": "Black",
+     "hex": [
+      "#2F2F2F"
+     ]
+    }
+   ],
+   "image": {
+    "kind": "studio",
+    "src": "https://wsrv.nl/?url=cdn.bikedekho.com%2Fprocessedimages%2Fktm%2F2021-390-duke%2Fsource%2F2021-390-duke68ce6d54acf66.jpg&output=png&w=1200&h=800&fit=contain"
+   },
+   "status": "on-sale"
+  },
+  {
+   "brand": "ktm",
+   "slug": "rc-390",
+   "name": "RC 390",
+   "segment": "sports",
+   "electric": false,
+   "cc": 373.27,
+   "cylinders": 1,
+   "cooling": "Liquid",
+   "hp": 42.9,
+   "hpRpm": 9000,
+   "nm": 37,
+   "nmRpm": 7000,
+   "gears": 6,
+   "gearbox": "6 Speed Manual",
+   "drive": "Chain Drive",
+   "clutch": "Assist And Slipper Clutch",
+   "kmpl": 29,
+   "kmplSource": "owners",
+   "tank": 13.7,
+   "topSpeed": 160,
+   "weight": 172,
+   "seat": 835,
+   "clearance": 153,
+   "wheelbase": 1355,
+   "brakes": "Dual Channel ABS",
+   "frontBrake": "Disc, 320 mm, 2 piston caliper",
+   "rearBrake": "Disc, 230 mm, 1 piston caliper",
+   "frontSuspension": "WP APEX USD forks, 43 mm diameter",
+   "rearSuspension": "WP APEX Monoshock, 10 step adjustable",
+   "frontTyre": "110/70 - 17",
+   "rearTyre": "150/60 - 17",
+   "tubeless": true,
+   "traction": true,
+   "priceLow": 333532,
+   "priceHigh": 333532,
+   "colors": [
+    {
+     "name": "GP Edition",
+     "hex": [
+      "#FF5319",
+      "#0B305E"
+     ]
+    },
+    {
+     "name": "Orange",
+     "hex": [
+      "#FF652B"
+     ]
+    },
+    {
+     "name": "Blue",
+     "hex": [
+      "#4B628C"
+     ]
+    }
+   ],
+   "image": {
+    "kind": "studio",
+    "src": "https://wsrv.nl/?url=cdn.bikedekho.com%2Fprocessedimages%2Fktm%2F2021-rc-390%2Fsource%2F2021-rc-39068ce56b5dffad.jpg&output=png&w=1200&h=800&fit=contain"
+   },
+   "status": "on-sale"
+  },
+  {
+   "brand": "ktm",
+   "slug": "adv-390",
+   "name": "390 Adventure",
+   "segment": "adventure",
+   "electric": false,
+   "cc": 349.32,
+   "cylinders": 1,
+   "cooling": "Liquid",
+   "hp": 40.93,
+   "hpRpm": 8600,
+   "nm": 33.5,
+   "nmRpm": 7000,
+   "gears": 6,
+   "gearbox": "6 Speed Manual",
+   "drive": "Chain Drive",
+   "clutch": "Assist And Slipper Clutch",
+   "kmpl": 28,
+   "kmplSource": "owners",
+   "tank": 14.5,
+   "weight": 181,
+   "seat": 825,
+   "clearance": 228,
+   "wheelbase": 1470,
+   "brakes": "Switchable ABS",
+   "frontBrake": "Disc, 320 mm",
+   "rearBrake": "Disc, 240 mm",
+   "frontSuspension": "USD Forks",
+   "rearSuspension": "Monoshock Absorber",
+   "frontTyre": "100/90 - 19",
+   "rearTyre": "130/80 - 17",
+   "tubeless": true,
+   "modes": "Street, Rain and Off-Road",
+   "traction": true,
+   "priceLow": 289222,
+   "priceHigh": 289222,
+   "colors": [
+    {
+     "name": "Arctic Flare",
+     "hex": [
+      "#FFFFFF"
+     ]
+    },
+    {
+     "name": "Ebony Black",
+     "hex": [
+      "#3D3938"
+     ]
+    }
+   ],
+   "image": {
+    "kind": "studio",
+    "src": "https://wsrv.nl/?url=cdn.bikedekho.com%2Fprocessedimages%2Fktm%2F390-adventure-s%2Fsource%2F390-adventure-s6985da85ef168.jpg&output=png&w=1200&h=800&fit=contain"
+   },
+   "status": "on-sale"
+  },
+  {
+   "brand": "tvs",
+   "slug": "apache-rtr-160",
+   "name": "Apache RTR 160 4V",
+   "segment": "naked",
+   "electric": false,
+   "cc": 159.7,
+   "cylinders": 1,
+   "cooling": "Air and oil",
+   "hp": 17.31,
+   "hpRpm": 9250,
+   "nm": 14.73,
+   "nmRpm": 7500,
+   "gears": 5,
+   "gearbox": "5 Speed Manual",
+   "drive": "Chain Drive",
+   "clutch": "Wet Multiplate",
+   "kmpl": 45,
+   "kmplSource": "owners",
+   "tank": 12,
+   "topSpeed": 114,
+   "weight": 144,
+   "seat": 800,
+   "clearance": 180,
+   "wheelbase": 1357,
+   "brakes": "Single Channel ABS",
+   "frontBrake": "Disc, 270 mm, 2 piston caliper",
+   "rearBrake": "Drum, 130 mm",
+   "frontSuspension": "Telescopic Fork",
+   "rearSuspension": "Mono Shock",
+   "frontTyre": "90/90 - 17",
+   "rearTyre": "110/80 - 17",
+   "tubeless": true,
+   "modes": "Sport, Urban and Rain",
+   "traction": false,
+   "priceLow": 116488,
+   "priceHigh": 142324,
+   "colors": [
+    {
+     "name": "Metallic Blue",
+     "hex": [
+      "#4070B0"
+     ]
+    },
+    {
+     "name": "Knight Black",
+     "hex": [
+      "#030304"
+     ]
+    },
+    {
+     "name": "Racing Red",
+     "hex": [
+      "#AB011D"
+     ]
+    },
+    {
+     "name": "Glossy Black",
+     "hex": [
+      "#080909"
+     ]
+    },
+    {
+     "name": "Pearl White",
+     "hex": [
+      "#B0B0B3"
+     ]
+    },
+    {
+     "name": "Matte Black",
+     "hex": [
+      "#11161C"
+     ]
+    },
+    {
+     "name": "Lightning Blue",
+     "hex": [
+      "#555F5D"
+     ]
+    },
+    {
+     "name": "Granite Grey",
+     "hex": [
+      "#52585A"
+     ]
+    }
+   ],
+   "image": {
+    "kind": "studio",
+    "src": "https://wsrv.nl/?url=cdn.bikedekho.com%2Fprocessedimages%2Ftvs%2Ftvs-apache%2Fsource%2Ftvs-apache68d3da60ecae8.jpg&output=png&w=1200&h=800&fit=contain"
+   },
+   "status": "on-sale"
+  },
+  {
+   "brand": "tvs",
+   "slug": "apache-rtr-310",
+   "name": "Apache RTR 310",
+   "segment": "naked",
+   "electric": false,
+   "cc": 312.12,
+   "cylinders": 1,
+   "cooling": "Liquid",
+   "hp": 35.08,
+   "hpRpm": 9700,
+   "nm": 28.7,
+   "nmRpm": 6650,
+   "gears": 6,
+   "gearbox": "6 Speed Manual",
+   "drive": "Chain Drive",
+   "clutch": "Assist And Slipper Clutch",
+   "kmpl": 32,
+   "kmplSource": "owners",
+   "tank": 11,
+   "topSpeed": 150,
+   "weight": 169,
+   "seat": 800,
+   "clearance": 180,
+   "wheelbase": 1358,
+   "brakes": "Switchable ABS",
+   "frontBrake": "Disc, 300 mm, 4 piston caliper",
+   "rearBrake": "Disc, 240 mm, 1 piston caliper",
+   "frontSuspension": "USD fork 43 mm diameter",
+   "rearSuspension": "Solid Die cast Aluminium swing arm directly hinged monoshox, pre-load adjustable",
+   "frontTyre": "110/70 - R17",
+   "rearTyre": "150/60 - R17",
+   "tubeless": true,
+   "modes": "Sport, Track, Urban, Rain and Supermoto",
+   "traction": true,
+   "priceLow": 229990,
+   "priceHigh": 298259,
+   "colors": [
+    {
+     "name": "Arsenal Black",
+     "hex": [
+      "#535353"
+     ]
+    },
+    {
+     "name": "Fury yellow",
+     "hex": [
+      "#FAE232"
+     ]
+    },
+    {
+     "name": "Black Diamond Edition",
+     "hex": [
+      "#020403"
+     ]
+    },
+    {
+     "name": "Fiery Red",
+     "hex": [
+      "#D01C1F"
+     ]
+    },
+    {
+     "name": "Sepang Blue",
+     "hex": [
+      "#22316F"
+     ]
+    },
+    {
+     "name": "Black Champagne Gold Livery",
+     "hex": [
+      "#131416",
+      "#AB8070"
+     ]
+    }
+   ],
+   "image": {
+    "kind": "studio",
+    "src": "https://wsrv.nl/?url=cdn.bikedekho.com%2Fprocessedimages%2Ftvs%2F2025-apache-rtr-310%2Fsource%2F2025-apache-rtr-3106971d68d8788e.jpg&output=png&w=1200&h=800&fit=contain"
+   },
+   "status": "on-sale"
+  },
+  {
+   "brand": "tvs",
+   "slug": "ronin-225",
+   "name": "Ronin",
+   "segment": "retro",
+   "electric": false,
+   "cc": 225.9,
+   "cylinders": 1,
+   "cooling": "Air and oil",
+   "hp": 20.1,
+   "hpRpm": 7750,
+   "nm": 19.93,
+   "nmRpm": 3750,
+   "gears": 5,
+   "gearbox": "5 Speed Manual",
+   "drive": "Chain Drive",
+   "clutch": "Assist And Slipper Clutch",
+   "kmpl": 41,
+   "kmplSource": "owners",
+   "tank": 14,
+   "topSpeed": 120,
+   "weight": 159,
+   "seat": 795,
+   "clearance": 181,
+   "wheelbase": 1357,
+   "brakes": "Single Channel ABS",
+   "frontBrake": "Disc, 300 mm, 2 piston caliper",
+   "rearBrake": "Disc, 240 mm, 1 piston caliper",
+   "frontSuspension": "41dia. Upside Down Fork",
+   "rearSuspension": "Monoshock with 7 step adjustable preload",
+   "frontTyre": "110/70 - 17",
+   "rearTyre": "130/70 - 17",
+   "tubeless": true,
+   "modes": "Urban and Rain",
+   "traction": false,
+   "priceLow": 131549,
+   "priceHigh": 165727,
+   "colors": [
+    {
+     "name": "Lightning Black",
+     "hex": [
+      "#534C53"
+     ]
+    },
+    {
+     "name": "Magma Red",
+     "hex": [
+      "#D12430"
+     ]
+    },
+    {
+     "name": "White",
+     "hex": [
+      "#EEECE1"
+     ]
+    },
+    {
+     "name": "Sunlit Yellow",
+     "hex": [
+      "#B4761D"
+     ]
+    },
+    {
+     "name": "Desert Mirage",
+     "hex": [
+      "#836950"
+     ]
+    },
+    {
+     "name": "Charcoal Ember",
+     "hex": [
+      "#161614",
+      "#EB791B"
+     ]
+    },
+    {
+     "name": "Glacier Silver",
+     "hex": [
+      "#D4D3D3",
+      "#EA1C2C"
+     ]
+    },
+    {
+     "name": "Midnight Blue",
+     "hex": [
+      "#143B62",
+      "#98B538"
+     ]
+    }
+   ],
+   "image": {
+    "kind": "studio",
+    "src": "https://wsrv.nl/?url=cdn.bikedekho.com%2Fprocessedimages%2Ftvs%2Fretron%2Fsource%2Fretron68d3dde65c4d2.jpg&output=png&w=1200&h=800&fit=contain"
+   },
+   "status": "on-sale"
+  },
+  {
+   "brand": "tvs",
+   "slug": "raider-125",
+   "name": "Raider 125",
+   "segment": "commuter",
+   "electric": false,
+   "cc": 124.8,
+   "cylinders": 1,
+   "cooling": "Air and oil",
+   "hp": 11.2,
+   "hpRpm": 7500,
+   "nm": 11.2,
+   "nmRpm": 6000,
+   "gears": 5,
+   "gearbox": "5 Speed Manual",
+   "drive": "Chain Drive",
+   "clutch": "Wet Multiplate",
+   "kmpl": 56,
+   "kmplSource": "owners",
+   "tank": 10,
+   "topSpeed": 99,
+   "weight": 123,
+   "seat": 780,
+   "clearance": 180,
+   "wheelbase": 1326,
+   "brakes": "SBT",
+   "frontBrake": "Drum, 130 mm",
+   "rearBrake": "Drum, 130 mm",
+   "frontSuspension": "Telescopic",
+   "rearSuspension": "5- Step Adjustable Monoshock Suspension",
+   "frontTyre": "80/100 - 17",
+   "rearTyre": "100/90 - 17",
+   "tubeless": true,
+   "traction": false,
+   "priceLow": 87617,
+   "priceHigh": 104138,
+   "colors": [
+    {
+     "name": "Mercury Grey",
+     "hex": [
+      "#668099"
+     ]
+    },
+    {
+     "name": "Wicked Black",
+     "hex": [
+      "#171717"
+     ]
+    },
+    {
+     "name": "Striking Red",
+     "hex": [
+      "#E00E17"
+     ]
+    },
+    {
+     "name": "Blazing Blue",
+     "hex": [
+      "#251D56"
+     ]
+    },
+    {
+     "name": "Nardo Grey",
+     "hex": [
+      "#9DA6B3"
+     ]
+    },
+    {
+     "name": "Spectral Green",
+     "hex": [
+      "#1E5D34"
+     ]
+    },
+    {
+     "name": "Wolverine",
+     "hex": [
+      "#DAC71C",
+      "#9FABB4"
+     ]
+    },
+    {
+     "name": "Deadpool",
+     "hex": [
+      "#BA0F27",
+      "#151416"
+     ]
+    }
+   ],
+   "image": {
+    "kind": "studio",
+    "src": "https://wsrv.nl/?url=cdn.bikedekho.com%2Fprocessedimages%2Ftvs%2Fraider%2Fsource%2Fraider68b7fd149e32c.jpg&output=png&w=1200&h=800&fit=contain"
+   },
+   "status": "on-sale"
+  },
+  {
+   "brand": "hero",
+   "slug": "xtreme-125r",
+   "name": "Xtreme 125R",
+   "segment": "commuter",
+   "electric": false,
+   "cc": 124.7,
+   "cylinders": 1,
+   "cooling": "Air",
+   "hp": 11.4,
+   "hpRpm": 8250,
+   "nm": 10.5,
+   "nmRpm": 6000,
+   "gears": 5,
+   "gearbox": "5 Speed Manual",
+   "drive": "Chain Drive",
+   "clutch": "Wet Multiplate",
+   "kmpl": 57,
+   "kmplSource": "owners",
+   "tank": 10,
+   "topSpeed": 100,
+   "weight": 136,
+   "seat": 794,
+   "clearance": 180,
+   "wheelbase": 1319,
+   "brakes": "IBS",
+   "frontBrake": "Disc, 240 mm, 2 piston caliper",
+   "rearBrake": "Drum, 130 mm",
+   "frontSuspension": "Dia. 37 Telescopic Fork",
+   "rearSuspension": "Rectangular Swingarm with 7 Step Preload Adjustable Monoshock",
+   "frontTyre": "90/90 - 17",
+   "rearTyre": "120/80 - 17",
+   "tubeless": true,
+   "traction": false,
+   "priceLow": 92865,
+   "priceHigh": 116250,
+   "colors": [
+    {
+     "name": "Stallion Black",
+     "hex": [
+      "#201D1D"
+     ]
+    },
+    {
+     "name": "Firestorm Red",
+     "hex": [
+      "#B91016",
+      "#C6C6C6"
+     ]
+    },
+    {
+     "name": "Cobalt Blue",
+     "hex": [
+      "#005991",
+      "#BFBFBF"
+     ]
+    },
+    {
+     "name": "Black Leaf Green",
+     "hex": [
+      "#74B34F"
+     ]
+    },
+    {
+     "name": "Black Cocktail Blue",
+     "hex": [
+      "#0472BA"
+     ]
+    },
+    {
+     "name": "Black Moon Yellow",
+     "hex": [
+      "#FDDB1A"
+     ]
+    },
+    {
+     "name": "Abrax Orange",
+     "hex": [
+      "#F2683A"
+     ]
+    },
+    {
+     "name": "Black Matshdow Grey",
+     "hex": [
+      "#A3A3A3"
+     ]
+    }
+   ],
+   "image": {
+    "kind": "studio",
+    "src": "https://wsrv.nl/?url=cdn.bikedekho.com%2Fprocessedimages%2Fhero%2Fxtreme-125r%2Fsource%2Fxtreme-125r697212547a53c.jpg&output=png&w=1200&h=800&fit=contain"
+   },
+   "status": "on-sale"
+  },
+  {
+   "brand": "hero",
+   "slug": "xpulse-200-4v",
+   "name": "Xpulse 200 4V",
+   "segment": "adventure",
+   "electric": false,
+   "cc": 199.6,
+   "cylinders": 1,
+   "cooling": "Oil",
+   "hp": 18.9,
+   "hpRpm": 8500,
+   "nm": 17.35,
+   "nmRpm": 6500,
+   "gears": 5,
+   "gearbox": "5 Speed Manual",
+   "drive": "Chain Drive",
+   "clutch": "Wet Multiplate",
+   "kmpl": 38,
+   "kmplSource": "owners",
+   "tank": 13,
+   "topSpeed": 115,
+   "weight": 159,
+   "seat": 825,
+   "clearance": 220,
+   "wheelbase": 1410,
+   "brakes": "Single Channel ABS",
+   "frontBrake": "Disc, 276 mm, 2 piston caliper",
+   "rearBrake": "Disc, 220 mm, 1 piston caliper",
+   "frontSuspension": "Telescopic Front Forks (dia 37) with anti friction bush",
+   "rearSuspension": "Rectangular swingarm 10 step preload adjustable monoshock",
+   "frontTyre": "90/90 - 21",
+   "rearTyre": "120/80 - 18",
+   "tubeless": false,
+   "traction": false,
+   "priceLow": 149482,
+   "priceHigh": 159371,
+   "colors": [
+    {
+     "name": "Black Industrail Grey",
+     "hex": [
+      "#030303",
+      "#7E7E7E"
+     ]
+    },
+    {
+     "name": "Techno Blue Met Black",
+     "hex": [
+      "#0075CC",
+      "#00101C"
+     ]
+    },
+    {
+     "name": "Met Nexus Blue White",
+     "hex": [
+      "#DEEFFA",
+      "#2798DF"
+     ]
+    },
+    {
+     "name": "Black Sports Red",
+     "hex": [
+      "#222222",
+      "#FF161C"
+     ]
+    },
+    {
+     "name": "Pearl Fadeless White",
+     "hex": [
+      "#FFFFFF",
+      "#E2E2E2"
+     ]
+    }
+   ],
+   "image": {
+    "kind": "studio",
+    "src": "https://wsrv.nl/?url=cdn.bikedekho.com%2Fprocessedimages%2Fhero%2Fxpulse-200%2Fsource%2Fxpulse-20068d23076426ed.jpg&output=png&w=1200&h=800&fit=contain"
+   },
+   "status": "on-sale"
+  },
+  {
+   "brand": "hero",
+   "slug": "karizma-xmr",
+   "name": "Karizma XMR",
+   "segment": "sports",
+   "electric": false,
+   "cc": 210,
+   "cylinders": 1,
+   "cooling": "Liquid",
+   "hp": 25.15,
+   "hpRpm": 9250,
+   "nm": 20.4,
+   "nmRpm": 7250,
+   "gears": 6,
+   "gearbox": "6 Speed Manual",
+   "drive": "Chain Drive",
+   "clutch": "Assist And Slipper Clutch",
+   "kmpl": 35,
+   "kmplSource": "owners",
+   "tank": 11,
+   "topSpeed": 130,
+   "weight": 163.5,
+   "seat": 810,
+   "clearance": 160,
+   "wheelbase": 1351,
+   "brakes": "Dual Channel ABS",
+   "frontBrake": "Disc, 300 mm, 2 piston caliper",
+   "rearBrake": "Disc, 230 mm, 1 piston caliper",
+   "frontSuspension": "USD Forks",
+   "rearSuspension": "Gas Charged Mono Shock, 6 Step Pre-load Adjustable",
+   "frontTyre": "100/80 - 17",
+   "rearTyre": "140/70 - 17",
+   "tubeless": true,
+   "modes": "Road, Pro and Rally",
+   "traction": false,
+   "priceLow": 186771,
+   "priceHigh": 188384,
+   "colors": [
+    {
+     "name": "Matte Phantom Black",
+     "hex": [
+      "#191418"
+     ]
+    },
+    {
+     "name": "Turbo Red",
+     "hex": [
+      "#690906"
+     ]
+    },
+    {
+     "name": "Iconic Yellow",
+     "hex": [
+      "#E3C25A"
+     ]
+    },
+    {
+     "name": "Combat Edition",
+     "hex": [
+      "#C4C8CD"
+     ]
+    }
+   ],
+   "image": {
+    "kind": "studio",
+    "src": "https://wsrv.nl/?url=cdn.bikedekho.com%2Fprocessedimages%2Fhero%2Fkarizma-xmr-210%2Fsource%2Fkarizma-xmr-21068a6fa089495f.jpg&output=png&w=1200&h=800&fit=contain"
+   },
+   "status": "on-sale"
+  },
+  {
+   "brand": "hero",
+   "slug": "mavrick-440",
+   "name": "Mavrick 440",
+   "segment": "cruiser",
+   "electric": false,
+   "cc": 440,
+   "cylinders": 1,
+   "cooling": "Air and oil",
+   "hp": 27,
+   "hpRpm": 6000,
+   "nm": 36,
+   "nmRpm": 4000,
+   "gears": 6,
+   "gearbox": "6 Speed Manual",
+   "drive": "Chain Drive",
+   "clutch": "Assist And Slipper Clutch",
+   "kmpl": 31.5,
+   "kmplSource": "owners",
+   "tank": 13.5,
+   "topSpeed": 150,
+   "weight": 191,
+   "seat": 803,
+   "clearance": 175,
+   "wheelbase": 1388,
+   "brakes": "Dual Channel ABS",
+   "frontBrake": "Disc, 320 mm, 2 piston caliper",
+   "rearBrake": "Disc, 240 mm, 1 piston caliper",
+   "frontSuspension": "Telescopic Front Fork",
+   "rearSuspension": "Hydraulic Rear twin shox swingarm mount",
+   "frontTyre": "110/70 - 17",
+   "rearTyre": "150/60 - 17",
+   "tubeless": false,
+   "traction": false,
+   "priceLow": 213198,
+   "priceHigh": 213198,
+   "colors": [
+    {
+     "name": "Arctic White",
+     "hex": [
+      "#F2F2F2"
+     ]
+    },
+    {
+     "name": "Celestial Blue",
+     "hex": [
+      "#163DA7"
+     ]
+    },
+    {
+     "name": "Fearless Red",
+     "hex": [
+      "#9C1117"
+     ]
+    },
+    {
+     "name": "Enigma Black",
+     "hex": [
+      "#1E1E1E"
+     ]
+    },
+    {
+     "name": "Phantom Black",
+     "hex": [
+      "#1A1A1A"
+     ]
+    }
+   ],
+   "image": {
+    "kind": "studio",
+    "src": "https://wsrv.nl/?url=cdn.bikedekho.com%2Fprocessedimages%2Fhero%2F400cc-bike%2Fsource%2F400cc-bike68d22cf2cbc2d.jpg&output=png&w=1200&h=800&fit=contain"
+   },
+   "status": "discontinued"
+  },
+  {
+   "brand": "suzuki",
+   "slug": "gixxer-250",
+   "name": "Gixxer 250",
+   "segment": "naked",
+   "electric": false,
+   "cc": 249,
+   "cylinders": 1,
+   "cooling": "Oil",
+   "hp": 26.13,
+   "hpRpm": 9300,
+   "nm": 22.2,
+   "nmRpm": 7300,
+   "gears": 6,
+   "gearbox": "6 Speed Manual",
+   "drive": "Chain Drive",
+   "clutch": "Wet Multiplate",
+   "kmpl": 35,
+   "kmplSource": "owners",
+   "tank": 12,
+   "topSpeed": 130,
+   "weight": 156,
+   "seat": 800,
+   "clearance": 165,
+   "wheelbase": 1340,
+   "brakes": "Dual Channel ABS",
+   "frontBrake": "Disc, 300 mm, 2 piston caliper",
+   "rearBrake": "Disc, 220 mm, 1 piston caliper",
+   "frontSuspension": "Telescopic",
+   "rearSuspension": "Monoshock",
+   "frontTyre": "110/70 - R17",
+   "rearTyre": "150/60 - R17",
+   "tubeless": true,
+   "traction": false,
+   "priceLow": 184521,
+   "priceHigh": 187062,
+   "colors": [
+    {
+     "name": "Pearl Glacier White",
+     "hex": [
+      "#CFCED4"
+     ]
+    },
+    {
+     "name": "Glass Sparkle Black",
+     "hex": [
+      "#0A0B0D"
+     ]
+    },
+    {
+     "name": "Metallic Matte Black",
+     "hex": [
+      "#292929"
+     ]
+    },
+    {
+     "name": "Met. Mat Black",
+     "hex": [
+      "#873743",
+      "#5F5F60"
+     ]
+    },
+    {
+     "name": "Glass Sparkle Black and Metallic Oort Gray",
+     "hex": [
+      "#010205",
+      "#595D66"
+     ]
+    },
+    {
+     "name": "Met. Triton Blue",
+     "hex": [
+      "#018FDF",
+      "#E6E6E6"
+     ]
+    }
+   ],
+   "image": {
+    "kind": "studio",
+    "src": "https://wsrv.nl/?url=cdn.bikedekho.com%2Fprocessedimages%2Fsuzuki%2Fgixxer-250%2Fsource%2Fgixxer-2506978b49483bd8.jpg&output=png&w=1200&h=800&fit=contain"
+   },
+   "status": "on-sale"
+  },
+  {
+   "brand": "suzuki",
+   "slug": "v-strom-sx",
+   "name": "V-Strom SX",
+   "segment": "adventure",
+   "electric": false,
+   "cc": 249,
+   "cylinders": 1,
+   "cooling": "Oil",
+   "hp": 26.1,
+   "hpRpm": 9300,
+   "nm": 22.2,
+   "nmRpm": 7300,
+   "gears": 6,
+   "gearbox": "6 Speed Manual",
+   "drive": "Chain Drive",
+   "clutch": "Wet Multiplate",
+   "kmpl": 37,
+   "kmplSource": "owners",
+   "tank": 12,
+   "topSpeed": 140,
+   "weight": 167,
+   "seat": 835,
+   "clearance": 205,
+   "wheelbase": 1440,
+   "brakes": "Dual Channel ABS",
+   "frontBrake": "Disc, 300 mm, 2 piston caliper",
+   "rearBrake": "Disc, 220 mm, 1 piston caliper",
+   "frontSuspension": "Telescopic, coil spring, oil damped",
+   "rearSuspension": "Swing arm type, coil spring, oil damped",
+   "frontTyre": "100/90 - 19",
+   "rearTyre": "140/70 - 17",
+   "tubeless": true,
+   "traction": false,
+   "priceLow": 205138,
+   "priceHigh": 205138,
+   "colors": [
+    {
+     "name": "Glass Sparkle Black",
+     "hex": [
+      "#B3B3B3"
+     ]
+    },
+    {
+     "name": "Pearl Glacier White + Metallic Mat Stellar Blue",
+     "hex": [
+      "#BDBCC2"
+     ]
+    },
+    {
+     "name": "Champion Yellow + Glass Sparkle Black",
+     "hex": [
+      "#D0BE02"
+     ]
+    },
+    {
+     "name": "Pearl Fresh Blue + Glass Sparkle Black",
+     "hex": [
+      "#010863"
+     ]
+    }
+   ],
+   "image": {
+    "kind": "studio",
+    "src": "https://wsrv.nl/?url=cdn.bikedekho.com%2Fprocessedimages%2Fsuzuki%2Fv-strom-sx%2Fsource%2Fv-strom-sx69527842e0960.jpg&output=png&w=1200&h=800&fit=contain"
+   },
+   "status": "on-sale"
+  },
+  {
+   "brand": "suzuki",
+   "slug": "hayabusa",
+   "name": "Hayabusa",
+   "segment": "supersport",
+   "electric": false,
+   "cc": 1340,
+   "cylinders": 4,
+   "cooling": "Liquid",
+   "hp": 190,
+   "hpRpm": 9700,
+   "nm": 142,
+   "nmRpm": 7000,
+   "gears": 6,
+   "gearbox": "6 Speed Manual",
+   "drive": "Chain Drive",
+   "clutch": "Assist And Slipper Clutch",
+   "kmpl": 17,
+   "kmplSource": "owners",
+   "tank": 20,
+   "topSpeed": 300,
+   "weight": 266,
+   "seat": 800,
+   "clearance": 125,
+   "wheelbase": 1480,
+   "brakes": "Switchable ABS",
+   "frontBrake": "Disc, 320 mm, 4 piston caliper",
+   "rearBrake": "Disc, 260 mm, 1 piston caliper",
+   "frontSuspension": "Inverted telescopic, coil spring, oil damped",
+   "rearSuspension": "Link type, coil spring, oil damped",
+   "frontTyre": "120/70 - ZR17",
+   "rearTyre": "190/50 - ZR17",
+   "tubeless": true,
+   "modes": "Mode A, Mode B and Mode C",
+   "traction": true,
+   "priceLow": 1899060,
+   "priceHigh": 1990060,
+   "colors": [
+    {
+     "name": "Pearl Vigor Blue",
+     "hex": [
+      "#F7F9FD"
+     ]
+    },
+    {
+     "name": "Metallic Galaxy Gray",
+     "hex": [
+      "#4E5861"
+     ]
+    },
+    {
+     "name": "Candy Daring Red",
+     "hex": [
+      "#00060A"
+     ]
+    }
+   ],
+   "image": {
+    "kind": "studio",
+    "src": "https://wsrv.nl/?url=cdn.bikedekho.com%2Fprocessedimages%2Fsuzuki%2Fhayabusa%2Fsource%2Fhayabusa68a805437c2b1.jpg&output=png&w=1200&h=800&fit=contain"
+   },
+   "status": "on-sale"
+  },
+  {
+   "brand": "suzuki",
+   "slug": "gsx-8s",
+   "name": "GSX-8S",
+   "segment": "naked",
+   "electric": false,
+   "cc": 776,
+   "cylinders": 2,
+   "cooling": "Liquid",
+   "gears": 6,
+   "gearbox": "6 Speed Manual",
+   "drive": "Chain Drive",
+   "clutch": "Wet Multiplate",
+   "tank": 14,
+   "weight": 202,
+   "seat": 810,
+   "clearance": 145,
+   "wheelbase": 1465,
+   "brakes": "Dual Channel ABS",
+   "frontBrake": "Disc, 310 mm, 4 piston caliper",
+   "rearBrake": "Disc, 240 mm, 1 piston caliper",
+   "frontSuspension": "Inverted telescopic, coil spring, oil damped",
+   "rearSuspension": "Link type, single shock, coil spring, oil damped",
+   "frontTyre": "120/70 - ZR17",
+   "rearTyre": "180/55 - ZR17",
+   "tubeless": true,
+   "modes": "Mode A, Mode B and Mode C",
+   "priceLow": 1000000,
+   "priceHigh": 1100000,
+   "colors": [
+    {
+     "name": "Metallic Matte Black No. Two",
+     "hex": [
+      "#1E292B"
+     ]
+    },
+    {
+     "name": "Glass Matte Mechanical Grey",
+     "hex": [
+      "#747A87"
+     ]
+    },
+    {
+     "name": "Pearl Cosmic Blue",
+     "hex": [
+      "#006AAD"
+     ]
+    }
+   ],
+   "image": {
+    "kind": "cutout",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/25/Suzuki_GSX8S.png/960px-Suzuki_GSX8S.png",
+    "credit": "Unknown",
+    "licence": "CC BY 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Suzuki_GSX8S.png"
+   },
+   "hp": 81.8,
+   "nm": 78,
+   "hpRpm": 8500,
+   "nmRpm": 6800,
+   "status": "expected"
+  },
+  {
+   "brand": "kawasaki",
+   "slug": "ninja-300",
+   "name": "Ninja 300",
+   "segment": "sports",
+   "electric": false,
+   "cc": 296,
+   "cylinders": 2,
+   "cooling": "Liquid",
+   "hp": 38.88,
+   "hpRpm": 11000,
+   "nm": 26.1,
+   "nmRpm": 10000,
+   "gears": 6,
+   "gearbox": "6 Speed Manual",
+   "drive": "Chain Drive",
+   "clutch": "Assist And Slipper Clutch",
+   "kmpl": 27.5,
+   "kmplSource": "owners",
+   "tank": 17,
+   "topSpeed": 160,
+   "weight": 179,
+   "seat": 785,
+   "clearance": 140,
+   "wheelbase": 1405,
+   "brakes": "Dual Channel ABS",
+   "frontBrake": "Disc, 290 mm, 2 piston caliper",
+   "rearBrake": "Disc, 220 mm, 2 piston caliper",
+   "frontSuspension": "37 mm Telescopic Fork / 120 mm",
+   "rearSuspension": "Bottom-Link Uni-Trak with gas-charged shock",
+   "frontTyre": "110/70 - R17",
+   "rearTyre": "140/70 - R17",
+   "tubeless": true,
+   "traction": false,
+   "priceLow": 334000,
+   "priceHigh": 334000,
+   "colors": [
+    {
+     "name": "Lime Green",
+     "hex": [
+      "#53A93F"
+     ]
+    }
+   ],
+   "image": {
+    "kind": "studio",
+    "src": "https://wsrv.nl/?url=cdn.bikedekho.com%2Fprocessedimages%2Fkawasaki%2Fkawasaki-ninja%2Fsource%2Fkawasaki-ninja69706ef0ccc17.jpg&output=png&w=1200&h=800&fit=contain"
+   },
+   "status": "on-sale"
+  },
+  {
+   "brand": "kawasaki",
+   "slug": "ninja-500",
+   "name": "Ninja 500",
+   "segment": "sports",
+   "electric": false,
+   "cc": 451,
+   "cylinders": 2,
+   "cooling": "Liquid",
+   "hp": 44.7,
+   "hpRpm": 9000,
+   "nm": 42.6,
+   "nmRpm": 6000,
+   "gears": 6,
+   "gearbox": "6 Speed Manual",
+   "drive": "Chain Drive",
+   "clutch": "Assist And Slipper Clutch",
+   "kmpl": 21.5,
+   "kmplSource": "owners",
+   "tank": 14,
+   "topSpeed": 190,
+   "weight": 171,
+   "seat": 785,
+   "clearance": 145,
+   "wheelbase": 1375,
+   "brakes": "Dual Channel ABS",
+   "frontBrake": "Disc, 310 mm, 2 piston caliper",
+   "rearBrake": "Disc, 220 mm, 2 piston caliper",
+   "frontSuspension": "Telescopic Fork",
+   "rearSuspension": "Monoshock Absorber",
+   "frontTyre": "110/70 - R17",
+   "rearTyre": "150/60 - R17",
+   "tubeless": true,
+   "traction": false,
+   "priceLow": 566000,
+   "priceHigh": 576000,
+   "colors": [
+    {
+     "name": "Metallic Carbon Gray",
+     "hex": [
+      "#000000",
+      "#6D7A84"
+     ]
+    },
+    {
+     "name": "Lime Green",
+     "hex": [
+      "#53A93F"
+     ]
+    }
+   ],
+   "image": {
+    "kind": "studio",
+    "src": "https://wsrv.nl/?url=cdn.bikedekho.com%2Fprocessedimages%2Fkawasaki%2Fninja-500%2Fsource%2Fninja-5006912c9624a8d5.jpg&output=png&w=1200&h=800&fit=contain"
+   },
+   "status": "on-sale"
+  },
+  {
+   "brand": "kawasaki",
+   "slug": "z900",
+   "name": "Z900",
+   "segment": "naked",
+   "electric": false,
+   "cc": 948,
+   "cylinders": 4,
+   "cooling": "Liquid",
+   "hp": 123.6,
+   "hpRpm": 9500,
+   "nm": 98.6,
+   "nmRpm": 7700,
+   "gears": 6,
+   "gearbox": "6 Speed Manual",
+   "drive": "Chain Drive",
+   "clutch": "Assist And Slipper Clutch",
+   "kmpl": 20,
+   "kmplSource": "owners",
+   "tank": 17,
+   "topSpeed": 240,
+   "weight": 212,
+   "seat": 830,
+   "clearance": 145,
+   "wheelbase": 1450,
+   "brakes": "Switchable ABS",
+   "frontBrake": "Disc, 300 mm, 4 piston caliper",
+   "rearBrake": "Disc, 250 mm, 1 piston caliper",
+   "frontSuspension": "ø41 mm Inverted Fork with rebound damping and spring preload adjustability/120 mm",
+   "rearSuspension": "Horizontal Back-link with rebound damping and spring preload adjustability/140 mm",
+   "frontTyre": "120/70 - ZR17",
+   "rearTyre": "180/55 - ZR17",
+   "tubeless": true,
+   "modes": "Sport, Road, Rain and Rider",
+   "traction": true,
+   "priceLow": 999000,
+   "priceHigh": 999000,
+   "colors": [
+    {
+     "name": "Pearl Blizzard White",
+     "hex": [
+      "#FEFEFF",
+      "#5B9E38"
+     ]
+    },
+    {
+     "name": "Ebony",
+     "hex": [
+      "#24282B"
+     ]
+    },
+    {
+     "name": "Metallic Matte Graphenesteel Gray",
+     "hex": [
+      "#0A0A0A",
+      "#747474"
+     ]
+    },
+    {
+     "name": "Candy Lime Green",
+     "hex": [
+      "#97E06A",
+      "#585858"
+     ]
+    }
+   ],
+   "image": {
+    "kind": "studio",
+    "src": "https://wsrv.nl/?url=cdn.bikedekho.com%2Fprocessedimages%2Fkawasaki%2Fz900%2Fsource%2Fz90068f1ccc26b21a.jpg&output=png&w=1200&h=800&fit=contain"
+   },
+   "status": "on-sale"
+  },
+  {
+   "brand": "kawasaki",
+   "slug": "versys-650",
+   "name": "Versys 650",
+   "segment": "adventure",
+   "electric": false,
+   "cc": 649,
+   "cylinders": 2,
+   "cooling": "Liquid",
+   "hp": 65.7,
+   "hpRpm": 8500,
+   "nm": 61,
+   "nmRpm": 7000,
+   "gears": 6,
+   "gearbox": "6 Speed Manual",
+   "drive": "Chain Drive",
+   "clutch": "Wet Multiplate",
+   "kmpl": 19.4,
+   "kmplSource": "ARAI",
+   "tank": 21,
+   "topSpeed": 199,
+   "weight": 218,
+   "seat": 845,
+   "clearance": 170,
+   "wheelbase": 1415,
+   "brakes": "Dual Channel ABS",
+   "frontBrake": "Disc, 300 mm, 2 piston caliper",
+   "rearBrake": "Disc, 250 mm, 1 piston caliper",
+   "frontSuspension": "ø41 mm inverted telescopic fork with adjustable rebound damping",
+   "rearSuspension": "Offset laydown single-shock with remote spring preload adjustability/80 mm",
+   "frontTyre": "120/70 - ZR17",
+   "rearTyre": "160/60 - ZR17",
+   "tubeless": true,
+   "traction": true,
+   "priceLow": 863000,
+   "priceHigh": 863000,
+   "colors": [
+    {
+     "name": "Metallic Graphite Gray",
+     "hex": [
+      "#0A0D0D",
+      "#818185"
+     ]
+    },
+    {
+     "name": "Candy Lime Green",
+     "hex": [
+      "#97E06A",
+      "#0A0D0D"
+     ]
+    }
+   ],
+   "image": {
+    "kind": "studio",
+    "src": "https://wsrv.nl/?url=cdn.bikedekho.com%2Fprocessedimages%2Fkawasaki%2Fkawasaki-versys-650%2Fsource%2Fkawasaki-versys-650695270010e4a0.jpg&output=png&w=1200&h=800&fit=contain"
+   },
+   "status": "on-sale"
+  },
+  {
+   "brand": "triumph",
+   "slug": "speed-400",
+   "name": "Speed 400",
+   "segment": "retro",
+   "electric": false,
+   "cc": 349,
+   "cylinders": 1,
+   "cooling": "Liquid",
+   "hp": 36.49,
+   "hpRpm": 8500,
+   "nm": 32,
+   "nmRpm": 7000,
+   "gears": 6,
+   "gearbox": "6 Speed Manual",
+   "drive": "Chain Drive",
+   "clutch": "Assist And Slipper Clutch",
+   "kmpl": 28,
+   "kmplSource": "owners",
+   "tank": 13,
+   "topSpeed": 147,
+   "weight": 179,
+   "seat": 803,
+   "clearance": 164,
+   "wheelbase": 1396,
+   "brakes": "Dual Channel ABS",
+   "frontBrake": "Disc, 300 mm, 4 piston caliper",
+   "rearBrake": "Disc, 230 mm, 1 piston caliper",
+   "frontSuspension": "43mm Upside down Big Piston forks. 130mm wheel travel",
+   "rearSuspension": "Gas monoshock RSU with external reservoir and pre-load adjustment. 120mm wheel travel",
+   "frontTyre": "110/80 - 17",
+   "rearTyre": "150/70 - 17",
+   "tubeless": true,
+   "traction": true,
+   "priceLow": 235484,
+   "priceHigh": 235484,
+   "colors": [
+    {
+     "name": "Racing Red",
+     "hex": [
+      "#7D0016",
+      "#F9F9F9"
+     ]
+    },
+    {
+     "name": "Pearl Metallic White",
+     "hex": [
+      "#DBDBDB",
+      "#454545"
+     ]
+    },
+    {
+     "name": "Phantom Black",
+     "hex": [
+      "#191919",
+      "#454545"
+     ]
+    },
+    {
+     "name": "Racing Yellow",
+     "hex": [
+      "#BD8A0E",
+      "#FAFAFA"
+     ]
+    }
+   ],
+   "image": {
+    "kind": "studio",
+    "src": "https://wsrv.nl/?url=cdn.bikedekho.com%2Fprocessedimages%2Ftriumph%2Fbajaj-350%2Fsource%2Fbajaj-35068da30b3c619a.jpg&output=png&w=1200&h=800&fit=contain"
+   },
+   "status": "on-sale"
+  },
+  {
+   "brand": "triumph",
+   "slug": "scrambler-400x",
+   "name": "Scrambler 400 X",
+   "segment": "scrambler",
+   "electric": false,
+   "cc": 349,
+   "cylinders": 1,
+   "cooling": "Liquid",
+   "hp": 36.49,
+   "hpRpm": 8500,
+   "nm": 32,
+   "nmRpm": 7000,
+   "gears": 6,
+   "gearbox": "6 Speed Manual",
+   "drive": "Chain Drive",
+   "clutch": "Assist And Slipper Clutch",
+   "kmpl": 28,
+   "kmplSource": "owners",
+   "tank": 13,
+   "topSpeed": 144,
+   "weight": 185,
+   "seat": 835,
+   "clearance": 195,
+   "wheelbase": 1427,
+   "brakes": "Dual Channel ABS",
+   "frontBrake": "Disc, 320 mm, 4 piston caliper",
+   "rearBrake": "Disc, 230 mm, 1 piston caliper",
+   "frontSuspension": "43mm upside down Big Piston forks. 150mm wheel travel",
+   "rearSuspension": "Gas monoshock RSU with external reservoir and pre-load adjustment. 150mm wheel travel",
+   "frontTyre": "100/90 - 19",
+   "rearTyre": "140/80 - 17",
+   "tubeless": true,
+   "traction": true,
+   "priceLow": 266312,
+   "priceHigh": 266312,
+   "colors": [
+    {
+     "name": "Phantom Black",
+     "hex": [
+      "#1C1C1C",
+      "#868583"
+     ]
+    },
+    {
+     "name": "Pearl Metallic White",
+     "hex": [
+      "#ECECEC",
+      "#151515"
+     ]
+    },
+    {
+     "name": "Volcanic Red and Phantom Black",
+     "hex": [
+      "#A7191A",
+      "#1A1A1A"
+     ]
+    },
+    {
+     "name": "Matt Khaki Green",
+     "hex": [
+      "#5B5E50",
+      "#BFBEBB"
+     ]
+    }
+   ],
+   "image": {
+    "kind": "studio",
+    "src": "https://wsrv.nl/?url=cdn.bikedekho.com%2Fprocessedimages%2Ftriumph%2Fbajaj-scrambler%2Fsource%2Fbajaj-scrambler694a9455cb4ba.jpg&output=png&w=1200&h=800&fit=contain"
+   },
+   "status": "on-sale"
+  },
+  {
+   "brand": "triumph",
+   "slug": "street-triple-rs",
+   "name": "Street Triple RS",
+   "segment": "naked",
+   "electric": false,
+   "cc": 765,
+   "cylinders": 3,
+   "cooling": "Liquid",
+   "hp": 128.2,
+   "hpRpm": 12000,
+   "nm": 80,
+   "nmRpm": 9500,
+   "gears": 6,
+   "gearbox": "6 Speed Manual",
+   "drive": "Chain Drive",
+   "clutch": "Assist And Slipper Clutch",
+   "kmpl": 19,
+   "kmplSource": "owners",
+   "tank": 15,
+   "topSpeed": 220,
+   "weight": 188,
+   "seat": 836,
+   "clearance": 165,
+   "wheelbase": 1399,
+   "brakes": "Dual Channel ABS",
+   "frontBrake": "Disc, 310 mm, 4 piston caliper",
+   "rearBrake": "Disc, 220 mm, 1 piston caliper",
+   "frontSuspension": "Showa 41mm USD Adjustable Compression Rebound Damping",
+   "rearSuspension": "Ohlins STX40 fully-adjustable piggyback reservoir RSU",
+   "frontTyre": "120/70 - ZR17",
+   "rearTyre": "180/55 - ZR17",
+   "tubeless": true,
+   "modes": "Sport, Road, Rain, Track and Rider",
+   "traction": true,
+   "priceLow": 1319000,
+   "priceHigh": 1319000,
+   "colors": [
+    {
+     "name": "Granite",
+     "hex": [
+      "#242629"
+     ]
+    },
+    {
+     "name": "Phantom Black",
+     "hex": [
+      "#151415"
+     ]
+    },
+    {
+     "name": "Cosmic Yellow",
+     "hex": [
+      "#E3A807"
+     ]
+    },
+    {
+     "name": "Silver Ice",
+     "hex": [
+      "#C7C5C6"
+     ]
+    },
+    {
+     "name": "Carnival Red",
+     "hex": [
+      "#8B1B22"
+     ]
+    }
+   ],
+   "image": {
+    "kind": "studio",
+    "src": "https://wsrv.nl/?url=cdn.bikedekho.com%2Fprocessedimages%2Ftriumph%2Ftriumph-street-triple%2Fsource%2Ftriumph-street-triple693152ca968a5.jpg&output=png&w=1200&h=800&fit=contain"
+   },
+   "status": "on-sale"
+  },
+  {
+   "brand": "triumph",
+   "slug": "tiger-900-gt",
+   "name": "Tiger 900",
+   "segment": "adventure",
+   "electric": false,
+   "cc": 888,
+   "cylinders": 3,
+   "cooling": "Liquid",
+   "hp": 108,
+   "hpRpm": 9750,
+   "nm": 93,
+   "nmRpm": 6750,
+   "gears": 6,
+   "gearbox": "6 Speed Manual",
+   "drive": "Chain Drive",
+   "clutch": "Wet Multiplate with Assist and Slipper Clutch",
+   "tank": 20,
+   "weight": 219,
+   "seat": 840,
+   "wheelbase": 1562,
+   "brakes": "Dual Channel ABS",
+   "frontBrake": "Disc, 320 mm, 4 piston caliper",
+   "rearBrake": "Disc, 255 mm, 1 piston caliper",
+   "frontSuspension": "Showa 45 mm upside-down (USD) Big Piston Forks.",
+   "rearSuspension": "Showa monoshock",
+   "frontTyre": "100/90 - 19",
+   "rearTyre": "150/70 - R17",
+   "tubeless": false,
+   "modes": "Sport, Road and Rain",
+   "traction": true,
+   "priceLow": 1475000,
+   "priceHigh": 1795000,
+   "colors": [
+    {
+     "name": "Mineral Grey and Phantom Black",
+     "hex": [
+      "#767676"
+     ]
+    },
+    {
+     "name": "Interstellar Blue and Phantom Black",
+     "hex": [
+      "#0A5D96"
+     ]
+    },
+    {
+     "name": "Intense Orange and Phantom Black",
+     "hex": [
+      "#D55000"
+     ]
+    },
+    {
+     "name": "Satin Pacific Blue",
+     "hex": [
+      "#27345D"
+     ]
+    },
+    {
+     "name": "Matt Khaki Green",
+     "hex": [
+      "#6E715E"
+     ]
+    },
+    {
+     "name": "Phantom Black",
+     "hex": [
+      "#282828"
+     ]
+    }
+   ],
+   "image": {
+    "kind": "studio",
+    "src": "https://wsrv.nl/?url=cdn.bikedekho.com%2Fprocessedimages%2Ftriumph%2Ftiger-900%2Fsource%2Ftiger-900694b745ad0590.jpg&output=png&w=1200&h=800&fit=contain"
+   },
+   "status": "on-sale"
+  },
+  {
+   "brand": "bmw",
+   "slug": "g310r",
+   "name": "G 310 R",
+   "segment": "naked",
+   "electric": false,
+   "cc": 313,
+   "cylinders": 1,
+   "cooling": "Liquid",
+   "hp": 33.52,
+   "hpRpm": 9250,
+   "nm": 28,
+   "nmRpm": 7500,
+   "gears": 6,
+   "gearbox": "6 Speed Manual",
+   "drive": "Chain Drive",
+   "clutch": "Wet Multiplate",
+   "kmpl": 30,
+   "kmplSource": "owners",
+   "tank": 11,
+   "topSpeed": 143,
+   "weight": 164,
+   "seat": 785,
+   "wheelbase": 1380,
+   "brakes": "Dual Channel ABS",
+   "frontBrake": "Disc, 300 mm, 4 piston caliper",
+   "rearBrake": "Disc, 240 mm, 1 piston caliper",
+   "frontSuspension": "Upside down fork , Ø 41 mm",
+   "rearSuspension": "Cast aluminium dual swing arm",
+   "frontTyre": "110/70 - R17",
+   "rearTyre": "150/60 - R17",
+   "tubeless": true,
+   "priceLow": 284973,
+   "priceHigh": 284973,
+   "colors": [
+    {
+     "name": "Granite grey",
+     "hex": [
+      "#A4A3A1"
+     ]
+    },
+    {
+     "name": "Cosmic black",
+     "hex": [
+      "#070707"
+     ]
+    },
+    {
+     "name": "Racing red",
+     "hex": [
+      "#C50718"
+     ]
+    },
+    {
+     "name": "Polar White with Racing Blue",
+     "hex": [
+      "#F7F8F5",
+      "#172D66"
+     ]
+    }
+   ],
+   "image": {
+    "kind": "photo",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/BMW_G_310_R_-_Akrapovi%C4%8D.jpg/960px-BMW_G_310_R_-_Akrapovi%C4%8D.jpg",
+    "credit": "Cjp24",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:BMW_G_310_R_-_Akrapovi%C4%8D.jpg"
+   },
+   "status": "discontinued"
+  },
+  {
+   "brand": "bmw",
+   "slug": "g310gs",
+   "name": "G 310 GS",
+   "segment": "adventure",
+   "electric": false,
+   "cc": 313,
+   "cylinders": 1,
+   "cooling": "Liquid",
+   "hp": 33.52,
+   "hpRpm": 9250,
+   "nm": 28,
+   "nmRpm": 7500,
+   "gears": 6,
+   "gearbox": "6 Speed Manual",
+   "drive": "Chain",
+   "clutch": "Wet Multiplate",
+   "kmpl": 30,
+   "kmplSource": "owners",
+   "tank": 11.5,
+   "topSpeed": 143,
+   "weight": 175,
+   "seat": 835,
+   "wheelbase": 1420,
+   "brakes": "Dual Channel ABS",
+   "frontBrake": "Disc, 300 mm, 4 piston caliper",
+   "rearBrake": "Disc, 240 mm, 1 piston caliper",
+   "frontSuspension": "Upside down fork , Ø 41 mm",
+   "rearSuspension": "Cast aluminium dual swing arm",
+   "frontTyre": "110/80 - R19",
+   "rearTyre": "150/70 - R17",
+   "tubeless": true,
+   "priceLow": 324973,
+   "priceHigh": 324973,
+   "colors": [
+    {
+     "name": "Cosmic Black 3",
+     "hex": [
+      "#0B0B0B"
+     ]
+    },
+    {
+     "name": "Polar White",
+     "hex": [
+      "#E1E3E2",
+      "#4065A3"
+     ]
+    },
+    {
+     "name": "Kalamata Dark Gold Metallic",
+     "hex": [
+      "#6E5F42"
+     ]
+    },
+    {
+     "name": "Racing Red",
+     "hex": [
+      "#D81E1E"
+     ]
+    }
+   ],
+   "image": {
+    "kind": "photo",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/BMW_G_motorcycle_in_Athens_on_June_25%2C_2023.jpg/960px-BMW_G_motorcycle_in_Athens_on_June_25%2C_2023.jpg",
+    "credit": "George E. Koronaios",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:BMW_G_motorcycle_in_Athens_on_June_25,_2023.jpg"
+   },
+   "status": "discontinued"
+  },
+  {
+   "brand": "bmw",
+   "slug": "f900gs",
+   "name": "F 900 GS",
+   "segment": "adventure",
+   "electric": false,
+   "cc": 895,
+   "cylinders": 2,
+   "cooling": "Liquid",
+   "hp": 103.25,
+   "hpRpm": 8500,
+   "nm": 93,
+   "nmRpm": 6750,
+   "gears": 6,
+   "gearbox": "6 Speed Manual",
+   "drive": "Chain Drive",
+   "clutch": "Assist And Slipper Clutch",
+   "kmpl": 22.7,
+   "kmplSource": "ARAI",
+   "tank": 14.5,
+   "topSpeed": 200,
+   "weight": 219,
+   "seat": 870,
+   "brakes": "Dual Channel ABS",
+   "frontBrake": "Disc, 305 mm, 2 piston caliper",
+   "rearBrake": "Disc, 265 mm, 1 piston caliper",
+   "frontSuspension": "USD Forks",
+   "rearSuspension": "Monoshock",
+   "frontTyre": "90/90 - R21",
+   "rearTyre": "150/70 - R17",
+   "tubeless": false,
+   "modes": "Rain and Road",
+   "traction": true,
+   "priceLow": 1600000,
+   "priceHigh": 1650000,
+   "colors": [
+    {
+     "name": "Passion",
+     "hex": [
+      "#BACC12"
+     ]
+    },
+    {
+     "name": "GS Trophy",
+     "hex": [
+      "#D8DAD9",
+      "#C9303C"
+     ]
+    }
+   ],
+   "image": {
+    "kind": "studio",
+    "src": "https://wsrv.nl/?url=cdn.bikedekho.com%2Fprocessedimages%2Fbmw%2Ff-900-gs%2Fsource%2Ff-900-gs6916b82a8b06a.jpg&output=png&w=1200&h=800&fit=contain"
+   },
+   "status": "on-sale"
+  },
+  {
+   "brand": "bmw",
+   "slug": "s1000rr",
+   "name": "S 1000 RR",
+   "segment": "supersport",
+   "electric": false,
+   "cc": 999,
+   "cylinders": 4,
+   "cooling": "Liquid",
+   "hp": 206.51,
+   "hpRpm": 13750,
+   "nm": 113,
+   "nmRpm": 11000,
+   "gears": 6,
+   "gearbox": "6 Speed Manual",
+   "drive": "Chain Drive",
+   "clutch": "Wet Multiplate",
+   "kmpl": 18,
+   "kmplSource": "owners",
+   "tank": 16.5,
+   "topSpeed": 299,
+   "weight": 197,
+   "seat": 824,
+   "wheelbase": 1457,
+   "brakes": "Switchable ABS",
+   "frontBrake": "Disc, 320 mm, 4 piston caliper",
+   "rearBrake": "Disc, 220 mm, 1 piston caliper",
+   "frontSuspension": "Upside-down telescopic fork Ø 45 mm",
+   "rearSuspension": "Aluminium swing arm",
+   "frontTyre": "120/70 - ZR17",
+   "rearTyre": "190/55 - ZR17",
+   "tubeless": true,
+   "modes": "Rain, Road, Dynamic and Race",
+   "traction": true,
+   "priceLow": 2375000,
+   "priceHigh": 3085000,
+   "colors": [
+    {
+     "name": "Blackstorm Metallic",
+     "hex": [
+      "#0D090A"
+     ]
+    },
+    {
+     "name": "Sport",
+     "hex": [
+      "#686B70"
+     ]
+    },
+    {
+     "name": "Light white",
+     "hex": [
+      "#D7D9D8",
+      "#BE1924"
+     ]
+    }
+   ],
+   "image": {
+    "kind": "studio",
+    "src": "https://wsrv.nl/?url=cdn.bikedekho.com%2Fprocessedimages%2Fbmw%2F2025-s-1000-rr%2Fsource%2F2025-s-1000-rr6916c9b642ce5.jpg&output=png&w=1200&h=800&fit=contain"
+   },
+   "status": "on-sale"
+  },
+  {
+   "brand": "ducati",
+   "slug": "monster",
+   "name": "Monster",
+   "segment": "naked",
+   "electric": false,
+   "cc": 890,
+   "cylinders": 2,
+   "cooling": "Liquid",
+   "hp": 110.7,
+   "hpRpm": 9000,
+   "nm": 91,
+   "nmRpm": 7250,
+   "gears": 6,
+   "gearbox": "6 Speed Manual",
+   "drive": "Chain Drive",
+   "clutch": "Wet Multiplate with Assist and Slipper Clutch",
+   "kmpl": 19,
+   "kmplSource": "ARAI",
+   "tank": 14,
+   "topSpeed": 200,
+   "weight": 188,
+   "seat": 815,
+   "clearance": 202,
+   "wheelbase": 1492,
+   "brakes": "Dual Channel ABS",
+   "frontBrake": "Disc, 320 mm, 4 piston caliper",
+   "rearBrake": "Disc, 245 mm, 2 piston caliper",
+   "frontSuspension": "Ø 43 mm showa usd fork",
+   "rearSuspension": "Preload adjustable showa monoshock, aluminium double-sided swingarm",
+   "frontTyre": "120/70 - ZR17",
+   "rearTyre": "180/55 - ZR17",
+   "tubeless": true,
+   "modes": "Sport, Road, Urban and Wet",
+   "traction": true,
+   "priceLow": 1399000,
+   "priceHigh": 1445000,
+   "colors": [
+    {
+     "name": "Ducati Red",
+     "hex": [
+      "#CD0104"
+     ]
+    },
+    {
+     "name": "Iceberg White",
+     "hex": [
+      "#848989"
+     ]
+    },
+    {
+     "name": "Sport Livery",
+     "hex": [
+      "#0F0F0F",
+      "#BE0000"
+     ]
+    }
+   ],
+   "image": {
+    "kind": "studio",
+    "src": "https://wsrv.nl/?url=cdn.bikedekho.com%2Fprocessedimages%2Fducati%2Fmonster%2Fsource%2Fmonster68da43b9e7178.jpg&output=png&w=1200&h=800&fit=contain"
+   },
+   "status": "on-sale"
+  },
+  {
+   "brand": "ducati",
+   "slug": "scrambler-icon",
+   "name": "Scrambler Icon",
+   "segment": "scrambler",
+   "electric": false,
+   "cc": 803,
+   "cylinders": 2,
+   "cooling": "Air",
+   "hp": 71.87,
+   "hpRpm": 8250,
+   "nm": 65.2,
+   "nmRpm": 7000,
+   "gears": 6,
+   "gearbox": "6 Speed Manual",
+   "drive": "Chain Drive",
+   "clutch": "Assist And Slipper Clutch",
+   "kmpl": 19,
+   "kmplSource": "ARAI",
+   "tank": 13.5,
+   "weight": 185,
+   "seat": 795,
+   "clearance": 176,
+   "wheelbase": 1449,
+   "brakes": "Dual Channel ABS",
+   "frontBrake": "Disc, 330 mm, 4 piston caliper",
+   "rearBrake": "Disc, 245 mm, 1 piston caliper",
+   "frontSuspension": "Upside down Kayaba 41 mm fork",
+   "rearSuspension": "Kayaba rear shock, pre-load adjustable",
+   "frontTyre": "110/80 - R18",
+   "rearTyre": "180/55 - R17",
+   "tubeless": true,
+   "modes": "Road and Sport",
+   "traction": true,
+   "priceLow": 1087000,
+   "priceHigh": 1710000,
+   "colors": [
+    {
+     "name": "Matte Black",
+     "hex": [
+      "#242423"
+     ]
+    },
+    {
+     "name": "Ducati Red",
+     "hex": [
+      "#B70101"
+     ]
+    },
+    {
+     "name": "Yellow",
+     "hex": [
+      "#DDC000"
+     ]
+    },
+    {
+     "name": "Stone White and Metal Roase",
+     "hex": [
+      "#EDEDEF",
+      "#020203"
+     ]
+    }
+   ],
+   "image": {
+    "kind": "studio",
+    "src": "https://wsrv.nl/?url=cdn.bikedekho.com%2Fprocessedimages%2Fducati%2Fducati-scrambler%2Fsource%2Fducati-scrambler68da487ee76a0.jpg&output=png&w=1200&h=800&fit=contain"
+   },
+   "status": "on-sale"
+  },
+  {
+   "brand": "ducati",
+   "slug": "desertx",
+   "name": "DesertX",
+   "segment": "adventure",
+   "electric": false,
+   "cc": 937,
+   "cylinders": 2,
+   "cooling": "Liquid",
+   "hp": 108.6,
+   "hpRpm": 9250,
+   "nm": 92,
+   "nmRpm": 6500,
+   "gears": 6,
+   "gearbox": "6 Speed Manual",
+   "drive": "Chain Drive",
+   "clutch": "Assist And Slipper Clutch",
+   "kmpl": 17.8,
+   "kmplSource": "ARAI",
+   "tank": 21,
+   "topSpeed": 209,
+   "weight": 223,
+   "seat": 875,
+   "clearance": 250,
+   "wheelbase": 1608,
+   "brakes": "Dual Channel ABS",
+   "frontBrake": "Disc, 320 mm, 4 piston caliper",
+   "rearBrake": "Disc, 265 mm, 2 piston caliper",
+   "frontSuspension": "KYB 46mm USD fork, fully adjustable",
+   "rearSuspension": "KYB monoshock, fully adjustable",
+   "frontTyre": "90/90 - 21 M/C",
+   "rearTyre": "150/70 - R18 M/C",
+   "tubeless": true,
+   "modes": "Sport, Touring, Urban, Wet, Enduro, and Rally",
+   "traction": true,
+   "priceLow": 1959200,
+   "priceHigh": 1959200,
+   "colors": [
+    {
+     "name": "Star White Silk",
+     "hex": [
+      "#E4E4E4"
+     ]
+    },
+    {
+     "name": "Rally",
+     "hex": [
+      "#FEFEFE",
+      "#FC0100"
+     ]
+    },
+    {
+     "name": "Thrilling Black and Ducati Red",
+     "hex": [
+      "#211F1D",
+      "#E21C1D"
+     ]
+    }
+   ],
+   "image": {
+    "kind": "studio",
+    "src": "https://wsrv.nl/?url=cdn.bikedekho.com%2Fprocessedimages%2Fducati%2Fdesertx%2Fsource%2Fdesertx68da40eb8f172.jpg&output=png&w=1200&h=800&fit=contain"
+   },
+   "status": "discontinued"
+  },
+  {
+   "brand": "ducati",
+   "slug": "panigale-v4",
+   "name": "Panigale V4",
+   "segment": "supersport",
+   "electric": false,
+   "cc": 1103,
+   "cylinders": 4,
+   "cooling": "Liquid",
+   "hp": 219,
+   "hpRpm": 13500,
+   "nm": 120.9,
+   "nmRpm": 11250,
+   "gears": 6,
+   "gearbox": "6 Speed Manual",
+   "drive": "Chain Drive",
+   "clutch": "Assist And Slipper Clutch",
+   "kmpl": 15,
+   "kmplSource": "owners",
+   "tank": 17,
+   "topSpeed": 299,
+   "weight": 191,
+   "seat": 850,
+   "wheelbase": 1485,
+   "brakes": "Dual Channel ABS",
+   "frontBrake": "Disc, 330 mm, 4 piston caliper",
+   "rearBrake": "Disc, 245 mm, 2 piston caliper",
+   "frontSuspension": "Fully Adjustable Showa BPF Fork",
+   "rearSuspension": "Fully Adjustable Sachs Unit",
+   "frontTyre": "120/70 - ZR17",
+   "rearTyre": "200/60 - ZR17",
+   "tubeless": true,
+   "traction": true,
+   "priceLow": 3270000,
+   "priceHigh": 7700000,
+   "colors": [
+    {
+     "name": "Ducati Red",
+     "hex": [
+      "#980010"
+     ]
+    },
+    {
+     "name": "Ducati Red S",
+     "hex": [
+      "#B40000"
+     ]
+    },
+    {
+     "name": "Tricolore Livery",
+     "hex": [
+      "#00915B",
+      "#C9002D"
+     ]
+    }
+   ],
+   "image": {
+    "kind": "studio",
+    "src": "https://wsrv.nl/?url=cdn.bikedekho.com%2Fprocessedimages%2Fducati%2F2025-panigale-v4%2Fsource%2F2025-panigale-v468da47bb496a2.jpg&output=png&w=1200&h=800&fit=contain"
+   },
+   "status": "on-sale"
+  },
+  {
+   "brand": "harley-davidson",
+   "slug": "x440",
+   "name": "X440",
+   "segment": "cruiser",
+   "electric": false,
+   "cc": 440,
+   "cylinders": 1,
+   "cooling": "Air and oil",
+   "hp": 27,
+   "hpRpm": 6000,
+   "nm": 38,
+   "nmRpm": 4000,
+   "gears": 6,
+   "gearbox": "6 Speed Manual",
+   "drive": "Chain Drive",
+   "clutch": "Assist And Slipper Clutch",
+   "kmpl": 33,
+   "kmplSource": "owners",
+   "tank": 13.5,
+   "topSpeed": 135,
+   "weight": 190.5,
+   "seat": 805,
+   "clearance": 170,
+   "wheelbase": 1418,
+   "brakes": "Dual Channel ABS",
+   "frontBrake": "Disc, 320 mm, 2 piston caliper",
+   "rearBrake": "Disc, 240 mm, 1 piston caliper",
+   "frontSuspension": "KYB Upside-down Forks 43mm",
+   "rearSuspension": "Twinshock Absorbers, 7 Step Preload adjustable",
+   "frontTyre": "100/90 - 18",
+   "rearTyre": "140/70 - 17",
+   "tubeless": true,
+   "traction": false,
+   "priceLow": 235000,
+   "priceHigh": 260000,
+   "colors": [
+    {
+     "name": "Vivid Mustard",
+     "hex": [
+      "#F9C42D"
+     ]
+    },
+    {
+     "name": "Vivid Metallic Thick Red",
+     "hex": [
+      "#B73B40"
+     ]
+    },
+    {
+     "name": "Vivid Metallic Dark Silver",
+     "hex": [
+      "#888888"
+     ]
+    },
+    {
+     "name": "Vivid Goldfish Silver",
+     "hex": [
+      "#F4F4F4"
+     ]
+    },
+    {
+     "name": "Baja Orange",
+     "hex": [
+      "#CD5A24"
+     ]
+    },
+    {
+     "name": "Matte Black",
+     "hex": [
+      "#35343A"
+     ]
+    }
+   ],
+   "image": {
+    "kind": "studio",
+    "src": "https://wsrv.nl/?url=cdn.bikedekho.com%2Fprocessedimages%2Fharley-davidson%2Fx440%2Fsource%2Fx440695f81379bc91.jpg&output=png&w=1200&h=800&fit=contain"
+   },
+   "status": "on-sale"
+  },
+  {
+   "brand": "harley-davidson",
+   "slug": "nightster",
+   "name": "Nightster",
+   "segment": "cruiser",
+   "electric": false,
+   "cc": 975,
+   "cylinders": 2,
+   "cooling": "Liquid",
+   "hp": 88.5,
+   "hpRpm": 7500,
+   "nm": 95,
+   "nmRpm": 5750,
+   "gears": 6,
+   "gearbox": "6 Speed Manual",
+   "drive": "Belt Drive",
+   "clutch": "Assist And Slipper Clutch",
+   "kmpl": 18,
+   "kmplSource": "ARAI",
+   "tank": 11.7,
+   "topSpeed": 180,
+   "weight": 221,
+   "seat": 705,
+   "clearance": 110,
+   "wheelbase": 1545,
+   "brakes": "Dual Channel ABS",
+   "frontBrake": "Disc, 4 piston caliper",
+   "rearBrake": "Disc, 1 piston caliper",
+   "frontSuspension": "41mm SHOWA™ Dual Bending Valve conventional forks. Aluminum fork triple clamps",
+   "rearSuspension": "Rear suspension is dual outboard, direct-acting",
+   "frontTyre": "100/90 - 19",
+   "rearTyre": "150/80 - B16",
+   "tubeless": true,
+   "modes": "Sport, Road and Rain",
+   "traction": true,
+   "priceLow": 1454000,
+   "priceHigh": 1463700,
+   "colors": [
+    {
+     "name": "Whiskey Fire",
+     "hex": [
+      "#7E0E09"
+     ]
+    },
+    {
+     "name": "Billiard Gray",
+     "hex": [
+      "#70716F"
+     ]
+    },
+    {
+     "name": "Vivid Black",
+     "hex": [
+      "#1C1C1C"
+     ]
+    }
+   ],
+   "image": {
+    "kind": "studio",
+    "src": "https://wsrv.nl/?url=cdn.bikedekho.com%2Fprocessedimages%2Fharley-davidson%2Fnightster%2Fsource%2Fnightster691c3f967aace.jpg&output=png&w=1200&h=800&fit=contain"
+   },
+   "status": "on-sale"
+  },
+  {
+   "brand": "harley-davidson",
+   "slug": "fat-bob-114",
+   "name": "Fat Bob",
+   "segment": "cruiser",
+   "electric": false,
+   "cc": 1868,
+   "cylinders": 2,
+   "cooling": "Air",
+   "hp": 92.5,
+   "hpRpm": 5020,
+   "nm": 155,
+   "nmRpm": 3500,
+   "gears": 6,
+   "gearbox": "6 Speed Manual",
+   "drive": "Chain Drive",
+   "clutch": "Wet Multiplate",
+   "kmpl": 17,
+   "kmplSource": "owners",
+   "tank": 13.2,
+   "topSpeed": 177,
+   "weight": 306,
+   "seat": 710,
+   "clearance": 120,
+   "wheelbase": 1615,
+   "brakes": "Dual Channel ABS",
+   "frontBrake": "Disc, 300 mm, 4 piston caliper",
+   "rearBrake": "Disc, 292 mm, 2 piston caliper",
+   "frontSuspension": "Single cartridge 43 mm inverted with aluminum fork triple clamps",
+   "rearSuspension": "Hidden, free piston, coil-over monoshock; 56mm stroke",
+   "frontTyre": "150/80 - 16",
+   "rearTyre": "180/70 - B16",
+   "tubeless": true,
+   "modes": "Sport, Road and Rain",
+   "traction": true,
+   "priceLow": 2296641,
+   "priceHigh": 2296641,
+   "colors": [
+    {
+     "name": "Vivid Black",
+     "hex": [
+      "#1C1C1C"
+     ]
+    },
+    {
+     "name": "Billiard Gray",
+     "hex": [
+      "#70716F"
+     ]
+    }
+   ],
+   "status": "on-sale"
+  },
+  {
+   "brand": "harley-davidson",
+   "slug": "pan-america-1250",
+   "name": "Pan America 1250",
+   "segment": "adventure",
+   "electric": false,
+   "cc": 1252,
+   "cylinders": 2,
+   "cooling": "Liquid",
+   "hp": 150.19,
+   "hpRpm": 8750,
+   "nm": 128,
+   "nmRpm": 6750,
+   "gears": 6,
+   "gearbox": "6 Speed Manual",
+   "drive": "Chain Drive",
+   "clutch": "Assist And Slipper Clutch",
+   "kmpl": 18,
+   "kmplSource": "ARAI",
+   "tank": 21.2,
+   "topSpeed": 200,
+   "weight": 258,
+   "seat": 875,
+   "clearance": 175,
+   "wheelbase": 1585,
+   "brakes": "Dual Channel ABS",
+   "frontBrake": "Disc, 320 mm, 4 piston caliper",
+   "rearBrake": "Disc, 280 mm, 1 piston caliper",
+   "frontSuspension": "47mm inverted fork with electronically adjustable semi-active damping control",
+   "frontTyre": "120/70 - R19",
+   "rearTyre": "170/60 - R17",
+   "tubeless": true,
+   "modes": "Sport, Road, Rain, Off-Road, and Off-Road Plus",
+   "traction": true,
+   "priceLow": 2716000,
+   "priceHigh": 2787000,
+   "colors": [
+    {
+     "name": "Blue Burst",
+     "hex": [
+      "#063170"
+     ]
+    },
+    {
+     "name": "Billiard Gray",
+     "hex": [
+      "#70716F"
+     ]
+    },
+    {
+     "name": "Vivid Black",
+     "hex": [
+      "#1C1C1C"
+     ]
+    },
+    {
+     "name": "Whiskey Fire",
+     "hex": [
+      "#EB3118",
+      "#181818"
+     ]
+    }
+   ],
+   "image": {
+    "kind": "photo",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/50/Hamburg_Harley_Days_2022_06.jpg/960px-Hamburg_Harley_Days_2022_06.jpg",
+    "credit": "Frank Schwichtenberg",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Hamburg_Harley_Days_2022_06.jpg"
+   },
+   "status": "on-sale"
+  },
+  {
+   "brand": "bajaj",
+   "slug": "pulsar-n250",
+   "name": "Pulsar N250",
+   "segment": "naked",
+   "electric": false,
+   "cc": 249,
+   "cylinders": 1,
+   "cooling": "Oil",
+   "hp": 24.1,
+   "hpRpm": 8750,
+   "nm": 21.5,
+   "nmRpm": 6500,
+   "gears": 5,
+   "gearbox": "5 Speed Manual",
+   "drive": "Chain Drive",
+   "clutch": "Assist And Slipper Clutch",
+   "kmpl": 40,
+   "kmplSource": "owners",
+   "tank": 14,
+   "topSpeed": 132,
+   "weight": 162,
+   "seat": 795,
+   "clearance": 165,
+   "wheelbase": 1351,
+   "brakes": "Single Channel ABS",
+   "frontBrake": "Disc, 300 mm, 2 piston caliper",
+   "rearBrake": "Disc, 230 mm, 1 piston caliper",
+   "frontSuspension": "Telescopic (37mm)",
+   "rearSuspension": "Monoshock",
+   "frontTyre": "100/80 - 17",
+   "rearTyre": "130/70 - 17",
+   "tubeless": true,
+   "traction": false,
+   "priceLow": 144270,
+   "priceHigh": 144270,
+   "colors": [
+    {
+     "name": "Caribbean Blue",
+     "hex": [
+      "#006BC5"
+     ]
+    },
+    {
+     "name": "Racing Red",
+     "hex": [
+      "#ED102D"
+     ]
+    },
+    {
+     "name": "Techno Grey",
+     "hex": [
+      "#2C3242"
+     ]
+    },
+    {
+     "name": "Pearl Metallic White",
+     "hex": [
+      "#EFF1F3"
+     ]
+    },
+    {
+     "name": "Brooklyn Black",
+     "hex": [
+      "#161A1F"
+     ]
+    },
+    {
+     "name": "Glossy Racing Red",
+     "hex": [
+      "#E4262B"
+     ]
+    }
+   ],
+   "image": {
+    "kind": "studio",
+    "src": "https://wsrv.nl/?url=cdn.bikedekho.com%2Fprocessedimages%2Fbajaj%2Fpulsar-n250%2Fsource%2Fpulsar-n25068d2367605481.jpg&output=png&w=1200&h=800&fit=contain"
+   },
+   "status": "discontinued"
+  },
+  {
+   "brand": "bajaj",
+   "slug": "dominar-400",
+   "name": "Dominar 400",
+   "segment": "touring",
+   "electric": false,
+   "cc": 349.13,
+   "cylinders": 1,
+   "cooling": "Liquid",
+   "hp": 40,
+   "hpRpm": 9000,
+   "nm": 33,
+   "nmRpm": 7500,
+   "gears": 6,
+   "gearbox": "6 Speed Manual",
+   "drive": "Chain Drive",
+   "clutch": "Assist And Slipper Clutch",
+   "kmpl": 30,
+   "kmplSource": "owners",
+   "tank": 13,
+   "weight": 190,
+   "seat": 800,
+   "clearance": 157,
+   "wheelbase": 1452,
+   "brakes": "Dual Channel ABS",
+   "frontBrake": "Disc, 320 mm, 2 piston caliper",
+   "rearBrake": "Disc, 230 mm, 1 piston caliper",
+   "frontSuspension": "USD Forks",
+   "rearSuspension": "Monoshock with canister",
+   "frontTyre": "110/70 - R17",
+   "rearTyre": "150/60 - R17",
+   "tubeless": true,
+   "modes": "Road, Rain, Sport and Off-Road",
+   "traction": true,
+   "priceLow": 213757,
+   "priceHigh": 213757,
+   "colors": [
+    {
+     "name": "Charcoal Black",
+     "hex": [
+      "#1B1B1B"
+     ]
+    },
+    {
+     "name": "Aurora Green",
+     "hex": [
+      "#7FBE62"
+     ]
+    }
+   ],
+   "image": {
+    "kind": "studio",
+    "src": "https://wsrv.nl/?url=cdn.bikedekho.com%2Fprocessedimages%2Fbajaj%2F2025-dominar-400%2Fsource%2F2025-dominar-40068d61d1bb772d.jpg&output=png&w=1200&h=800&fit=contain"
+   },
+   "status": "on-sale"
+  },
+  {
+   "brand": "bajaj",
+   "slug": "ns400z",
+   "name": "Pulsar NS400Z",
+   "segment": "naked",
+   "electric": false,
+   "cc": 349.13,
+   "cylinders": 1,
+   "cooling": "Liquid",
+   "hp": 40.04,
+   "hpRpm": 9000,
+   "nm": 33.2,
+   "nmRpm": 7500,
+   "gears": 6,
+   "gearbox": "6 Speed Manual",
+   "drive": "Chain Drive",
+   "clutch": "Assist And Slipper Clutch",
+   "kmpl": 32,
+   "kmplSource": "owners",
+   "tank": 12,
+   "topSpeed": 157,
+   "weight": 176,
+   "clearance": 165,
+   "wheelbase": 1344,
+   "brakes": "Dual Channel ABS",
+   "frontBrake": "Disc, 320 mm",
+   "rearBrake": "Disc, 230 mm",
+   "frontSuspension": "43 mm USD",
+   "rearSuspension": "Monoshock with Nitrox, 6 step adjustable",
+   "frontTyre": "110/70 - ZR17",
+   "rearTyre": "150/60 - ZR17",
+   "tubeless": true,
+   "modes": "Road, Rain, Sport and Off-Road",
+   "traction": true,
+   "priceLow": 192300,
+   "priceHigh": 192300,
+   "colors": [
+    {
+     "name": "Pewter Grey",
+     "hex": [
+      "#C0C0C0"
+     ]
+    },
+    {
+     "name": "Pearl Metallic White",
+     "hex": [
+      "#FFFFFF"
+     ]
+    },
+    {
+     "name": "Glossy Racing Red",
+     "hex": [
+      "#ED0000"
+     ]
+    },
+    {
+     "name": "Brooklyn Black",
+     "hex": [
+      "#111116"
+     ]
+    }
+   ],
+   "image": {
+    "kind": "studio",
+    "src": "https://wsrv.nl/?url=cdn.bikedekho.com%2Fprocessedimages%2Fbajaj%2Fpulsar-ns400z%2Fsource%2Fpulsar-ns400z68d23739caee4.jpg&output=png&w=1200&h=800&fit=contain"
+   },
+   "status": "on-sale"
+  },
+  {
+   "brand": "bajaj",
+   "slug": "chetak-3501",
+   "name": "Chetak",
+   "segment": "electric",
+   "electric": true,
+   "hp": 4.2,
+   "gearbox": "Automatic",
+   "batteryKwh": 3,
+   "rangeKm": 131,
+   "topSpeed": 70,
+   "seat": 775,
+   "clearance": 168,
+   "wheelbase": 1355,
+   "brakes": "CBS",
+   "frontBrake": "Drum, 130 mm, 1 piston caliper",
+   "rearBrake": "Drum, 130 mm",
+   "frontSuspension": "Single Sided Leading Link",
+   "rearSuspension": "Monoshock",
+   "frontTyre": "90/90 - 12",
+   "rearTyre": "90/90 - 12",
+   "tubeless": true,
+   "modes": "Eco",
+   "priceLow": 121037,
+   "priceHigh": 158538,
+   "colors": [
+    {
+     "name": "Brooklyn Black",
+     "hex": [
+      "#0C0B0B"
+     ]
+    },
+    {
+     "name": "Cyber White",
+     "hex": [
+      "#A3B3B7"
+     ]
+    },
+    {
+     "name": "Racing Red",
+     "hex": [
+      "#E40000"
+     ]
+    },
+    {
+     "name": "Lime Yellow",
+     "hex": [
+      "#F5E700"
+     ]
+    },
+    {
+     "name": "Azure Blue",
+     "hex": [
+      "#00B8D1"
+     ]
+    },
+    {
+     "name": "Indigo Blue",
+     "hex": [
+      "#34496D"
+     ]
+    },
+    {
+     "name": "Matt Grey",
+     "hex": [
+      "#6C6D71"
+     ]
+    },
+    {
+     "name": "Matte Coarse Grey",
+     "hex": [
+      "#494C51"
+     ]
+    }
+   ],
+   "image": {
+    "kind": "studio",
+    "src": "https://wsrv.nl/?url=cdn.bikedekho.com%2Fprocessedimages%2Fbajaj%2F2022-chetak%2Fsource%2F2022-chetak6971b81538ca8.jpg&output=png&w=1200&h=800&fit=contain"
+   },
+   "status": "on-sale"
+  },
+  {
+   "brand": "royal-enfield",
+   "slug": "bullet-350",
+   "name": "Bullet 350",
+   "segment": "retro",
+   "electric": false,
+   "cc": 349,
+   "cylinders": 1,
+   "cooling": "Air and oil",
+   "hp": 20.2,
+   "hpRpm": 6100,
+   "nm": 27,
+   "nmRpm": 4000,
+   "gears": 5,
+   "gearbox": "5 Speed Manual",
+   "drive": "Chain Drive",
+   "clutch": "Wet Multiplate",
+   "kmpl": 35,
+   "kmplSource": "owners",
+   "tank": 13,
+   "topSpeed": 110,
+   "weight": 195,
+   "seat": 805,
+   "clearance": 160,
+   "wheelbase": 1390,
+   "brakes": "Single Channel ABS",
+   "frontBrake": "Disc, 300 mm, 2 piston caliper",
+   "rearBrake": "Drum, 153 mm",
+   "frontSuspension": "Telescopic, 41mm forks, 130mm travel",
+   "rearSuspension": "Twin tube Emulsion shock absorbers with 6-step adjustable preload",
+   "frontTyre": "100/90 - 19",
+   "rearTyre": "120/80 - 18",
+   "tubeless": false,
+   "traction": false,
+   "priceLow": 166981,
+   "priceHigh": 211250,
+   "colors": [
+    {
+     "name": "Military Black",
+     "hex": [
+      "#3B3D3C"
+     ]
+    },
+    {
+     "name": "Battalion Black",
+     "hex": [
+      "#131517"
+     ]
+    },
+    {
+     "name": "Maroon",
+     "hex": [
+      "#D9767E"
+     ]
+    },
+    {
+     "name": "Standard Black",
+     "hex": [
+      "#020000"
+     ]
+    },
+    {
+     "name": "Black Gold",
+     "hex": [
+      "#09090D"
+     ]
+    }
+   ],
+   "image": {
+    "kind": "photo",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/72/01BF7566-3679-47E6-8885-E455749C794SSR.jpg/960px-01BF7566-3679-47E6-8885-E455749C794SSR.jpg",
+    "credit": "Saransh8840",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:01BF7566-3679-47E6-8885-E455749C794SSR.jpg"
+   },
+   "status": "on-sale"
+  },
+  {
+   "brand": "royal-enfield",
+   "slug": "meteor-350",
+   "name": "Meteor 350",
+   "segment": "cruiser",
+   "electric": false,
+   "cc": 349.34,
+   "cylinders": 1,
+   "cooling": "Air and oil",
+   "hp": 20.2,
+   "hpRpm": 6100,
+   "nm": 27,
+   "nmRpm": 4000,
+   "gears": 5,
+   "gearbox": "5 Speed Manual",
+   "drive": "Chain Drive",
+   "clutch": "Assist And Slipper Clutch",
+   "kmpl": 32,
+   "kmplSource": "owners",
+   "tank": 15,
+   "weight": 191,
+   "seat": 765,
+   "clearance": 170,
+   "wheelbase": 1400,
+   "brakes": "Dual Channel ABS",
+   "frontBrake": "Disc, 300 mm, 2 piston caliper",
+   "rearBrake": "Disc, 270 mm, 1 piston caliper",
+   "frontSuspension": "Telescopic, 41mm forks, 130mm travel",
+   "rearSuspension": "Twin tube emulsion shock absorbers with 6-step adjustable preload",
+   "frontTyre": "100/90 - 19",
+   "rearTyre": "140/70 - 17",
+   "tubeless": true,
+   "traction": false,
+   "priceLow": 201052,
+   "priceHigh": 223077,
+   "colors": [
+    {
+     "name": "Fireball Grey",
+     "hex": [
+      "#747674"
+     ]
+    },
+    {
+     "name": "Fireball Orange",
+     "hex": [
+      "#C93402"
+     ]
+    },
+    {
+     "name": "Stellar Marine Blue",
+     "hex": [
+      "#243A5B"
+     ]
+    },
+    {
+     "name": "Stellar Matt Grey",
+     "hex": [
+      "#51515F"
+     ]
+    },
+    {
+     "name": "Aurora Red",
+     "hex": [
+      "#C80B1A"
+     ]
+    },
+    {
+     "name": "Aurora Retro Green",
+     "hex": [
+      "#035B26"
+     ]
+    },
+    {
+     "name": "Supernova Black",
+     "hex": [
+      "#010101"
+     ]
+    }
+   ],
+   "image": {
+    "kind": "photo",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/f/f2/Royal_Enfield_Meteor.png",
+    "credit": "The Drivers Hub",
+    "licence": "CC BY 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Royal_Enfield_Meteor.png"
+   },
+   "status": "on-sale"
+  },
+  {
+   "brand": "royal-enfield",
+   "slug": "guerrilla-450",
+   "name": "Guerrilla 450",
+   "segment": "naked",
+   "electric": false,
+   "cc": 452,
+   "cylinders": 1,
+   "cooling": "Liquid",
+   "hp": 39.47,
+   "hpRpm": 8000,
+   "nm": 40,
+   "nmRpm": 5500,
+   "gears": 6,
+   "gearbox": "6 Speed Manual",
+   "drive": "Chain Drive",
+   "clutch": "Assist And Slipper Clutch",
+   "kmpl": 28,
+   "kmplSource": "owners",
+   "tank": 11,
+   "topSpeed": 140,
+   "weight": 185,
+   "seat": 780,
+   "clearance": 169,
+   "wheelbase": 1440,
+   "brakes": "Dual Channel ABS",
+   "frontBrake": "Disc, 310 mm, 2 piston caliper",
+   "rearBrake": "Disc, 270 mm, 1 piston caliper",
+   "frontSuspension": "Telescopic Forks",
+   "rearSuspension": "Monoshock Absorbers",
+   "frontTyre": "120/70 - R17",
+   "rearTyre": "160/60 - R17",
+   "tubeless": true,
+   "modes": "Street and Sport",
+   "traction": false,
+   "priceLow": 259498,
+   "priceHigh": 284498,
+   "colors": [
+    {
+     "name": "Twilight Blue",
+     "hex": [
+      "#0F375F"
+     ]
+    },
+    {
+     "name": "Red",
+     "hex": [
+      "#BF0801"
+     ]
+    },
+    {
+     "name": "Green",
+     "hex": [
+      "#71C4C8"
+     ]
+    },
+    {
+     "name": "Black",
+     "hex": [
+      "#394048"
+     ]
+    },
+    {
+     "name": "Peix Bronze",
+     "hex": [
+      "#8C8587"
+     ]
+    },
+    {
+     "name": "Smoke Silver",
+     "hex": [
+      "#D1D5D8"
+     ]
+    },
+    {
+     "name": "Shadow Ash",
+     "hex": [
+      "#64686B"
+     ]
+    },
+    {
+     "name": "Brava Blue",
+     "hex": [
+      "#3199AC"
+     ]
+    }
+   ],
+   "image": {
+    "kind": "photo",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/60/Royal_Enfield_Guerrilla_450.jpg/960px-Royal_Enfield_Guerrilla_450.jpg",
+    "credit": "MotorideSA",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Royal_Enfield_Guerrilla_450.jpg"
+   },
+   "status": "on-sale"
+  },
+  {
+   "brand": "royal-enfield",
+   "slug": "continental-gt-650",
+   "name": "Continental GT 650",
+   "segment": "retro",
+   "electric": false,
+   "cc": 648,
+   "cylinders": 2,
+   "cooling": "Air and oil",
+   "hp": 47,
+   "hpRpm": 7250,
+   "nm": 52,
+   "nmRpm": 5250,
+   "gears": 6,
+   "gearbox": "6 Speed Manual",
+   "drive": "Chain Drive",
+   "clutch": "Assist And Slipper Clutch",
+   "kmpl": 25,
+   "kmplSource": "owners",
+   "tank": 12.5,
+   "topSpeed": 169,
+   "weight": 211,
+   "seat": 804,
+   "clearance": 174,
+   "wheelbase": 1398,
+   "brakes": "Dual Channel ABS",
+   "frontBrake": "Disc, 320 mm, 2 piston caliper",
+   "rearBrake": "Disc, 240 mm, 1 piston caliper",
+   "frontSuspension": "41mm dia front fork, 110mm travel",
+   "rearSuspension": "Twin, Coil-over Shocks, 88mm travel",
+   "frontTyre": "100/90 - 18",
+   "rearTyre": "130/70 - 18",
+   "tubeless": true,
+   "traction": false,
+   "priceLow": 358427,
+   "priceHigh": 387667,
+   "colors": [
+    {
+     "name": "British Racing Green",
+     "hex": [
+      "#003E2E"
+     ]
+    },
+    {
+     "name": "Rocker Red",
+     "hex": [
+      "#BD0001"
+     ]
+    },
+    {
+     "name": "Apex Grey",
+     "hex": [
+      "#A4A4A4"
+     ]
+    },
+    {
+     "name": "Mr Clean",
+     "hex": [
+      "#F4F4F4"
+     ]
+    }
+   ],
+   "image": {
+    "kind": "photo",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/Cropped_DSC00667.jpg/960px-Cropped_DSC00667.jpg",
+    "credit": "RustyOldShip",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Cropped_DSC00667.jpg"
+   },
+   "status": "on-sale"
+  },
+  {
+   "brand": "royal-enfield",
+   "slug": "super-meteor-650",
+   "name": "Super Meteor 650",
+   "segment": "cruiser",
+   "electric": false,
+   "cc": 648,
+   "cylinders": 2,
+   "cooling": "Air and oil",
+   "hp": 46.3,
+   "hpRpm": 7250,
+   "nm": 52.3,
+   "nmRpm": 5650,
+   "gears": 6,
+   "gearbox": "6 Speed Manual",
+   "drive": "Chain Drive",
+   "clutch": "Wet Multiplate",
+   "kmpl": 25,
+   "kmplSource": "owners",
+   "tank": 15.7,
+   "topSpeed": 150,
+   "weight": 241,
+   "seat": 740,
+   "clearance": 135,
+   "wheelbase": 1500,
+   "brakes": "Dual Channel ABS",
+   "frontBrake": "Disc, 320 mm, 2 piston caliper",
+   "rearBrake": "Disc, 300 mm, 2 piston caliper",
+   "frontSuspension": "USD Forks",
+   "rearSuspension": "Twin Shocks, 101mm travel, preload adjustable",
+   "frontTyre": "100/90 - 19",
+   "rearTyre": "150/80 - B16",
+   "tubeless": true,
+   "traction": false,
+   "priceLow": 405988,
+   "priceHigh": 439960,
+   "colors": [
+    {
+     "name": "Astral Black",
+     "hex": [
+      "#202328"
+     ]
+    },
+    {
+     "name": "Interstellar  Grey",
+     "hex": [
+      "#8798A2"
+     ]
+    },
+    {
+     "name": "Interstellar Green",
+     "hex": [
+      "#1D2122"
+     ]
+    },
+    {
+     "name": "Celestial Blue",
+     "hex": [
+      "#365478"
+     ]
+    },
+    {
+     "name": "Celestial Red",
+     "hex": [
+      "#582529"
+     ]
+    }
+   ],
+   "image": {
+    "kind": "photo",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/Royal_Enfield_Super_Meteor_650_%2802%29.jpg/960px-Royal_Enfield_Super_Meteor_650_%2802%29.jpg",
+    "credit": "iMahesh",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Royal_Enfield_Super_Meteor_650_(02).jpg"
+   },
+   "status": "on-sale"
+  },
+  {
+   "brand": "yamaha",
+   "slug": "xsr-155",
+   "name": "XSR 155",
+   "segment": "retro",
+   "electric": false,
+   "cc": 155,
+   "cylinders": 1,
+   "cooling": "Liquid",
+   "hp": 18.1,
+   "hpRpm": 10000,
+   "nm": 14.2,
+   "nmRpm": 7500,
+   "gears": 6,
+   "gearbox": "6 Speed Manual",
+   "drive": "Chain Drive",
+   "clutch": "Assist And Slipper Clutch",
+   "kmpl": 46,
+   "kmplSource": "owners",
+   "tank": 10,
+   "topSpeed": 125,
+   "weight": 137,
+   "seat": 810,
+   "clearance": 170,
+   "wheelbase": 1325,
+   "brakes": "Dual Channel ABS",
+   "frontBrake": "Disc, 282 mm, 2 piston caliper",
+   "rearBrake": "Disc, 220 mm, 1 piston caliper",
+   "frontSuspension": "USD Forks",
+   "rearSuspension": "Swingarm (link suspension)",
+   "frontTyre": "100/80 - 17",
+   "rearTyre": "140/70R - 17",
+   "tubeless": true,
+   "traction": true,
+   "priceLow": 150964,
+   "priceHigh": 164880,
+   "colors": [
+    {
+     "name": "Metallic Blue",
+     "hex": [
+      "#33416A"
+     ]
+    },
+    {
+     "name": "Vivid Red",
+     "hex": [
+      "#FF2C41"
+     ]
+    },
+    {
+     "name": "Metallic Grey",
+     "hex": [
+      "#A4A4A4"
+     ]
+    },
+    {
+     "name": "Metallic Black",
+     "hex": [
+      "#000000"
+     ]
+    },
+    {
+     "name": "Greyish Green Metallic",
+     "hex": [
+      "#7C7F6D"
+     ]
+    }
+   ],
+   "image": {
+    "kind": "photo",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1b/Yamaha_XSR_155.jpg/960px-Yamaha_XSR_155.jpg",
+    "credit": "Bonel14",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Yamaha_XSR_155.jpg"
+   },
+   "status": "on-sale"
+  },
+  {
+   "brand": "honda",
+   "slug": "nx500",
+   "name": "NX500",
+   "segment": "adventure",
+   "electric": false,
+   "cc": 471,
+   "cylinders": 2,
+   "cooling": "Liquid",
+   "hp": 46.9,
+   "hpRpm": 8600,
+   "nm": 43,
+   "nmRpm": 6500,
+   "gears": 6,
+   "gearbox": "6 Speed Manual",
+   "drive": "Chain Drive",
+   "clutch": "E-Clutch",
+   "kmpl": 26.5,
+   "kmplSource": "owners",
+   "tank": 17.5,
+   "weight": 196,
+   "seat": 830,
+   "clearance": 181,
+   "wheelbase": 1447,
+   "brakes": "Dual Channel ABS",
+   "frontBrake": "Disc, 296 mm, 4 piston caliper",
+   "rearBrake": "Disc, 240 mm, 1 piston caliper",
+   "frontSuspension": "Showa 41mm SFF-BP upside-down (USD) front forks",
+   "rearSuspension": "Pro-Link mono-suspension",
+   "frontTyre": "110/80 - R19",
+   "rearTyre": "160/60 - R17",
+   "tubeless": true,
+   "traction": true,
+   "priceLow": 743900,
+   "priceHigh": 743900,
+   "colors": [
+    {
+     "name": "Pearl Horizon White",
+     "hex": [
+      "#DCDCDC"
+     ]
+    },
+    {
+     "name": "Mat Gunpowder Black Metallic",
+     "hex": [
+      "#232124"
+     ]
+    }
+   ],
+   "image": {
+    "kind": "photo",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/32/2023_Honda_NX500.jpg/960px-2023_Honda_NX500.jpg",
+    "credit": "Chanokchon",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:2023_Honda_NX500.jpg"
+   },
+   "status": "on-sale"
+  },
+  {
+   "brand": "honda",
+   "slug": "activa-6g",
+   "name": "Activa",
+   "segment": "scooter",
+   "electric": false,
+   "cc": 109.51,
+   "cylinders": 1,
+   "cooling": "Air",
+   "hp": 7.88,
+   "hpRpm": 8000,
+   "nm": 9.05,
+   "nmRpm": 5500,
+   "gearbox": "Automatic",
+   "drive": "CVT",
+   "kmpl": 47,
+   "kmplSource": "owners",
+   "tank": 5.3,
+   "topSpeed": 85,
+   "weight": 106,
+   "seat": 764,
+   "clearance": 162,
+   "wheelbase": 1260,
+   "brakes": "CBS",
+   "frontBrake": "Drum, 130 mm",
+   "rearBrake": "Drum, 130 mm",
+   "frontSuspension": "Telescopic Suspension",
+   "rearSuspension": "3 Step Adjustable Suspension",
+   "frontTyre": "90/90 - 12",
+   "rearTyre": "90/100 - 10",
+   "tubeless": true,
+   "traction": false,
+   "priceLow": 78947,
+   "priceHigh": 93135,
+   "colors": [
+    {
+     "name": "Rebel Red Metallic",
+     "hex": [
+      "#5B1114"
+     ]
+    },
+    {
+     "name": "Pearl Siren Blue",
+     "hex": [
+      "#18203D"
+     ]
+    },
+    {
+     "name": "Pearl Precious White",
+     "hex": [
+      "#C9CDCC"
+     ]
+    },
+    {
+     "name": "Pearl Igneous Black",
+     "hex": [
+      "#181717"
+     ]
+    },
+    {
+     "name": "Mat Axis Gray Metallic",
+     "hex": [
+      "#424242"
+     ]
+    },
+    {
+     "name": "Decent Blue Metallic",
+     "hex": [
+      "#003767"
+     ]
+    },
+    {
+     "name": "Mat Steel Black Metallic",
+     "hex": [
+      "#191919"
+     ]
+    }
+   ],
+   "image": {
+    "kind": "photo",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/Gold_Metallic_Honda_Activa.jpg/960px-Gold_Metallic_Honda_Activa.jpg",
+    "credit": "Aash Gates",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Gold_Metallic_Honda_Activa.jpg"
+   },
+   "status": "on-sale"
+  },
+  {
+   "brand": "ktm",
+   "slug": "duke-200",
+   "name": "200 Duke",
+   "segment": "naked",
+   "electric": false,
+   "cc": 199.5,
+   "cylinders": 1,
+   "cooling": "Liquid",
+   "hp": 24.67,
+   "hpRpm": 10000,
+   "nm": 19.3,
+   "nmRpm": 8000,
+   "gears": 6,
+   "gearbox": "6 Speed Manual",
+   "drive": "Chain Drive",
+   "clutch": "Assist And Slipper Clutch",
+   "kmpl": 35,
+   "kmplSource": "owners",
+   "tank": 13.4,
+   "topSpeed": 140,
+   "weight": 159,
+   "seat": 815,
+   "clearance": 155,
+   "wheelbase": 1357,
+   "brakes": "Supermoto ABS",
+   "frontBrake": "Disc, 320 mm, 2 piston caliper",
+   "rearBrake": "Disc, 230 mm, 1 piston caliper",
+   "frontSuspension": "WP APEX USD forks, 37mm diameter",
+   "rearSuspension": "WP APEX Monoshock, 10 step adjustable",
+   "frontTyre": "110/70 - 17",
+   "rearTyre": "140/60 - 17",
+   "tubeless": true,
+   "traction": true,
+   "priceLow": 206518,
+   "priceHigh": 206518,
+   "colors": [
+    {
+     "name": "Slate Grey",
+     "hex": [
+      "#86868C"
+     ]
+    },
+    {
+     "name": "Liquid Carbon",
+     "hex": [
+      "#030203"
+     ]
+    }
+   ],
+   "image": {
+    "kind": "photo",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/2020_Duke_200.jpg/960px-2020_Duke_200.jpg",
+    "credit": "Subjekt666",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:2020_Duke_200.jpg"
+   },
+   "status": "on-sale"
+  },
+  {
+   "brand": "tvs",
+   "slug": "apache-rr-310",
+   "name": "Apache RR 310",
+   "segment": "sports",
+   "electric": false,
+   "cc": 312.2,
+   "cylinders": 1,
+   "cooling": "Liquid",
+   "hp": 37.54,
+   "hpRpm": 9800,
+   "nm": 29,
+   "nmRpm": 7900,
+   "gears": 6,
+   "gearbox": "6 Speed Manual",
+   "drive": "Chain Drive",
+   "clutch": "Wet Multiplate with Assist and Slipper Clutch",
+   "kmpl": 32,
+   "kmplSource": "owners",
+   "tank": 11,
+   "topSpeed": 160,
+   "weight": 174,
+   "seat": 810,
+   "clearance": 180,
+   "wheelbase": 1365,
+   "brakes": "Switchable ABS",
+   "frontBrake": "Disc, 300 mm, 4 piston caliper",
+   "rearBrake": "Disc, 240 mm, 1 piston caliper",
+   "frontSuspension": "Inverted Cartrideges Telescopic Fork",
+   "rearSuspension": "Two Arm Aluminium Die-cast Swingarm",
+   "frontTyre": "110/70 - ZR17",
+   "rearTyre": "150/60 - ZR17",
+   "tubeless": true,
+   "modes": "Track, Urban, Rain and Sport",
+   "traction": true,
+   "priceLow": 267165,
+   "priceHigh": 315425,
+   "colors": [
+    {
+     "name": "Sepang Blue",
+     "hex": [
+      "#1C2E70"
+     ]
+    },
+    {
+     "name": "Racing Red",
+     "hex": [
+      "#A10309"
+     ]
+    },
+    {
+     "name": "Bomber Grey",
+     "hex": [
+      "#747D86"
+     ]
+    },
+    {
+     "name": "Black Diamond Edition",
+     "hex": [
+      "#000002"
+     ]
+    },
+    {
+     "name": "Black Champagne Gold Livery",
+     "hex": [
+      "#131416",
+      "#AB8070"
+     ]
+    }
+   ],
+   "image": {
+    "kind": "photo",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/Apacherr310c.jpg/960px-Apacherr310c.jpg",
+    "credit": "Icestorm6",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Apacherr310c.jpg"
+   },
+   "status": "on-sale"
+  },
+  {
+   "brand": "tvs",
+   "slug": "ntorq-125",
+   "name": "NTorq 125",
+   "segment": "scooter",
+   "electric": false,
+   "cc": 124.8,
+   "cylinders": 1,
+   "cooling": "Air",
+   "hp": 9.25,
+   "hpRpm": 7000,
+   "nm": 10.5,
+   "nmRpm": 5500,
+   "gearbox": "Automatic",
+   "drive": "CVT",
+   "kmpl": 43,
+   "kmplSource": "owners",
+   "tank": 5.8,
+   "topSpeed": 95,
+   "weight": 111,
+   "seat": 770,
+   "clearance": 155,
+   "wheelbase": 1285,
+   "brakes": "SBT",
+   "frontBrake": "Disc, 220 mm, 1 piston caliper",
+   "rearBrake": "Drum, 130 mm",
+   "frontSuspension": "Telescopic Suspension with Hydraulic Dampers",
+   "rearSuspension": "Coil spring with Hydraulic Dampers",
+   "frontTyre": "100/80 - 12",
+   "rearTyre": "110/80 - 12",
+   "tubeless": true,
+   "modes": "Street and Sport",
+   "traction": false,
+   "priceLow": 91553,
+   "priceHigh": 106652,
+   "colors": [
+    {
+     "name": "Nardo Grey",
+     "hex": [
+      "#899FAF"
+     ]
+    },
+    {
+     "name": "Spiti White",
+     "hex": [
+      "#DADDE1"
+     ]
+    },
+    {
+     "name": "Midnight Black",
+     "hex": [
+      "#3A3F43"
+     ]
+    },
+    {
+     "name": "Rush Green",
+     "hex": [
+      "#D9DF60",
+      "#9AB5C9"
+     ]
+    },
+    {
+     "name": "Drift Blue",
+     "hex": [
+      "#58568B",
+      "#EE3B45"
+     ]
+    },
+    {
+     "name": "Inferno Red",
+     "hex": [
+      "#EC3744",
+      "#9EB8CC"
+     ]
+    },
+    {
+     "name": "Super Soldier",
+     "hex": [
+      "#0C0C0C",
+      "#235F32"
+     ]
+    },
+    {
+     "name": "Lightning Gray",
+     "hex": [
+      "#020202",
+      "#BEBEBE"
+     ]
+    }
+   ],
+   "image": {
+    "kind": "photo",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4f/TVS_Ntorq_125_Race_XP.jpg/960px-TVS_Ntorq_125_Race_XP.jpg",
+    "credit": "MotorideSA",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:TVS_Ntorq_125_Race_XP.jpg"
+   },
+   "status": "on-sale"
+  },
+  {
+   "brand": "tvs",
+   "slug": "iqube",
+   "name": "iQube",
+   "segment": "electric",
+   "electric": true,
+   "hp": 4.9,
+   "nm": 33,
+   "gearbox": "Automatic",
+   "batteryKwh": 2.3,
+   "rangeKm": 114,
+   "topSpeed": 68,
+   "weight": 115,
+   "seat": 770,
+   "clearance": 157,
+   "wheelbase": 1301,
+   "brakes": "SBT",
+   "frontBrake": "Drum, 130 mm",
+   "rearBrake": "Drum, 130 mm",
+   "frontSuspension": "Telescopic Forks",
+   "rearSuspension": "Hydraulic Twin Tube Shock Absorber",
+   "frontTyre": "90/90 - 12",
+   "rearTyre": "90/90 - 12",
+   "tubeless": true,
+   "modes": "Eco and Power",
+   "priceLow": 121346,
+   "priceHigh": 189544,
+   "colors": [
+    {
+     "name": "Wallnut Brown",
+     "hex": [
+      "#876C5A"
+     ]
+    },
+    {
+     "name": "Pearl White",
+     "hex": [
+      "#F2F3F5"
+     ]
+    },
+    {
+     "name": "Titanium Grey",
+     "hex": [
+      "#A9ABB5"
+     ]
+    },
+    {
+     "name": "Copper Bronze",
+     "hex": [
+      "#997D77",
+      "#C9B8A4"
+     ]
+    },
+    {
+     "name": "Starlight Blue Beige",
+     "hex": [
+      "#315D80",
+      "#C9B8A4"
+     ]
+    },
+    {
+     "name": "Aurora Green",
+     "hex": [
+      "#C5CDD4",
+      "#04B1C1"
+     ]
+    },
+    {
+     "name": "Harlequin Blue",
+     "hex": [
+      "#4755B7",
+      "#8E7A68"
+     ]
+    },
+    {
+     "name": "Magnificence Purple",
+     "hex": [
+      "#6C215B",
+      "#8E7A68"
+     ]
+    }
+   ],
+   "status": "on-sale"
+  },
+  {
+   "brand": "hero",
+   "slug": "splendor-plus",
+   "name": "Splendor Plus",
+   "segment": "commuter",
+   "electric": false,
+   "cc": 97.2,
+   "cylinders": 1,
+   "cooling": "Air",
+   "hp": 7.91,
+   "hpRpm": 8000,
+   "nm": 8.05,
+   "nmRpm": 6000,
+   "gears": 4,
+   "gearbox": "4 Speed Manual",
+   "drive": "Chain Drive",
+   "clutch": "Wet Multiplate",
+   "kmpl": 63,
+   "kmplSource": "owners",
+   "tank": 9.8,
+   "topSpeed": 87,
+   "weight": 112,
+   "seat": 785,
+   "clearance": 165,
+   "wheelbase": 1236,
+   "brakes": "IBS",
+   "frontBrake": "Drum, 130 mm",
+   "rearBrake": "Drum, 130 mm",
+   "frontSuspension": "Telescopic Hydraulic Shock Absorbers",
+   "rearSuspension": "5-step Adjustable Hydraulic Shock Absorbers",
+   "frontTyre": "80/100 - 18",
+   "rearTyre": "80/100 - 18",
+   "tubeless": true,
+   "traction": false,
+   "priceLow": 77835,
+   "priceHigh": 80590,
+   "colors": [
+    {
+     "name": "Black Heavy Grey",
+     "hex": [
+      "#060607"
+     ]
+    },
+    {
+     "name": "Blue Black",
+     "hex": [
+      "#000000",
+      "#17469E"
+     ]
+    },
+    {
+     "name": "Black Red Purple",
+     "hex": [
+      "#ED1C24",
+      "#17469E"
+     ]
+    },
+    {
+     "name": "Sports Red Black",
+     "hex": [
+      "#000000",
+      "#D42123"
+     ]
+    },
+    {
+     "name": "Force Silver",
+     "hex": [
+      "#C0BEB7",
+      "#17469E"
+     ]
+    },
+    {
+     "name": "Matt Vernier Grey",
+     "hex": [
+      "#AAAAAA"
+     ]
+    },
+    {
+     "name": "Black and Accent",
+     "hex": [
+      "#231F20"
+     ]
+    },
+    {
+     "name": "Matt Grey",
+     "hex": [
+      "#443E3E"
+     ]
+    }
+   ],
+   "status": "on-sale"
+  },
+  {
+   "brand": "kawasaki",
+   "slug": "z650rs",
+   "name": "Z650RS",
+   "segment": "retro",
+   "electric": false,
+   "cc": 649,
+   "cylinders": 2,
+   "cooling": "Liquid",
+   "hp": 67.31,
+   "hpRpm": 8000,
+   "nm": 64,
+   "nmRpm": 6700,
+   "gears": 6,
+   "gearbox": "6 Speed Manual",
+   "drive": "Chain Drive",
+   "clutch": "Wet Multiplate",
+   "tank": 12,
+   "topSpeed": 201,
+   "weight": 192,
+   "seat": 800,
+   "clearance": 125,
+   "wheelbase": 1405,
+   "brakes": "Dual Channel ABS",
+   "frontBrake": "Disc, 272 mm, 2 piston caliper",
+   "rearBrake": "Disc, 186 mm, 1 piston caliper",
+   "frontSuspension": "Telescopic Fork/125mm",
+   "rearSuspension": "Horizontal Back-link/130mm",
+   "frontTyre": "120/70 - ZR17",
+   "rearTyre": "160/60 - ZR17",
+   "tubeless": true,
+   "traction": true,
+   "priceLow": 769000,
+   "priceHigh": 783000,
+   "colors": [
+    {
+     "name": "Ebony",
+     "hex": [
+      "#23262D"
+     ]
+    },
+    {
+     "name": "Metallic Ocean Blue",
+     "hex": [
+      "#1B4259",
+      "#131416"
+     ]
+    }
+   ],
+   "image": {
+    "kind": "photo",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/Kawasaki_Z650RS.jpg/960px-Kawasaki_Z650RS.jpg",
+    "credit": "MotorideSA",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Kawasaki_Z650RS.jpg"
+   },
+   "status": "on-sale"
+  },
+  {
+   "brand": "bmw",
+   "slug": "r1300gs",
+   "name": "R 1300 GS",
+   "segment": "adventure",
+   "electric": false,
+   "cc": 1300,
+   "cylinders": 2,
+   "cooling": "Air and liquid",
+   "hp": 145,
+   "hpRpm": 7750,
+   "nm": 149,
+   "nmRpm": 6500,
+   "gears": 6,
+   "gearbox": "6 Speed Manual",
+   "drive": "Shaft Drive",
+   "clutch": "Assist And Slipper Clutch",
+   "kmpl": 21,
+   "kmplSource": "ARAI",
+   "tank": 19,
+   "topSpeed": 225,
+   "weight": 237,
+   "seat": 850,
+   "wheelbase": 1518,
+   "brakes": "Dual Channel ABS",
+   "frontBrake": "Disc, 310 mm, 4 piston caliper",
+   "rearBrake": "Disc, 285 mm, 2 piston caliper",
+   "frontSuspension": "Central Shock Absorber",
+   "rearSuspension": "Single-sided Swingarm",
+   "frontTyre": "120/70 - R19",
+   "rearTyre": "170/60 - R17",
+   "tubeless": true,
+   "modes": "Eco, Rain, Road and Enduro",
+   "traction": true,
+   "priceLow": 2350000,
+   "priceHigh": 2860000,
+   "colors": [
+    {
+     "name": "Light White",
+     "hex": [
+      "#E0E0E0",
+      "#D0D0D0"
+     ]
+    },
+    {
+     "name": "Racing Red",
+     "hex": [
+      "#DA3F3F"
+     ]
+    },
+    {
+     "name": "Triple Black",
+     "hex": [
+      "#161616"
+     ]
+    },
+    {
+     "name": "GS Trophy",
+     "hex": [
+      "#DDDCE3",
+      "#050A4D"
+     ]
+    },
+    {
+     "name": "Aurelius Green Metallic",
+     "hex": [
+      "#336250",
+      "#C28725"
+     ]
+    }
+   ],
+   "image": {
+    "kind": "photo",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/BMW_R1300_GS_Option_719_Tramuntana.jpg/960px-BMW_R1300_GS_Option_719_Tramuntana.jpg",
+    "credit": "Corvettec6r",
+    "licence": "CC BY 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:BMW_R1300_GS_Option_719_Tramuntana.jpg"
+   },
+   "status": "on-sale"
+  },
+  {
+   "brand": "bajaj",
+   "slug": "pulsar-ns200",
+   "name": "Pulsar NS200",
+   "segment": "naked",
+   "electric": false,
+   "cc": 199.5,
+   "cylinders": 1,
+   "cooling": "Liquid",
+   "hp": 24.13,
+   "hpRpm": 9750,
+   "nm": 18.74,
+   "nmRpm": 8000,
+   "gears": 6,
+   "gearbox": "6 Speed Manual",
+   "drive": "Chain Drive",
+   "clutch": "Assist And Slipper Clutch",
+   "kmpl": 36,
+   "kmplSource": "owners",
+   "tank": 12,
+   "topSpeed": 130,
+   "weight": 158,
+   "seat": 805,
+   "clearance": 168,
+   "wheelbase": 1363,
+   "brakes": "Single Channel ABS",
+   "frontBrake": "Disc, 300 mm, 2 piston caliper",
+   "rearBrake": "Disc, 230 mm, 1 piston caliper",
+   "frontSuspension": "Telescopic Forks",
+   "rearSuspension": "Nitrox Mono Shock Absorber with Canister",
+   "frontTyre": "100/80 - 17",
+   "rearTyre": "130/70 - 17",
+   "tubeless": true,
+   "modes": "Road, Rain and Off-Road",
+   "traction": false,
+   "priceLow": 139314,
+   "priceHigh": 161248,
+   "colors": [
+    {
+     "name": "Pewter Grey",
+     "hex": [
+      "#6D6D6D"
+     ]
+    },
+    {
+     "name": "Metallic Pearl White",
+     "hex": [
+      "#CCCCCE"
+     ]
+    },
+    {
+     "name": "Glossy Ebony Black",
+     "hex": [
+      "#0E0E0F"
+     ]
+    },
+    {
+     "name": "Cocktail Wine Red",
+     "hex": [
+      "#8C050D"
+     ]
+    },
+    {
+     "name": "Pearl Metallic White",
+     "hex": [
+      "#F4F4F4"
+     ]
+    },
+    {
+     "name": "Nardo Grey",
+     "hex": [
+      "#959B9B"
+     ]
+    },
+    {
+     "name": "Ebony Black Racing Red",
+     "hex": [
+      "#111111",
+      "#BB2E3C"
+     ]
+    }
+   ],
+   "image": {
+    "kind": "photo",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c4/Bajaj_Pulsar_200_NS.jpg/960px-Bajaj_Pulsar_200_NS.jpg",
+    "credit": "25 Cents FC",
+    "licence": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Bajaj_Pulsar_200_NS.jpg"
+   },
+   "status": "on-sale"
+  }
+ ]
+}

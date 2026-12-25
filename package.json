@@ -6,6 +6,8 @@
     "dev": "concurrently \"npm run dev:backend\" \"npm run dev:frontend\"",
     "dev:frontend": "npm --prefix frontend run dev",
     "dev:backend": "npm --prefix backend start",
+    "update:library": "node scripts/updateLibrary.mjs",
+    "test": "npm --prefix backend test && npm --prefix frontend test",
     "build": "npm --prefix frontend run build",
     "preview": "npm --prefix frontend run preview",
     "start:backend": "npm --prefix backend start",

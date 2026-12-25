@@ -1,235 +1,88 @@
-import React, { useEffect, useMemo, useState } from "react";
-import { Clock3, PhoneCall, RefreshCw } from "lucide-react";
-import PageHero from "../components/common/PageHero";
-import SectionHeader from "../components/common/SectionHeader";
-import EmptyState from "../components/common/EmptyState";
-import BikeGearLoader from "../components/animation/BikeGearLoader";
-import { useAlert } from "../context/AlertContext";
-import { dealerCities } from "../data/dealers";
-import { getContent, getLiveDealers } from "../services/apiClient";
-import { HERO_IMAGES } from "../utils/imagePool";
+import { useEffect, useState } from "react";
+import { LocateFixed, Navigation, Phone } from "lucide-react";
+import { api, useLive } from "../lib/api";
+import { PageHead } from "../shell/bikes";
+import { Button, Chips, Empty, Failed, Field, Loading } from "../ui";
 
-function normalizeDealer(item) {
-  return {
-    id: item.id,
-    name: item.name,
-    city: item.city || "",
-    state: item.state || "",
-    address: item.address || "",
-    phone: item.phone || "",
-    services: Array.isArray(item.services) ? item.services : [],
-    brands: Array.isArray(item.brands) ? item.brands : [],
-    opensAt: item.opensAt || "",
-    closesAt: item.closesAt || "",
-    website: item.website || "",
-    source: item.source || "CMS",
-  };
-}
+const CITIES = [["Bengaluru", 12.9716, 77.5946], ["Hyderabad", 17.385, 78.4867], ["Mumbai", 19.076, 72.8777], ["Delhi", 28.6139, 77.209], ["Pune", 18.5204, 73.8567], ["Chennai", 13.0827, 80.2707]];
 
 export default function Dealers() {
-  const [city, setCity] = useState("All");
   const [query, setQuery] = useState("");
-  const [dealersData, setDealersData] = useState([]);
-  const [mode, setMode] = useState("live");
-  const [loading, setLoading] = useState(true);
-  const [liveCityInput, setLiveCityInput] = useState("Bengaluru");
-  const { showAlert } = useAlert();
-
-  const loadDealers = async (nextMode = mode) => {
-    setLoading(true);
-    try {
-      if (nextMode === "live") {
-        const response = await getLiveDealers({ city: liveCityInput || "Bengaluru" });
-        setDealersData(response.data.map(normalizeDealer));
-      } else {
-        const response = await getContent("dealers", { status: "published", limit: 200 });
-        setDealersData(response.data.map(normalizeDealer));
-      }
-    } catch {
-      showAlert("Dealer data unavailable", "error");
-      setDealersData([]);
-    } finally {
-      setLoading(false);
-    }
-  };
+  const [asked, setAsked] = useState("");
+  const [place, setPlace] = useState(null);
+  const [radius, setRadius] = useState("8");
+  const [kind, setKind] = useState("");
+  const [locating, setLocating] = useState(false);
+  const [notice, setNotice] = useState("");
 
   useEffect(() => {
-    loadDealers(mode);
-  }, [mode]);
+    const timer = setTimeout(() => setAsked(query.trim().length > 2 ? query.trim() : ""), 350);
+    return () => clearTimeout(timer);
+  }, [query]);
+  const cities = useLive(asked ? `cities:${asked.toLowerCase()}` : null, ({ signal }) => api(`/live/cities?q=${encodeURIComponent(asked)}`, { signal }).then((response) => response.data), Infinity);
+  // Two decimals is about a kilometre: close enough to search, and less exact than a home address.
+  const key = place && `${place.lat.toFixed(2)}&lon=${place.lon.toFixed(2)}&radius=${radius}`;
+  const found = useLive(key && `dealers:${key}`, ({ signal }) => api(`/live/dealers?lat=${key}`, { signal }).then((response) => response.data), 30 * 60_000);
+  const own = useLive("own-dealers", ({ signal }) => api("/listings/dealers", { signal }).then((response) => response.data));
 
-  const cityOptions = useMemo(() => {
-    const dynamic = Array.from(new Set(dealersData.map((dealer) => dealer.city).filter(Boolean))).sort((a, b) =>
-      a.localeCompare(b)
+  const choose = (name, lat, lon) => {
+    setPlace({ name, lat, lon });
+    setQuery("");
+    setNotice("");
+  };
+  const locate = () => {
+    if (!navigator.geolocation) return setNotice("This browser cannot share a location. Type your city instead.");
+    setLocating(true);
+    navigator.geolocation.getCurrentPosition(
+      ({ coords }) => { setLocating(false); choose("you", coords.latitude, coords.longitude); },
+      () => { setLocating(false); setNotice("Your location was not shared. Type your city instead."); },
+      { timeout: 10_000, maximumAge: 600_000 }
     );
-    return Array.from(new Set([...dealerCities, ...dynamic]));
-  }, [dealersData]);
-
-  const filtered = useMemo(() => {
-    const normalized = query.trim().toLowerCase();
-
-    return dealersData.filter((dealer) => {
-      const cityMatch = city === "All" ? true : dealer.city === city;
-      const queryMatch = normalized
-        ? `${dealer.name} ${dealer.city} ${dealer.state} ${dealer.address} ${dealer.brands.join(" ")}`
-            .toLowerCase()
-            .includes(normalized)
-        : true;
-
-      return cityMatch && queryMatch;
-    });
-  }, [dealersData, city, query]);
+  };
+  const list = (found.data || []).filter((entry) => !kind || entry.kind === kind);
+  const listed = (own.data || []).filter((entry) => place && entry.city.toLowerCase() === place.name.toLowerCase());
 
   return (
-    <div className="space-y-10">
-      <PageHero
-        badge="Dealer Network"
-        title="Find Nearby Dealers"
-        subtitle="Search real OSM dealer data or switch to CMS managed outlets."
-        image={HERO_IMAGES.dealers}
-      >
-        <div className="grid gap-3 md:grid-cols-[1.2fr_0.8fr]">
-          <input
-            value={query}
-            onChange={(event) => setQuery(event.target.value)}
-            placeholder="Search city, outlet, or brand"
-            className="rounded-xl border border-slate-200/15 bg-slate-950/60 px-4 py-3 text-sm text-slate-100 outline-none placeholder:text-slate-500"
-          />
-          <select
-            value={city}
-            onChange={(event) => setCity(event.target.value)}
-            className="rounded-xl border border-slate-200/15 bg-slate-950/60 px-4 py-3 text-sm text-slate-100 outline-none"
-          >
-            <option value="All">All cities</option>
-            {cityOptions.map((item) => (
-              <option key={item} value={item}>
-                {item}
-              </option>
-            ))}
-          </select>
-        </div>
-      </PageHero>
-
-      <section>
-        <SectionHeader
-          eyebrow="Coverage"
-          title="Dealer Directory"
-          subtitle="OpenStreetMap-powered search with CMS fallback."
-          actions={
-            <div className="flex flex-wrap gap-2">
-              <button
-                type="button"
-                onClick={() => setMode("live")}
-                className={`bike-tap rounded-full px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.1em] ${
-                  mode === "live"
-                    ? "bg-cyan-400 text-slate-950"
-                    : "border border-slate-200/25 text-slate-100"
-                }`}
-              >
-                Live OSM
-              </button>
-              <button
-                type="button"
-                onClick={() => setMode("cms")}
-                className={`bike-tap rounded-full px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.1em] ${
-                  mode === "cms"
-                    ? "bg-orange-400 text-slate-950"
-                    : "border border-slate-200/25 text-slate-100"
-                }`}
-              >
-                CMS dealers
-              </button>
-              {mode === "live" ? (
-                <input
-                  value={liveCityInput}
-                  onChange={(event) => setLiveCityInput(event.target.value)}
-                  placeholder="City for live API"
-                  className="rounded-full border border-slate-200/25 bg-slate-950/60 px-3 py-1.5 text-xs text-slate-100 outline-none"
-                />
-              ) : null}
-              <button
-                type="button"
-                onClick={() => loadDealers(mode)}
-                className="bike-tap inline-flex items-center gap-1 rounded-full border border-slate-200/25 px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.1em] text-slate-100"
-              >
-                <RefreshCw className="h-3.5 w-3.5" />
-                Refresh
-              </button>
-            </div>
-          }
-        />
-
-        {loading ? (
-          <div className="rounded-3xl border border-slate-200/10 bg-slate-900/70 py-16">
-            <BikeGearLoader label="Mapping nearby dealers" />
+    <>
+      <PageHead title="Dealers near you">Showrooms and workshops from OpenStreetMap, anywhere in the world.</PageHead>
+      <div className="wrap page-end stack">
+        <form className="dealer-search" onSubmit={(event) => { event.preventDefault(); const city = cities.data?.[0]; if (city) choose(city.name, city.lat, city.lon); }}>
+          <div className="dealer-field">
+            <Field label="City or town" type="search" autoComplete="off" value={query} onChange={(event) => setQuery(event.target.value)} />
+            {asked && query.trim() && (
+              <ul className="suggest" aria-label="Matching places">
+                {cities.loading && <li className="muted">Searching</li>}
+                {cities.error && <li className="muted">City search is not answering right now</li>}
+                {cities.data?.length === 0 && <li className="muted">No place by that name</li>}
+                {cities.data?.map((city) => <li key={city.id}><button type="button" onClick={() => choose(city.name, city.lat, city.lon)}>{city.name} <span className="muted small">{city.region}</span></button></li>)}
+              </ul>
+            )}
           </div>
-        ) : filtered.length === 0 ? (
-          <EmptyState title="No dealers found" description="Try another city or a broader query." />
-        ) : (
-          <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-            {filtered.map((dealer) => (
-              <article
-                key={dealer.id}
-                className="rounded-3xl border border-slate-200/10 bg-slate-900/70 p-4"
-              >
-                <p className="text-xs uppercase tracking-[0.12em] text-cyan-200/75">
-                  {dealer.city}{dealer.state ? `, ${dealer.state}` : ""}
-                </p>
-                <h3 className="mt-1 text-xl font-semibold text-white">{dealer.name}</h3>
-                <p className="mt-2 text-sm text-slate-300">{dealer.address || "Address unavailable"}</p>
-
-                <div className="mt-3 space-y-1 text-xs text-slate-400">
-                  {(dealer.opensAt || dealer.closesAt) ? (
-                    <p className="inline-flex items-center gap-1">
-                      <Clock3 className="h-3.5 w-3.5 text-orange-300" />
-                      {dealer.opensAt || "--:--"} to {dealer.closesAt || "--:--"}
-                    </p>
-                  ) : null}
-                  {dealer.phone ? (
-                    <p className="inline-flex items-center gap-1">
-                      <PhoneCall className="h-3.5 w-3.5 text-cyan-300" />
-                      {dealer.phone}
-                    </p>
-                  ) : null}
-                </div>
-
-                {dealer.services.length > 0 ? (
-                  <div className="mt-4">
-                    <p className="text-xs uppercase tracking-[0.1em] text-slate-400">Services</p>
-                    <div className="mt-2 flex flex-wrap gap-2">
-                      {dealer.services.slice(0, 4).map((service) => (
-                        <span
-                          key={`${dealer.id}-${service}`}
-                          className="rounded-full border border-slate-200/20 px-2.5 py-1 text-[10px] text-slate-300"
-                        >
-                          {service}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                ) : null}
-
-                {dealer.brands.length > 0 ? (
-                  <div className="mt-4">
-                    <p className="text-xs uppercase tracking-[0.1em] text-slate-400">Brands</p>
-                    <div className="mt-2 flex flex-wrap gap-2">
-                      {dealer.brands.slice(0, 5).map((brand) => (
-                        <span
-                          key={`${dealer.id}-${brand}`}
-                          className="rounded-full border border-cyan-300/30 bg-cyan-400/10 px-2.5 py-1 text-[10px] text-cyan-100"
-                        >
-                          {brand}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                ) : null}
-
-                <p className="mt-4 text-[10px] uppercase tracking-[0.1em] text-slate-500">Source: {dealer.source}</p>
-              </article>
-            ))}
-          </div>
+          <Button icon={LocateFixed} disabled={locating} onClick={locate}>{locating ? "Finding you" : "Use my location"}</Button>
+        </form>
+        {notice && <p role="alert">{notice}</p>}
+        <Chips label="Large cities" value={place?.name} onChange={(name) => choose(...CITIES.find((city) => city[0] === name))} options={CITIES.map(([name]) => [name, name])} />
+        {!place && <Empty title="Where are you?">Pick a city, or use your location. It is rounded to about a kilometre and is not stored.</Empty>}
+        {place && (
+          <>
+            <div className="section-head dealer-head"><h2>Near {place.name}</h2><div className="row"><Chips label="Kind of place" value={kind} onChange={setKind} options={[["", "All"], ["showroom", "Showrooms"], ["workshop", "Workshops"]]} /><Field label="Within" value={radius} onChange={(event) => setRadius(event.target.value)}>{["4", "8", "15", "25"].map((km) => <option key={km} value={km}>{km} km</option>)}</Field></div></div>
+            {listed.length > 0 && <ul className="places">{listed.map((entry) => <li key={entry.id}><div><h3>{entry.name}</h3><p className="muted">{[entry.brand, entry.address].filter(Boolean).join(", ")}</p></div>{entry.phone && <Button href={`tel:${entry.phone}`} icon={Phone}>Call</Button>}</li>)}</ul>}
+            {found.loading && <Loading>Searching the map</Loading>}
+            {found.error && <Failed error={found.error} retry={found.retry} />}
+            {found.data && !list.length && <Empty title="Nothing mapped here">Try a wider circle. Volunteers draw OpenStreetMap, so some towns have gaps.</Empty>}
+            <ul className="places">
+              {list.map((entry) => (
+                <li key={entry.id}>
+                  <div><h3>{entry.name}</h3><p className="muted">{[entry.kind === "showroom" ? "Showroom" : "Workshop", entry.address].filter(Boolean).join(", ")}</p>{entry.hours && <p className="small muted">Hours: {entry.hours}</p>}</div>
+                  <span className="figures">{entry.distanceKm} km</span>
+                  <div className="row">{entry.phone && <Button href={`tel:${entry.phone}`} icon={Phone} label={`Call ${entry.name}`} />}{entry.website && <Button href={entry.website}>Website</Button>}<Button href={`https://www.google.com/maps/dir/?api=1&destination=${entry.lat},${entry.lon}`} icon={Navigation}>Directions</Button></div>
+                </li>
+              ))}
+            </ul>
+            {list.length > 0 && <p className="small muted">Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">OpenStreetMap contributors</a>. Call before you travel.</p>}
+          </>
         )}
-      </section>
-    </div>
+      </div>
+    </>
   );
 }
