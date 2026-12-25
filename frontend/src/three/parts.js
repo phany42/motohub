@@ -60,7 +60,7 @@ export function studioLight(renderer) {
 
 export function disposeScene(scene) {
   scene.traverse((node) => {
-    node.geometry?.dispose();
+    if (!node.geometry?.userData.shared) node.geometry?.dispose();
     [node.material].flat().forEach((material) => material?.dispose());
   });
   scene.environment?.dispose();

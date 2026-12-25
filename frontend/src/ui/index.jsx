@@ -1,6 +1,6 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { Bike, Cog, X } from "lucide-react";
+import { Cog, X } from "lucide-react";
 import { play } from "../lib/sounds";
 
 export function Button({ to, href, kind = "plain", icon: Icon, label, children, type = "button", ...rest }) {
@@ -44,11 +44,11 @@ export function Chips({ label, options, value, onChange }) {
 
 // Every photo on the site goes through here: same shape, same pale floor, and the same
 // stand-in when there is no photo or it does not load.
-export function Plate({ src, alt = "", width = 480, eager = false, fit, note = "No photo", icon: Icon = Bike, onError, ...rest }) {
+export function Plate({ src, alt = "", width = 480, eager = false, fit, soft, note = "No photo", icon: Icon, onError, ...rest }) {
   const [broken, setBroken] = useState(null);
-  if (!src || broken === src) return <span className="plate plate-none"><Icon aria-hidden="true" strokeWidth={1.25} />{note && <small>{note}</small>}</span>;
+  if (!src || broken === src) return <span className="plate plate-none">{Icon ? <Icon aria-hidden="true" strokeWidth={1.25} /> : <i className="motorcycle" aria-hidden="true" />}{note && <small>{note}</small>}</span>;
   return (
-    <span className="plate" data-fit={fit}>
+    <span className="plate" data-fit={fit} data-soft={soft || undefined}>
       <img key={src} src={src} alt={alt} width={width} height={Math.round((width * 2) / 3)} loading={eager ? "eager" : "lazy"} fetchpriority={eager ? "high" : undefined} decoding="async"
         onError={() => (onError?.() ? undefined : setBroken(src))} {...rest} />
     </span>
@@ -61,7 +61,7 @@ export function Gears() {
     <div className="gears" aria-hidden="true">
       <Cog className="g1" strokeWidth={1.4} />
       <Cog className="g2" strokeWidth={1.5} />
-      <span className="orbit"><Bike strokeWidth={1.8} /></span>
+      <span className="orbit"><i className="motorcycle" /></span>
     </div>
   );
 }

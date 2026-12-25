@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Bike, Bookmark, Scale, X } from "lucide-react";
+import { Bookmark, Scale, X } from "lucide-react";
 import { getBikes, statuses } from "../data/bikes";
 import { studioUrl } from "../lib/cutout";
 import { priceRange, shortInr } from "../lib/format";
@@ -12,7 +12,7 @@ import { useToast } from "./toast";
 export function BikePhoto({ bike, width = 480, eager = false }) {
   const { image } = bike;
   const src = image && (image.kind === "studio" ? studioUrl(image.src, width) : image.src);
-  return <Plate src={src} alt={bike.fullName} width={width} eager={eager} note={image ? "Photo did not load" : "No photo yet"} />;
+  return <Plate src={src} alt={bike.fullName} width={width} eager={eager} soft={image?.kind === "studio"} note={image ? "Photo did not load" : "No photo yet"} />;
 }
 
 export function PhotoCredit({ bike }) {
@@ -86,7 +86,7 @@ function Gears() {
     <div className="page-gears" aria-hidden="true">
       <Gear teeth={32} className="big" />
       <Gear teeth={13} className="small" drivenBy={32} at={2.45} />
-      <Bike className="rider" strokeWidth={1.8} />
+      <span className="rider motorcycle" />
     </div>
   );
 }

@@ -53,15 +53,17 @@ textarea.input { min-height: 6rem; resize: vertical; }
 .state > * { animation: rise var(--smooth) backwards; }
 .state p { max-width: 46ch; color: var(--muted); }
 
+/* The side view of the 3D bike as one flat shape, in the colour of the text around it. */
+.motorcycle { display: block; aspect-ratio: 624 / 386; background: currentColor; mask: url("/motorcycle.svg") center / contain no-repeat; }
 .gears { position: relative; width: 9rem; height: 8rem; }
 .gears svg { position: absolute; }
 .gears .g1 { width: 5.25rem; height: 5.25rem; left: 0; bottom: 0; color: var(--text); animation: turn 4s linear infinite; }
 .gears .g2 { width: 3.5rem; height: 3.5rem; right: 0.45rem; bottom: 2.35rem; color: var(--text); animation: turn 2.7s linear infinite reverse; }
 .gears .orbit { position: absolute; left: -0.95rem; bottom: -0.95rem; width: 7.15rem; height: 7.15rem; animation: turn 4s linear infinite; }
-.gears .orbit svg { width: 2rem; height: 2rem; top: -1.1rem; left: calc(50% - 1rem); color: var(--mark); }
+.gears .orbit i { position: absolute; width: 2.5rem; top: -0.75rem; left: calc(50% - 1.25rem); color: var(--mark); }
 
 .loader { display: grid; place-items: center; align-content: center; gap: var(--s4); min-height: calc(100svh - var(--head)); }
-.loader-stage { position: relative; display: grid; place-items: center; width: min(34rem, 92vw); aspect-ratio: 3 / 2; }
+.loader-stage { position: relative; display: grid; place-items: center; width: min(46rem, 100%); aspect-ratio: 3 / 2; max-height: 70svh; border-bottom: 2px solid var(--text); }
 .loader-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; animation: fade var(--smooth); }
 .loader-stage[data-ready] .gears { visibility: hidden; }
 .loader p { font-size: var(--t-h3); font-weight: 800; font-stretch: var(--wide-type); letter-spacing: -0.02em; }
@@ -85,6 +87,9 @@ textarea.input { min-height: 6rem; resize: vertical; }
 .plate { position: relative; display: grid; place-items: center; aspect-ratio: 3 / 2; overflow: hidden; border-radius: var(--r2); color: var(--plate-muted); }
 .plate img { width: 100%; height: 100%; object-fit: cover; animation: fade var(--smooth); transition: transform var(--smooth); }
 .plate[data-fit="contain"] img { object-fit: contain; }
+/* A few studio floors are a shade off, so their last few percent melt into the page. */
+.plate[data-soft] { mask: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent), linear-gradient(transparent, #000 7%, #000 93%, transparent); mask-composite: intersect; }
 .plate-none { background: var(--sunk); align-content: center; gap: var(--s2); padding: var(--s3); font-size: var(--t-small); text-align: center; }
+.plate-none .motorcycle { width: 7rem; opacity: 0.55; }
 .plate-none svg { width: 3.5rem; height: 3.5rem; opacity: 0.55; }
 @media (hover: hover) { a:hover > .plate img, button:hover > .plate img { transform: scale(1.03); } }

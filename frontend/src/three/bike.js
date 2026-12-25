@@ -136,14 +136,14 @@ function disc(radius, holes) {
   return geometry;
 }
 
-export function makeBike(paintColor = "#fb923c") {
+function buildMould() {
   const bike = new Group();
   const parts = [];
   const steel = (color, roughness, metalness = 0.95) => new MeshStandardMaterial({ color, roughness, metalness });
-  const paint = new MeshPhysicalMaterial({ color: paintColor, metalness: 0.25, roughness: 0.32, clearcoat: 1, clearcoatRoughness: 0.08, side: DoubleSide });
+  const paint = new MeshPhysicalMaterial({ color: "#fb923c", metalness: 0.25, roughness: 0.32, clearcoat: 1, clearcoatRoughness: 0.08, side: DoubleSide });
   const trim = new MeshPhysicalMaterial({ color: "#f3f6fb", metalness: 0.1, roughness: 0.35, clearcoat: 1 });
   const rubber = steel("#14181f", 0.82, 0);
-  const seat = steel("#1c2028", 0.62, 0);
+  const seat = steel("#8a4a2b", 0.55, 0);
   const frame = steel("#3a4558", 0.42, 0.75);
   const dark = steel("#262d39", 0.5, 0.7);
   const alloy = steel("#a3b1c4", 0.34);
@@ -205,11 +205,10 @@ export function makeBike(paintColor = "#fb923c") {
     // A thin painted line around each rim.
     for (const side of [-1, 1]) add(spin, new TorusGeometry(0.2175, 0.0026, 6, 64), paint, [0, 0, side * width * 0.8]);
     rod(spin, [0.197, 0, 0], [0.172, 0, width * 0.3], 0.0045, dark);
-    return { holder, spin };
   };
 
-  const rear = wheel("Rear wheel", REAR, 0.082, [-0.62, 0, 0]);
-  const front = wheel("Front wheel", FRONT, 0.06, [0.68, -0.02, 0]);
+  wheel("Rear wheel", REAR, 0.082, [-0.62, 0, 0]);
+  wheel("Front wheel", FRONT, 0.06, [0.68, -0.02, 0]);
 
   const brakes = part("Brakes", [0.74, 0.1, 0.5]);
   add(brakes, disc(0.156, 24), chrome, [FRONT, AXLE, 0.072]);
@@ -336,9 +335,9 @@ export function makeBike(paintColor = "#fb923c") {
   top.position.set(0.12, 0.43, 0);
   top.rotation.z = -0.26;
   head.add(top);
-  add(top, plate([[-0.09, 0], [0.09, 0], [0.09, 0.05], [0.055, 0.092], [-0.055, 0.092], [-0.09, 0.05]], 0.17, [], 0.012), dark, [0, 0.19]);
-  add(top, new CylinderGeometry(0.02, 0.02, 0.195, 20), alloy, [-0.03, 0.262], [quarter]);
-  add(top, new CylinderGeometry(0.02, 0.02, 0.195, 20), alloy, [0.03, 0.262], [quarter]);
+  add(top, plate([[-0.09, 0], [0.09, 0], [0.09, 0.05], [0.055, 0.092], [-0.055, 0.092], [-0.09, 0.05]], 0.17, [], 0.012), alloy, [0, 0.19]);
+  add(top, new CylinderGeometry(0.02, 0.02, 0.195, 20), chrome, [-0.03, 0.262], [quarter]);
+  add(top, new CylinderGeometry(0.02, 0.02, 0.195, 20), chrome, [0.03, 0.262], [quarter]);
 
   // Spark plug and its lead.
   add(top, new CylinderGeometry(0.011, 0.011, 0.04, 12), trim, [0.0, 0.255, 0.1], [quarter]);
@@ -379,7 +378,7 @@ export function makeBike(paintColor = "#fb923c") {
   // Stitched ribs across the seat.
   for (let i = 0; i < 9; i += 1) {
     const t = i / 8;
-    add(saddle, new TorusGeometry(0.092 + 0.012 * Math.sin(t * Math.PI), 0.0035, 6, 20, 1.5), rubber, [-0.5 + t * 0.26, 0.818 - t * 0.043 - 0.012 * Math.sin(t * Math.PI), 0], [0, quarter, 0]).rotateZ(0.82);
+    add(saddle, new TorusGeometry(0.092 + 0.012 * Math.sin(t * Math.PI), 0.0035, 6, 20, 1.5), seat, [-0.5 + t * 0.26, 0.818 - t * 0.043 - 0.012 * Math.sin(t * Math.PI), 0], [0, quarter, 0]).rotateZ(0.82);
   }
 
   const tail = part("Tail", [-0.52, 0.3, 0]);
@@ -392,24 +391,38 @@ export function makeBike(paintColor = "#fb923c") {
   }
   add(tail, new BoxGeometry(0.008, 0.1, 0.15), alloy, [-0.878, 0.615], [0, 0, -0.55]);
 
-  // Each part gets its own copy of the materials, so one can stay lit while the rest dim.
   parts.forEach((entry) => {
     entry.home.copy(entry.group.position);
     join(entry.group);
+    entry.group.traverse((node) => { if (node.isMesh) node.geometry.userData.shared = true; });
     entry.centre = new Box3().setFromObject(entry.group).getCenter(new Vector3()).sub(entry.home);
-    entry.lit = 1;
-    entry.lift = 0;
+  });
+  return { bike, parts, paint };
+}
+
+let mould;
+
+// Shaping the metal is the slow part, so it happens once. The loader and the home page each
+// get their own bike from the same geometry.
+export function makeBike() {
+  mould ||= buildMould();
+  const bike = mould.bike.clone(true);
+  const paint = mould.paint.clone();
+  // Each part gets its own copy of the materials, so one can stay lit while the rest dim.
+  const parts = mould.parts.map(({ away, twist, home, centre }, index) => {
+    const group = bike.children[index];
     const own = new Map();
-    entry.group.traverse((node) => {
+    group.traverse((node) => {
       if (!node.isMesh) return;
       if (!own.has(node.material)) {
         const copy = node.material.clone();
-        own.set(node.material, { copy, full: node.material === paint ? paint.color : node.material.color.clone(), glow: copy.emissiveIntensity, coat: copy.clearcoat || 0 });
+        own.set(node.material, { copy, full: node.material === mould.paint ? paint.color : node.material.color.clone(), glow: copy.emissiveIntensity, coat: copy.clearcoat || 0 });
       }
       node.material = own.get(node.material).copy;
     });
-    entry.skins = [...own.values()];
+    return { group, away, twist, home, centre, lit: 1, lift: 0, skins: [...own.values()] };
   });
+  const wheels = ["Rear wheel", "Front wheel"].map((name) => bike.getObjectByName(name).children.find((child) => child.userData.turns));
   const byName = new Map(parts.map((entry) => [entry.group.name, entry]));
   const scratch = new Color();
 
@@ -444,8 +457,7 @@ export function makeBike(paintColor = "#fb923c") {
       return entry.group.localToWorld(target.copy(entry.centre));
     },
     roll(distance) {
-      rear.spin.rotation.z -= distance / AXLE;
-      front.spin.rotation.z -= distance / AXLE;
+      wheels.forEach((wheel) => { wheel.rotation.z -= distance / AXLE; });
     },
   };
 }

@@ -16,7 +16,7 @@ function Countdown({ to }) {
   const left = Math.max(0, Math.floor((new Date(to) - now) / 1000));
   if (!left) return <p className="countdown-live">On track now</p>;
   const parts = [["days", Math.floor(left / 86400)], ["hours", Math.floor(left / 3600) % 24], ["minutes", Math.floor(left / 60) % 60], ["seconds", left % 60]];
-  return <dl className="countdown figures" role="timer" aria-label={`${parts[0][1]} days, ${parts[1][1]} hours`}>{parts.map(([name, value]) => <div key={name}><dd>{String(value).padStart(2, "0")}</dd><dt>{name}</dt></div>)}</dl>;
+  return <div role="timer" aria-label={`Starts in ${parts[0][1]} days, ${parts[1][1]} hours`}><dl className="countdown figures">{parts.map(([name, value]) => <div key={name}><dd>{String(value).padStart(2, "0")}</dd><dt>{name}</dt></div>)}</dl></div>;
 }
 
 function Weekend({ round }) {

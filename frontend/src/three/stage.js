@@ -6,7 +6,7 @@ export const calmMotion = () => window.matchMedia("(prefers-reduced-motion: redu
 // Shared set-up for both 3D scenes: draws only while on screen and in a visible tab,
 // and hands everything back when the page moves on. Three.js needs a frame loop, so
 // this is the one place that animates with JavaScript.
-export function createStage(canvas, { fov = 32, onFrame, onSize, still = false }) {
+export function createStage(canvas, { fov = 32, onFrame, onSize, still = false, after }) {
   const renderer = new WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: "low-power" });
   renderer.outputColorSpace = SRGBColorSpace;
   renderer.toneMapping = NeutralToneMapping;
@@ -24,8 +24,11 @@ export function createStage(canvas, { fov = 32, onFrame, onSize, still = false }
   scene.add(key, cool, warm, new AmbientLight("#8fa7c8", 0.4));
 
   let frame = 0;
+  let gone = false;
   let last = 0;
   let visible = true;
+  let held = Boolean(after); // Draws once, then waits, so two scenes never run at the same time.
+  after?.then(() => { held = false; start(); });
   const draw = (now) => {
     const delta = Math.min(0.05, (now - last) / 1000 || 0);
     last = now;
@@ -38,7 +41,7 @@ export function createStage(canvas, { fov = 32, onFrame, onSize, still = false }
     start();
   };
   function start() {
-    if (!frame && visible && !still && !document.hidden) frame = requestAnimationFrame(loop);
+    if (!frame && visible && !held && !gone && !still && !document.hidden) frame = requestAnimationFrame(loop);
   }
   function stop() {
     cancelAnimationFrame(frame);
@@ -74,6 +77,7 @@ export function createStage(canvas, { fov = 32, onFrame, onSize, still = false }
       for (let i = 0; i < times; i += 1) draw(performance.now());
     },
     dispose() {
+      gone = true;
       stop();
       sizes.disconnect();
       sight.disconnect();

@@ -106,7 +106,7 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-padding-top: calc(var(--head) + 1rem); -webkit-text-size-adjust: 100%; }
+html { scroll-padding: calc(var(--head) + 1rem) 0 5rem; -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
   background-color: var(--page);
@@ -152,6 +152,7 @@ th, td { text-align: start; vertical-align: top; }
 @keyframes slide { from { opacity: 0; transform: translateX(24px); } }
 @keyframes pop { from { transform: scale(0.6); } }
 @keyframes fade { from { opacity: 0; } }
+@keyframes hide { to { opacity: 0; } }
 @keyframes turn { to { transform: rotate(1turn); } }
 @keyframes grow { from { --grow: 0; } }
 @property --grow { syntax: "<number>"; inherits: false; initial-value: 1; }

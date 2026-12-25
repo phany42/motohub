@@ -18,6 +18,7 @@
 .menu a.active { text-decoration: underline; text-underline-offset: 0.2em; text-decoration-thickness: 2px; }
 @media (max-width: 62rem) { .nav { display: none; } .head-tools { margin-inline-start: auto; } }
 @media (max-width: 30rem) { .head-wide { display: none; } }
+@media (max-width: 23rem) { .head-row { gap: var(--s2); } .head-tools .btn { width: 2.5rem; } }
 main { min-height: 80svh; outline: none; }
 .foot { padding-block: var(--s8) calc(var(--s7) + 3rem); }
 .foot .logo { font-size: clamp(2.75rem, 1.5rem + 4vw, 5rem); }
@@ -31,14 +32,14 @@ main { min-height: 80svh; outline: none; }
 .page-head h1, .page-head .lead { animation: settle var(--smooth); }
 .page-head .stack { gap: var(--s5); max-width: 62rem; }
 .page-head .lead { max-width: 46ch; }
-.page-gears { position: absolute; right: max(var(--gutter), calc((100% - var(--wide)) / 2)); top: 4.5rem; width: 34rem; height: 34rem; pointer-events: none; color: color-mix(in oklab, var(--on-paint) 17%, var(--paint)); }
+.page-gears { position: absolute; right: max(var(--gutter), calc((100% - var(--wide)) / 2)); top: 8rem; width: 34rem; height: 34rem; pointer-events: none; color: color-mix(in oklab, var(--on-paint) 17%, var(--paint)); }
 .page-gears svg { position: absolute; overflow: visible; }
 .page-gears .big, .page-gears .small { rotate: var(--from); animation: gear-turn linear both; animation-timeline: scroll(root); }
 .page-gears .big { inset: 0; width: 100%; height: 100%; --to: 80deg; }
 .page-gears .small { --to: calc(-80deg * 32 / 13); }
-.page-gears .rider { color: var(--on-paint); width: 3.25rem; height: 3.25rem; top: -2.8rem; left: calc(50% - 1.625rem); }
+.page-gears .rider { position: absolute; color: var(--on-paint); width: 9rem; bottom: calc(100% - 0.35rem); left: calc(50% - 4.5rem); }
 @keyframes gear-turn { from { transform: rotate(0deg); } to { transform: rotate(var(--to)); } }
-@media (max-width: 62rem) { .page-head { padding-block: var(--s6) var(--s7); } .page-gears { right: -5rem; top: auto; bottom: -11.5rem; width: 17rem; height: 17rem; } .page-gears .rider { width: 2rem; height: 2rem; top: -1.7rem; left: calc(50% - 1rem); } }
+@media (max-width: 62rem) { .page-head { padding-block: var(--s6) 8.5rem; } .page-gears { right: -5rem; top: auto; bottom: -11.5rem; width: 17rem; height: 17rem; } .page-gears .rider { width: 5rem; bottom: calc(100% - 0.2rem); left: calc(50% - 2.5rem); } }
 .page-end { padding-bottom: var(--s8); }
 .results li { transition: background-color var(--snappy); display: flex; justify-content: space-between; align-items: center; gap: var(--s4); min-height: 3rem; padding: var(--s2) var(--s3); border-radius: var(--r1); cursor: pointer; }
 .results li[aria-selected="true"] { background: var(--raised); }
@@ -48,13 +49,14 @@ main { min-height: 80svh; outline: none; }
    the headline, so the title sits below the stage and the other words above it. */
 .hero { position: relative; height: 460vh; height: 460lvh; margin-top: calc(-1 * var(--head)); }
 .hero-title { position: absolute; inset: calc(var(--head) + 2.5svh) 0 auto; }
-.hero-title h1 { font-size: clamp(3rem, min(8.7vw, 17svh), 10rem); line-height: 0.88; text-wrap: initial; }
+.hero-title h1 { font-size: clamp(3rem, min(8.7vw, 14svh), 10rem); line-height: 0.88; text-wrap: initial; }
 .hero-title span { display: block; overflow: clip; padding-bottom: 0.16em; margin-bottom: -0.16em; }
 .hero-title span > span { animation: line-up var(--story) backwards; }
 .hero-title span:nth-child(2) > span { animation-delay: calc(2 * var(--stagger)); }
 .hero-title span:nth-child(3) > span { animation-delay: calc(4 * var(--stagger)); }
 body:has(.intro:not([data-done])) .hero-title span { animation-play-state: paused; }
-.hero-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; container-type: size; }
+.hero-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+.hero-view { position: absolute; inset: 0; container-type: size; }
 .hero-stage canvas { width: 100%; height: 100%; touch-action: pan-y; cursor: grab; }
 .hero-stage canvas:active { cursor: grabbing; }
 .hero-marker { position: absolute; left: 0; top: 0; pointer-events: none; opacity: 0; transition: opacity var(--smooth); }
@@ -94,14 +96,27 @@ body:has(.intro:not([data-done])) .hero-title span { animation-play-state: pause
   .hero-tour { height: auto; }
   .hero-records { position: static; min-height: 0; padding-block: var(--s7) var(--s8); }
 }
+/* Narrow and upright screens: headline, then the bike, then the words, none of them overlapping.
+   The gears sink behind a line that stays put while the words below it change. */
 @media (max-width: 54rem), (max-aspect-ratio: 21/20) {
-  .hero-title h1 { font-size: min(13.4vw, 9svh); }
+  .hero-title h1 { font-size: min(10.9vw, 6.6svh); white-space: nowrap; }
+  .hero-view { inset: calc(var(--head) + 8svh) 0 auto; height: calc(92svh - var(--head) - var(--below)); border-bottom: 2px solid var(--on-paint); }
+  .hero { --below: 19rem; }
   .hero-open, .hero-records { width: 100%; align-content: end; padding-bottom: var(--s5); gap: var(--s4); }
-  .hero-open .lead { font-size: var(--t-body); }
-  .hero-records a { grid-template-columns: 8.5rem 1fr; padding-block: var(--s2); }
+  .hero-open .lead { font-size: var(--t-body); line-height: 1.35; }
+  .hero-tour { height: calc(100% - 100svh); }
+  .hero-records { align-content: end; gap: var(--s2); }
+  .hero-records h2 { font-size: var(--t-h3); }
+  .hero-records a { grid-template-columns: 7.5rem 1fr; gap: var(--s2); padding-block: var(--s2); line-height: 1.3; }
   .hero-records b { font-size: var(--f-small); }
   .hero-records li[data-on] b { transform: scale(1.25); }
-  .hero-marker i { width: 6rem; height: 6rem; margin: -3rem; }
+  .hero-marker i { width: 5rem; height: 5rem; margin: -2.5rem; }
+}
+@media (max-width: 54rem) and (prefers-reduced-motion: no-preference), (max-aspect-ratio: 21/20) and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .hero-open { animation: hide linear forwards; animation-timeline: view(); animation-range: exit 0% exit 18%; }
+    .hero-tour { animation: fade linear backwards; animation-timeline: view(); animation-range: entry 82% entry 100%; }
+  }
 }
 
 /* Bike cards */
@@ -211,7 +226,7 @@ body:has(.dock) .toasts { bottom: 5rem; }
 .compare td { font-variant-numeric: tabular-nums; }
 .compare td[data-best] { color: var(--green); font-weight: 700; }
 .compare td[data-best]::before { content: ""; display: inline-block; width: 0.55em; height: 0.55em; margin-inline-end: 0.5em; border-radius: 50%; background: currentColor; }
-@media (max-width: 40rem) { .compare { min-width: calc(6.5rem + var(--n) * 8.5rem); font-size: var(--t-small); } .compare thead td { width: 6.5rem; } .compare th, .compare td { padding: var(--s2); } }
+@media (max-width: 40rem) { .compare { min-width: calc(6.5rem + var(--n) * 8.5rem); font-size: var(--t-small); } .compare h2 { font-size: 1.0625rem; } .compare thead td { width: 6.5rem; } .compare th, .compare td { padding: var(--s2); } }
 
 /* Library */
 .models { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(45%, 13rem), 1fr)); gap: var(--s5) var(--s4); }

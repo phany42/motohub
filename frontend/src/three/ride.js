@@ -54,7 +54,7 @@ export function mountLoader(canvas, paint) {
     still: calmMotion(),
     onSize(camera) {
       camera.position.set(0.3, 1.2, 9.4);
-      camera.lookAt(0.3, -0.55, 0);
+      camera.lookAt(0.3, -0.4, 0);
     },
     onFrame(delta) {
       time += delta;
@@ -77,7 +77,7 @@ export const TOUR = { from: 0.29, to: 0.85 };
 
 // Takes the bike apart, stops at each named part in turn, then puts it back together.
 // onStop(index) says which part is showing, or -1. onPoint(x, y) follows it on screen.
-export function mountHero(canvas, track, { paint, stops, onStop, onPoint }) {
+export function mountHero(canvas, track, { paint, stops, onStop, onPoint, after }) {
   const still = calmMotion();
   const ride = buildRide();
   const wanted = new Color(paint);
@@ -96,10 +96,11 @@ export function mountHero(canvas, track, { paint, stops, onStop, onPoint }) {
 
   const stage = createStage(canvas, {
     still,
+    after,
     fov: 28,
     onSize(camera) {
-      wide = camera.aspect > 1.05;
-      camera.position.set(0, 1.5, wide ? 9.4 : 15.5);
+      wide = !window.matchMedia("(max-width: 54rem), (max-aspect-ratio: 21/20)").matches; // As in app.css.
+      camera.position.set(0, 1.5, wide ? 9.4 : 10.4);
       camera.lookAt(0, wide ? 0.45 : 0.2, 0);
     },
     onFrame(delta) {
@@ -124,7 +125,7 @@ export function mountHero(canvas, track, { paint, stops, onStop, onPoint }) {
       const words = 1 - smooth(0.04, 0.24, shown);
       const { aspect } = stage.camera;
       if (wide) stage.camera.setViewOffset(aspect, 1, -0.2 * aspect, -0.1 * words, aspect, 1);
-      else stage.camera.setViewOffset(aspect, 1, 0, 0.17, aspect, 1);
+      else stage.camera.setViewOffset(aspect, 1, 0, 0.02, aspect, 1);
       ride.bike.pose(apart, stops[now], ease);
       ride.step(still ? 0 : delta, 1 - smooth(0.05, 0.22, shown) + smooth(0.93, 1, shown) + push + revs * 7);
       ride.bike.group.rotation.z += revs * 0.055;

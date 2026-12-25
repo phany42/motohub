@@ -71,7 +71,7 @@ export default function Library() {
         {file.data && !found.length && <Empty title="No match" action={<Button kind="main" onClick={() => set({ q: "", maker: "" })}>Clear search</Button>}>Wikidata has no photo of that model, or spells it differently. Try the maker’s name on its own.</Empty>}
         <ul className="models cascade">
           {found.slice(0, count).map((model) => (
-            <li key={model.id}><button type="button" onClick={() => setOpen(model)}><ModelPhoto model={model} width={330} /><strong>{model.name}</strong><span className="muted small">{[model.maker, model.year || null].filter(Boolean).join(", ")}</span></button></li>
+            <li key={model.id}><button type="button" onClick={() => setOpen(model)}><ModelPhoto model={model} width={330} alt="" /><strong>{model.name}</strong><span className="muted small">{[model.maker, model.year || null].filter(Boolean).join(", ")}</span></button></li>
           ))}
         </ul>
         {found.length > count && <div className="more"><Button onClick={() => setCount(count + STEP)}>Show {Math.min(STEP, found.length - count)} more</Button></div>}

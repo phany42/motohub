@@ -8,6 +8,7 @@ import { dateRange, num, timeAgo } from "../lib/format";
 import { play } from "../lib/sounds";
 import { getState, setState, useStore } from "../lib/store";
 import { BikeGrid } from "../shell/bikes";
+import { introOver } from "../shell/Loader";
 import { Button, Chips } from "../ui";
 
 const onSale = bikes.filter((bike) => bike.status === "on-sale");
@@ -41,6 +42,7 @@ function Hero() {
       .then(({ mountHero }) => {
         if (gone) return;
         scene.current = mountHero(canvas.current, track.current, {
+          after: introOver,
           paint: getState().paint,
           stops: STOPS.map(([part]) => part),
           onStop: setStop,
@@ -66,10 +68,10 @@ function Hero() {
   return (
     <section className="hero" data-field="paint" ref={track} data-flat={flat || undefined} aria-label="MotoHub">
       <div className="wrap hero-title"><h1>{["Know the bike", "before you", "buy it"].map((line) => <span key={line}><span>{line} </span></span>)}</h1></div>
-      <div className="hero-stage">
+      <div className="hero-stage"><div className="hero-view">
         <canvas ref={canvas} role="img" aria-label="A 3D motorcycle riding on two meshed gears. It comes apart as you scroll." />
         <div className="hero-marker" ref={marker} data-on={stop >= 0 || undefined} aria-hidden="true"><i key={stop} /></div>
-      </div>
+      </div></div>
       <div className="wrap hero-words">
         <div className="hero-open">
           <p className="lead">{bikes.length} motorcycles and scooters sold in India, with specs and prices checked on {dateRange(catalogueDate)}.</p>
