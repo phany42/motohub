@@ -21,7 +21,7 @@
   --btn: #0b1424;
   --btn-text: #ffffff;
   --btn-lit: #2b3950;
-  color-scheme: light;
+  color-scheme: only light;
 }
 [data-field="ink"] {
   --page: #0b1424;
@@ -38,7 +38,7 @@
   --btn: #f3f4f7;
   --btn-text: #0b1424;
   --btn-lit: #cfd6e2;
-  color-scheme: dark;
+  color-scheme: only dark;
 }
 [data-field="paint"] {
   --page: var(--paint);
