@@ -1,23 +1,12 @@
 # Vercel + Backend Deployment Guide
 
-## Recommended architecture
-- `frontend/` on Vercel
-- `backend/` on Render (or Railway/Fly) as a long-running Node service
+## How it fits together
+- Vercel serves the pages and the live feeds (news, racing, cities, dealers) from `/api/live/*`.
+- Render runs `backend/` for accounts, rider events and admin, because those need a server that keeps files. Requests to any other `/api/*` address are passed on to it.
 
-This backend writes CMS data to JSON files in `backend/data`. That pattern is not reliable on Vercel Serverless Functions because storage is ephemeral.
+The settings are in the repository, so the project works with its Root Directory set to the repository root (`vercel.json`) or to `frontend` (`frontend/vercel.json`). Keep the two files in step. No environment variables are required.
 
-## 1) Deploy frontend to Vercel
-1. Push latest code to GitHub.
-2. In Vercel, click **Add New -> Project**.
-3. Import this repo.
-4. Set **Root Directory** to `frontend`.
-5. Build settings:
-   - Build Command: `npm run build`
-   - Output Directory: `dist`
-   - SPA rewrites are already included via `frontend/vercel.json`
-6. Add env var:
-   - `VITE_API_BASE_URL=https://<your-backend-domain>/api`
-7. Deploy.
+If the Render address changes, update it in both `vercel.json` files.
 
 ## 2) Deploy backend (Render recommended)
 1. Create a Render Web Service from this repo, or use `render.yaml`.

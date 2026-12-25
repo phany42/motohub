@@ -5,9 +5,7 @@ const cors = require("cors");
 const { createStore } = require("./store");
 const { createAccounts } = require("./accounts");
 const { createListings } = require("./listings");
-const { getNews } = require("./news");
-const { getCalendar, getStandings } = require("./racing");
-const { findCity, findDealers } = require("./places");
+const { FEEDS, readFeed } = require("./live");
 
 const LOCAL_ORIGINS = ["http://localhost:5173", "http://127.0.0.1:5173", "http://localhost:4173", "http://127.0.0.1:4173"];
 
@@ -51,19 +49,15 @@ function createApp({ dataDir, distDir, adminToken = "", origins = [], allowAllOr
   app.use("/api", express.json({ limit: "200kb" }));
 
   const send = (res, data, status = 200) => res.status(status).json({ success: true, data });
-  const live = (load, maxAge) => async (req, res) => {
-    const { data, at, stale } = await load(req);
-    res.set("Cache-Control", `public, max-age=${maxAge}`);
-    res.json({ success: true, data, updatedAt: new Date(at).toISOString(), stale });
-  };
-
   app.get("/api/ping", (req, res) => send(res, { status: "ok" }));
 
-  app.get("/api/live/news", live(() => getNews(), 300));
-  app.get("/api/live/calendar", live(() => getCalendar(), 600));
-  app.get("/api/live/standings", live(() => getStandings(), 600));
-  app.get("/api/live/cities", live((req) => findCity(req.query.q), 3600));
-  app.get("/api/live/dealers", live((req) => findDealers(req.query.lat, req.query.lon, req.query.radius), 3600));
+  for (const feed of Object.keys(FEEDS)) {
+    app.get(`/api/live/${feed}`, async (req, res) => {
+      const { maxAge, body } = await readFeed(feed, req.query);
+      res.set("Cache-Control", `public, max-age=${maxAge}`);
+      res.json(body);
+    });
+  }
 
   app.get("/api/listings/:type", async (req, res) => send(res, await listings.list(req.params.type)));
 

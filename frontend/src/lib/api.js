@@ -1,11 +1,13 @@
 import { useCallback, useEffect, useState } from "react";
 
 const BASE = (import.meta.env.VITE_API_BASE_URL || "/api").replace(/\/$/, "");
+// Live feeds are answered by the site itself. Accounts and listings may sit on another server.
+const LIVE = (import.meta.env.VITE_LIVE_BASE_URL || "/api").replace(/\/$/, "");
 
 export async function api(path, { method = "GET", body, token, signal } = {}) {
   let response;
   try {
-    response = await fetch(`${BASE}${path}`, {
+    response = await fetch(`${path.startsWith("/live/") ? LIVE : BASE}${path}`, {
       method,
       signal,
       headers: { ...(body && { "Content-Type": "application/json" }), ...(token && { Authorization: `Bearer ${token}` }) },
