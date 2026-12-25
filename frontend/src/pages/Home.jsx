@@ -8,6 +8,11 @@ import { dateRange, num, timeAgo } from "../lib/format";
 import { play } from "../lib/sounds";
 import { getState, setState, useStore } from "../lib/store";
 import { BikeGrid } from "../shell/bikes";
+import { flood } from "../heroes/flood";
+import { makeHills } from "../heroes/hills";
+import { Scene } from "../heroes/scene";
+import { Title } from "../heroes/Title";
+import "../heroes/heroes.css";
 import { Button, Chips } from "../ui";
 
 const onSale = bikes.filter((bike) => bike.status === "on-sale");
@@ -34,6 +39,7 @@ function Hero() {
   const paint = useStore((state) => state.paint);
   const [flat, setFlat] = useState(false);
   const [stop, setStop] = useState(-1);
+  const [revs, setRevs] = useState(0);
 
   useEffect(() => {
     let gone = false;
@@ -61,11 +67,13 @@ function Hero() {
     play(started.current ? "rev" : "start");
     started.current = true;
     scene.current?.rev();
+    setRevs(revs + 1);
   };
 
   return (
     <section className="hero" data-field="paint" ref={track} data-flat={flat || undefined} aria-label="MotoHub">
-      <div className="wrap hero-title"><h1>{["Know the bike", "before you", "buy it"].map((line) => <span key={line}><span>{line} </span></span>)}</h1></div>
+      <div className="hero-back"><Scene make={makeHills} data={{ track, rev: revs }} className="hero-hills" /></div>
+      <div className="wrap hero-title"><Title lines={["Know the bike", "before you", "buy it"]} rev={revs} /></div>
       <div className="hero-stage">
         <canvas ref={canvas} role="img" aria-label="A 3D motorcycle riding on two meshed gears. It comes apart as you scroll." />
         <div className="hero-marker" ref={marker} data-on={stop >= 0 || undefined} aria-hidden="true"><i key={stop} /></div>
@@ -76,7 +84,7 @@ function Hero() {
           <div className="row"><Button to="/browse" kind="main">Find a bike</Button><Button to="/compare">Compare three</Button></div>
           <div className="row hero-play">
             <div className="paints" role="group" aria-label="Paint the bike">
-              {PAINTS.map(([name, hex]) => <button key={hex} type="button" style={{ "--swatch": hex }} aria-pressed={paint === hex} aria-label={name} title={name} onClick={() => setState({ paint: hex })} />)}
+              {PAINTS.map(([name, hex]) => <button key={hex} type="button" style={{ "--swatch": hex }} aria-pressed={paint === hex} aria-label={name} title={name} onClick={(event) => flood(event, () => setState({ paint: hex }))} />)}
             </div>
             <Button kind="quiet" icon={Gauge} onClick={rev}>Rev the engine</Button>
           </div>

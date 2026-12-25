@@ -124,7 +124,7 @@ export function mountHero(canvas, track, { paint, stops, onStop, onPoint }) {
       const words = 1 - smooth(0.04, 0.24, shown);
       const { aspect } = stage.camera;
       if (wide) stage.camera.setViewOffset(aspect, 1, -0.2 * aspect, -0.1 * words, aspect, 1);
-      else stage.camera.setViewOffset(aspect, 1, 0, 0.17, aspect, 1);
+      else stage.camera.setViewOffset(aspect, 1, 0, 0.17 - 0.14 * words, aspect, 1);
       ride.bike.pose(apart, stops[now], ease);
       ride.step(still ? 0 : delta, 1 - smooth(0.05, 0.22, shown) + smooth(0.93, 1, shown) + push + revs * 7);
       ride.bike.group.rotation.z += revs * 0.055;

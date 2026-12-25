@@ -49,11 +49,6 @@ main { min-height: 80svh; outline: none; }
 .hero { position: relative; height: 460vh; height: 460lvh; margin-top: calc(-1 * var(--head)); }
 .hero-title { position: absolute; inset: calc(var(--head) + 2.5svh) 0 auto; }
 .hero-title h1 { font-size: clamp(3rem, min(8.7vw, 17svh), 10rem); line-height: 0.88; text-wrap: initial; }
-.hero-title span { display: block; overflow: clip; padding-bottom: 0.16em; margin-bottom: -0.16em; }
-.hero-title span > span { animation: line-up var(--story) backwards; }
-.hero-title span:nth-child(2) > span { animation-delay: calc(2 * var(--stagger)); }
-.hero-title span:nth-child(3) > span { animation-delay: calc(4 * var(--stagger)); }
-body:has(.intro:not([data-done])) .hero-title span { animation-play-state: paused; }
 .hero-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; container-type: size; }
 .hero-stage canvas { width: 100%; height: 100%; touch-action: pan-y; cursor: grab; }
 .hero-stage canvas:active { cursor: grabbing; }
@@ -95,7 +90,7 @@ body:has(.intro:not([data-done])) .hero-title span { animation-play-state: pause
   .hero-records { position: static; min-height: 0; padding-block: var(--s7) var(--s8); }
 }
 @media (max-width: 54rem), (max-aspect-ratio: 21/20) {
-  .hero-title h1 { font-size: min(13.4vw, 9svh); }
+  .hero-title h1 { font-size: min(11.2vw, 9svh); }
   .hero-open, .hero-records { width: 100%; align-content: end; padding-bottom: var(--s5); gap: var(--s4); }
   .hero-open .lead { font-size: var(--t-body); }
   .hero-records a { grid-template-columns: 8.5rem 1fr; padding-block: var(--s2); }

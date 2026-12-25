@@ -2,7 +2,8 @@ import { useDeferredValue, useMemo, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { fetchJson, useLive } from "../lib/api";
 import { num } from "../lib/format";
-import { PageHead } from "../shell/bikes";
+import { PageHero } from "../heroes/PageHero";
+import { makeSwarm } from "../heroes/swarm";
 import { WikiText } from "../shell/WikiText";
 import { Button, Chips, Dialog, Empty, Failed, Field, Loading, Plate } from "../ui";
 
@@ -45,6 +46,8 @@ export default function Library() {
     return list.sort((a, b) => Boolean(b.wiki) - Boolean(a.wiki));
   }, [models, words, maker]);
 
+  const swarm = useMemo(() => ({ models, found }), [models, found]);
+
   const set = (changes) => {
     setCount(STEP);
     setParams((now) => {
@@ -56,7 +59,9 @@ export default function Library() {
 
   return (
     <>
-      <PageHead title="World library">Bikes and cars from every country and decade, from Wikidata’s open records. Photos and stories load live from Wikimedia.</PageHead>
+      <PageHero lines={["World", "library"]} lead="Bikes and cars from every country and decade, from Wikidata’s open records. Photos and stories load live from Wikimedia." make={makeSwarm} data={swarm} onHit={(name) => set({ maker: name === maker ? "" : name })}>
+        <p className="page-hero-note">Every dot is one model, gathered around its maker. Press a maker to see only theirs.</p>
+      </PageHero>
       <section className="wrap filters" aria-label="Filters">
         <Chips label="Kind" value={kind} options={[["bikes", "Motorcycles"], ["cars", "Cars"]]} onChange={(value) => set({ kind: value === "cars" ? "cars" : "", maker: "" })} />
         <div className="filter-row">

@@ -2,19 +2,30 @@ import { useState } from "react";
 import { Newspaper } from "lucide-react";
 import { api, useLive } from "../lib/api";
 import { timeAgo } from "../lib/format";
-import { PageHead } from "../shell/bikes";
+import { makeFlaps } from "../heroes/flaps";
+import { PageHero } from "../heroes/PageHero";
 import { Button, Chips, Empty, Failed, Loading, Plate } from "../ui";
 
 export default function News() {
   const news = useLive("news", ({ signal }) => api("/live/news", { signal }).then((response) => response.data));
   const [topic, setTopic] = useState("");
   const [count, setCount] = useState(24);
+  const [board, setBoard] = useState(0);
   const articles = (news.data?.articles || []).filter((story) => !topic || story.topic === topic);
+  const top = (news.data?.articles || []).slice(0, 8);
+  const showing = top[board % (top.length || 1)];
   const topics = [...new Set((news.data?.articles || []).map((story) => story.topic))];
   const working = (news.data?.sources || []).filter((source) => source.ok).map((source) => source.name);
   return (
     <>
-      <PageHead title="News">Headlines from motorcycle publishers as they come out. Each one opens on the publisher’s own site.</PageHead>
+      <PageHero lines={["News"]} lead="Headlines from motorcycle publishers as they come out. Each one opens on the publisher’s own site." size="low" make={makeFlaps} data={showing?.title || (news.loading ? "Collecting headlines" : "No headlines right now")}>
+        {showing && (
+          <>
+            <div className="row"><Button kind="main" href={showing.url}>Read this story</Button><Button onClick={() => setBoard(board + 1)}>Next headline</Button></div>
+            <p className="page-hero-note" role="status"><span className="hidden-text">{showing.title}. </span>{showing.source}, {timeAgo(showing.publishedAt)}</p>
+          </>
+        )}
+      </PageHero>
       <div className="wrap page-end stack">
         {news.loading && <Loading>Collecting headlines</Loading>}
         {news.error && <Failed error={news.error} retry={news.retry} />}

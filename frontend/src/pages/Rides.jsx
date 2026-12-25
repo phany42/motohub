@@ -6,7 +6,8 @@ import { fetchJson, useLive } from "../lib/api";
 import { defaults } from "../lib/cost";
 import { inr, monthName, num } from "../lib/format";
 import { useStore } from "../lib/store";
-import { PageHead } from "../shell/bikes";
+import { PageHero } from "../heroes/PageHero";
+import { makeRidge } from "../heroes/ridge";
 import { Button, Field } from "../ui";
 
 const RESERVE = 0.8; // Plan to refuel with a fifth of the tank left.
@@ -116,7 +117,9 @@ export default function Rides() {
   const link = `https://www.google.com/maps/dir/${[...points, ...(loop ? [points[0]] : [])].join("/")}`;
   return (
     <>
-      <PageHead title="Rides">Eight Indian routes measured on real roads, with the weather at each stop right now.</PageHead>
+      <PageHero lines={["Rides"]} lead="Eight Indian routes measured on real roads, with the weather at each stop right now." make={makeRidge} data={{ ride, at }}>
+        <div className="row"><Button onClick={() => { setAt(null); setParams({ ride: rides[(rides.indexOf(ride) + 1) % rides.length].slug }, { replace: true, preventScrollReset: true }); }}>Next ride</Button><p className="page-hero-note" role="status"><b>{ride.name}</b><br />Heights are stretched to show the climbs.</p></div>
+      </PageHero>
       <div className="wrap page-end rides">
         <nav aria-label="Rides"><ul className="ride-list">{rides.map((entry) => <li key={entry.slug}><button type="button" aria-current={entry === ride || undefined} onClick={() => { setAt(null); setParams({ ride: entry.slug }, { replace: true, preventScrollReset: true }); }}><strong>{entry.name}</strong><span className="muted small figures">{entry.distanceKm} km, {entry.region}</span></button></li>)}</ul></nav>
         <article className="stack ride">

@@ -1,10 +1,13 @@
-import { useEffect } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { X } from "lucide-react";
 import { bikes, brands, getBike, getBikes } from "../data/bikes";
 import { costOf } from "../lib/cost";
 import { inr, num, priceRange } from "../lib/format";
 import { COMPARE_LIMIT, setState, toggleCompare, useStore } from "../lib/store";
+import { makeDrag, PLAY, quarterMile, RIDER_KG } from "../heroes/drag";
+import { PageHero } from "../heroes/PageHero";
+import { play } from "../lib/sounds";
 import { BikePhoto, PageHead } from "../shell/bikes";
 import { Button, Empty, Field } from "../ui";
 
@@ -39,6 +42,24 @@ function AddBike({ taken }) {
   );
 }
 
+function Race({ list, children }) {
+  const [go, setGo] = useState(0);
+  const racers = list.filter((bike) => bike.hp && bike.weight);
+  const slugs = racers.map((bike) => bike.slug).join();
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const lanes = useMemo(() => racers.map((bike) => ({ bike, race: quarterMile(bike), color: bike.colors[0]?.hex[0] })), [slugs]);
+  useEffect(() => { setGo(0); }, [slugs]);
+  const data = useMemo(() => ({ lanes, go }), [lanes, go]);
+  const order = [...lanes].sort((a, b) => a.race.seconds - b.race.seconds);
+  return (
+    <PageHero lines={["Compare"]} lead="Up to three bikes side by side. The best figure in each row is marked, where more or less is clearly better." make={makeDrag} data={data} size="race" style={{ "--lanes": lanes.length }}>
+      <div className="row race-row">{children}{lanes.length > 0 && <Button kind="main" onClick={() => { play("rev"); setGo(go + 1); }}>{go ? "Race again" : "Race them"}</Button>}</div>
+      {lanes.length > 0 && <p className="page-hero-note">A quarter mile, estimated from claimed power and weight with a {RIDER_KG} kg rider. Shown {PLAY} times faster than life.</p>}
+      <p className="hidden-text" role="status">{go > 0 && order.map(({ bike, race }) => `${bike.name}, ${race.seconds.toFixed(1)} seconds`).join(". ")}</p>
+    </PageHero>
+  );
+}
+
 export default function Compare() {
   const [params, setParams] = useSearchParams();
   const slugs = useStore((state) => state.compare);
@@ -57,7 +78,11 @@ export default function Compare() {
   const costs = list.map((bike) => costOf(bike, settings));
   return (
     <>
-      <PageHead title="Compare" aside={list.length < COMPARE_LIMIT && list.length > 0 && <div className="compare-add"><AddBike taken={slugs} /></div>}>Up to three bikes side by side. The best figure in each row is marked, where more or less is clearly better.</PageHead>
+      {list.length ? (
+        <Race list={list}>{list.length < COMPARE_LIMIT && <div className="compare-add"><AddBike taken={slugs} /></div>}</Race>
+      ) : (
+        <PageHead title="Compare">Up to three bikes side by side. The best figure in each row is marked, where more or less is clearly better.</PageHead>
+      )}
       <div className="wrap page-end">
         {!list.length ? (
           <Empty title="Nothing to compare yet" action={<div className="compare-add"><AddBike taken={slugs} /></div>}>Choose a bike here, or tap the scales on any bike card.</Empty>
