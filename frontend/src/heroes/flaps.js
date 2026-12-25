@@ -32,11 +32,11 @@ export function makeFlaps(s) {
     const wide = s.w > 1000;
     const cols = wide ? 16 : 14;
     const rows = 5;
-    const width = wide ? Math.min(s.w * 0.52, 800) : Math.min(s.w - 32, 640);
+    const width = wide ? Math.min(s.w * 0.52, 800) : Math.min(s.w - Math.max(32, s.w * 0.08), 640);
     const cell = width / cols;
     const tall = Math.min(cell * 1.42, (s.h * (wide ? 0.8 : 0.4)) / rows);
-    const left = wide ? Math.min(s.w - width - 24, s.w / 2 + 736 - width) : 16;
-    const top = wide ? (s.h - tall * rows) / 2 + 10 : s.h - tall * rows - 20;
+    const left = wide ? Math.min(s.w - width - 24, s.w / 2 + 736 - width) : Math.max(16, s.w * 0.04);
+    const top = wide ? (s.h - tall * rows) / 2 + 10 : s.h - tall * rows - 24;
     if (`${cols}x${rows}` !== grid) {
       grid = `${cols}x${rows}`;
       cells = Array.from({ length: cols * rows }, () => ({ now: 0, goal: 0, turn: 0, wait: 0 }));
