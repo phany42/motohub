@@ -48,3 +48,12 @@ test("library rows are usable", async () => {
     for (const [id, name, , , photo] of models) assert.ok(/^Q\d+$/.test(id) && /^\P{Ll}/u.test(name) && /^[0-9a-f]{2}\/./.test(photo), `${id} ${name}`);
   }
 });
+
+test("every bike has a studio photo from a known source", async () => {
+  const data = await json("../src/data/catalogue.json");
+  for (const { slug, image } of data.bikes || data) {
+    assert.equal(image?.kind, "studio", slug);
+    assert.match(new URL(image.src).searchParams.get("url"), /^(cdn\.bikedekho|imgd\.aeplcdn)\.com\//, slug);
+    assert.ok(image.credit && image.page && image.licence, `${slug} credit`);
+  }
+});
