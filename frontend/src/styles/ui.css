@@ -1,0 +1,95 @@
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--s2);
+  min-height: 2.875rem; padding: var(--s2) 1.25rem; border: 1px solid transparent; border-radius: var(--r1);
+  font-weight: 700; line-height: 1.2; text-align: center; text-decoration: none;
+  transition: transform var(--snappy), background-color var(--snappy), border-color var(--snappy), color var(--snappy);
+}
+.btn:active:not(:disabled) { transform: scale(var(--press)); }
+.btn:disabled { opacity: 0.45; }
+.btn svg { width: 1.125rem; height: 1.125rem; flex: none; }
+.btn[data-kind="main"] { background: var(--btn); color: var(--btn-text); }
+.btn[data-kind="plain"] { background: transparent; border-color: var(--control); color: var(--text); }
+.btn[data-kind="quiet"] { background: transparent; color: var(--text); padding-inline: var(--s3); }
+.btn[data-kind="danger"] { background: transparent; border-color: var(--red); color: var(--red); }
+.btn[data-icon] { width: 2.875rem; padding: 0; }
+.btn[aria-pressed="true"]:not([data-icon]) { background: var(--btn); border-color: var(--btn); color: var(--btn-text); }
+.btn[data-icon][aria-pressed="true"] svg { fill: currentColor; }
+.btn[aria-pressed="true"] svg { animation: pop var(--bouncy); }
+@media (hover: hover) {
+  .btn[data-kind="main"]:hover:not(:disabled) { background: var(--btn-lit); }
+  .btn[data-kind="danger"]:hover:not(:disabled) { background: color-mix(in oklab, var(--red) 14%, var(--page)); }
+  .btn:is([data-kind="plain"], [data-kind="quiet"]):hover:not(:disabled, [aria-pressed="true"]) { background: var(--raised); }
+}
+
+.field { display: grid; gap: var(--s2); align-content: start; min-width: 0; }
+.field > span, .field > label { font-size: var(--t-small); color: var(--muted); }
+.input {
+  width: 100%; min-height: 2.875rem; padding: var(--s2) var(--s3); background: var(--raised); color: var(--text);
+  border: 1px solid var(--control); border-radius: var(--r1);
+}
+.input::placeholder { color: var(--muted); opacity: 0.85; }
+select.input { appearance: none; padding-inline-end: 2.25rem; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23465267' stroke-width='2'%3E%3Cpath d='m1 1 5 5 5-5'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 0.85rem center; }
+textarea.input { min-height: 6rem; resize: vertical; }
+.slider { display: grid; gap: var(--s1); }
+.slider-top { display: flex; justify-content: space-between; gap: var(--s3); font-size: var(--t-small); color: var(--muted); }
+.slider-top output { color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums; }
+.slider input { width: 100%; height: 2.75rem; margin: 0; background: none; appearance: none; cursor: pointer; }
+.slider input::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: linear-gradient(90deg, var(--text) var(--at), var(--line) var(--at)); }
+.slider input::-moz-range-track { height: 6px; border-radius: 3px; background: var(--line); }
+.slider input::-moz-range-progress { height: 6px; border-radius: 3px; background: var(--text); }
+.slider input::-webkit-slider-thumb { appearance: none; width: 22px; height: 22px; margin-top: -8px; border-radius: 50%; background: var(--paint); border: 4px solid var(--text); }
+.slider input::-moz-range-thumb { width: 12px; height: 12px; border-radius: 50%; background: var(--paint); border: 4px solid var(--text); }
+
+.chips { display: flex; flex-wrap: wrap; gap: var(--s2); }
+.chip {
+  min-height: 2.75rem; padding: var(--s1) var(--s4); border: 1px solid var(--control); border-radius: var(--r1); background: transparent; color: var(--text); font-weight: 500;
+  transition: transform var(--snappy), color var(--snappy), border-color var(--snappy), background-color var(--snappy);
+}
+.chip:active { transform: scale(var(--press)); }
+.chip[aria-pressed="true"] { border-color: var(--btn); background: var(--btn); color: var(--btn-text); }
+@media (hover: hover) { .chip:not([aria-pressed="true"]):hover { background: var(--raised); } }
+
+.state { display: grid; justify-items: center; align-content: center; gap: var(--s4); min-height: 20rem; padding: var(--s6) var(--s4); text-align: center; }
+.state > * { animation: rise var(--smooth) backwards; }
+.state p { max-width: 46ch; color: var(--muted); }
+
+/* The side view of the 3D bike as one flat shape, in the colour of the text around it. */
+.motorcycle { display: block; aspect-ratio: 624 / 386; background: currentColor; mask: url("/motorcycle.svg") center / contain no-repeat; }
+.gears { position: relative; width: 9rem; height: 8rem; }
+.gears svg { position: absolute; }
+.gears .g1 { width: 5.25rem; height: 5.25rem; left: 0; bottom: 0; color: var(--text); animation: turn 4s linear infinite; }
+.gears .g2 { width: 3.5rem; height: 3.5rem; right: 0.45rem; bottom: 2.35rem; color: var(--text); animation: turn 2.7s linear infinite reverse; }
+.gears .orbit { position: absolute; left: -0.95rem; bottom: -0.95rem; width: 7.15rem; height: 7.15rem; animation: turn 4s linear infinite; }
+.gears .orbit i { position: absolute; width: 2.5rem; top: -0.75rem; left: calc(50% - 1.25rem); color: var(--mark); }
+
+.loader { display: grid; place-items: center; align-content: center; gap: var(--s4); min-height: calc(100svh - var(--head)); }
+.loader-stage { position: relative; display: grid; place-items: center; width: min(46rem, 100%); aspect-ratio: 3 / 2; max-height: 70svh; border-bottom: 2px solid var(--text); }
+.loader-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; animation: fade var(--smooth); }
+.loader-stage[data-ready] .gears { visibility: hidden; }
+.loader p { font-size: var(--t-h3); font-weight: 800; font-stretch: var(--wide-type); letter-spacing: -0.02em; }
+.intro { position: fixed; inset: 0; z-index: 90; transition: opacity var(--smooth), visibility var(--smooth); }
+.intro .loader { min-height: 100svh; }
+.intro[data-done] { opacity: 0; visibility: hidden; pointer-events: none; }
+
+.dialog { width: min(100% - 2rem, var(--dialog, 30rem)); max-height: min(100dvh - 2rem, 54rem); padding: 0; border: 0; border-radius: var(--r2); overscroll-behavior: contain; }
+.dialog[open] { animation: rise var(--smooth); }
+.dialog::backdrop { background: var(--veil); animation: fade var(--smooth); }
+.dialog-head { position: sticky; top: 0; z-index: 1; display: flex; justify-content: space-between; align-items: center; gap: var(--s4); padding: var(--s3) var(--s3) var(--s3) var(--s5); background: var(--page); }
+.dialog-body { display: grid; gap: var(--s4); padding: var(--s2) var(--s5) var(--s5); }
+
+.toasts { position: fixed; z-index: 100; inset-inline: var(--gutter); bottom: calc(var(--s5) + env(safe-area-inset-bottom)); display: grid; justify-items: center; gap: var(--s2); pointer-events: none; }
+.toast { display: flex; align-items: center; gap: var(--s3); min-height: 3rem; padding: var(--s2) var(--s4); border-radius: var(--r1); font-weight: 500; pointer-events: auto; animation: rise var(--smooth); }
+.toast[data-kind="fail"] { background: #8f1620; color: #fff; }
+.toast a { color: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 0.2em; }
+
+/* The one frame for every photo and logo on the site. Studio photos share the colour of the
+   floor, so on it they have no visible edge and the bikes simply stand on the page. */
+.plate { position: relative; display: grid; place-items: center; aspect-ratio: 3 / 2; overflow: hidden; border-radius: var(--r2); color: var(--plate-muted); }
+.plate img { width: 100%; height: 100%; object-fit: cover; animation: fade var(--smooth); transition: transform var(--smooth); }
+.plate[data-fit="contain"] img { object-fit: contain; }
+/* A few studio floors are a shade off, so their last few percent melt into the page. */
+.plate[data-soft] { mask: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent), linear-gradient(transparent, #000 7%, #000 93%, transparent); mask-composite: intersect; }
+.plate-none { background: var(--sunk); align-content: center; gap: var(--s2); padding: var(--s3); font-size: var(--t-small); text-align: center; }
+.plate-none .motorcycle { width: 7rem; opacity: 0.55; }
+.plate-none svg { width: 3.5rem; height: 3.5rem; opacity: 0.55; }
+@media (hover: hover) { a:hover > .plate img, button:hover > .plate img { transform: scale(1.03); } }

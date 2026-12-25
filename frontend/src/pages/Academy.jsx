@@ -1,91 +1,59 @@
-﻿import React from "react";
-import PageHero from "../components/common/PageHero";
-import SectionHeader from "../components/common/SectionHeader";
-import { academyTracks, practiceDrills, quickGuides } from "../data/guides";
+import { useEffect, useState } from "react";
+import { drills, guides } from "../data/academy";
+import { setState, useStore } from "../lib/store";
+import { makeDrill } from "../heroes/drill";
+import { PageHero } from "../heroes/PageHero";
+import { useToast } from "../shell/toast";
+import { Button } from "../ui";
+
+const clock = (seconds) => `${String(Math.floor(seconds / 60)).padStart(2, "0")}:${String(seconds % 60).padStart(2, "0")}`;
+
+function Timer({ drill }) {
+  const toast = useToast();
+  const [end, setEnd] = useState(null);
+  const [left, setLeft] = useState(drill.minutes * 60);
+  useEffect(() => {
+    if (!end) return undefined;
+    // Count to a fixed end time, so a sleeping tab does not run slow.
+    const tick = () => {
+      const seconds = Math.max(0, Math.round((end - Date.now()) / 1000));
+      setLeft(seconds);
+      if (seconds === 0) {
+        setEnd(null);
+        setLeft(drill.minutes * 60);
+        setState((state) => ({ drills: { ...state.drills, [drill.id]: (state.drills[drill.id] || 0) + 1 } }));
+        toast(`${drill.name} done`);
+      }
+    };
+    const timer = setInterval(tick, 500);
+    return () => clearInterval(timer);
+  }, [end, drill, toast]);
+  return (
+    <div className="row">
+      <span className="timer figures" role="timer">{clock(left)}</span>
+      <Button kind={end ? "plain" : "main"} onClick={() => { setEnd(end ? null : Date.now() + left * 1000); }}>{end ? "Pause" : left < drill.minutes * 60 ? "Carry on" : `Start ${drill.minutes} minutes`}</Button>
+      {!end && left < drill.minutes * 60 && <Button kind="quiet" onClick={() => setLeft(drill.minutes * 60)}>Reset</Button>}
+    </div>
+  );
+}
 
 export default function Academy() {
+  const done = useStore((state) => state.drills);
+  const [open, setOpen] = useState(drills[0].id);
+  const drill = drills.find((entry) => entry.id === open);
   return (
-    <div className="space-y-10">
-      <PageHero
-        badge="Rider Development"
-        title="Moto Academy"
-        subtitle="Structured learning tracks, quick guides, and practical drills for every riding level."
-        image="https://picsum.photos/seed/motohub-academy-hero/1500/680"
-      />
-
-      <section>
-        <SectionHeader
-          eyebrow="Tracks"
-          title="Learning Programs"
-          subtitle="Move from basic control to advanced track and expedition competence."
-        />
-        <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-          {academyTracks.map((track) => (
-            <article
-              key={track.id}
-              className="rounded-3xl border border-slate-200/10 bg-slate-900/70 p-5"
-            >
-              <p className="text-xs uppercase tracking-[0.12em] text-cyan-200/75">{track.level}</p>
-              <h3 className="mt-1 text-2xl font-semibold text-white">{track.name}</h3>
-              <p className="mt-2 text-sm text-slate-300">Duration {track.durationHours} hours</p>
-              <div className="mt-3 space-y-1 text-sm text-slate-300">
-                {track.modules.map((module) => (
-                  <p key={`${track.id}-${module}`}>- {module}</p>
-                ))}
-              </div>
-              <div className="mt-4 rounded-2xl border border-slate-200/10 bg-slate-950/45 p-3 text-sm text-slate-300">
-                <p className="text-xs uppercase tracking-[0.1em] text-slate-400">Outcomes</p>
-                {track.outcomes.map((outcome) => (
-                  <p key={`${track.id}-${outcome}`}>- {outcome}</p>
-                ))}
-              </div>
-            </article>
-          ))}
-        </div>
+    <>
+      <PageHero lines={["Riding", "academy"]} lead="Six drills to practise with a timer, and short guides to read before you ride." size="low" make={makeDrill} data={open}>
+        <div className="row"><Button onClick={() => setOpen(drills[(drills.indexOf(drill) + 1) % drills.length].id)}>Next drill</Button><p className="page-hero-note" role="status"><b>{drill.name}</b><br />Seen from above, not to scale.</p></div>
+      </PageHero>
+      <section className="wrap academy">
+        <ul className="ride-list">{drills.map((entry) => <li key={entry.id}><button type="button" aria-current={entry.id === open || undefined} onClick={() => setOpen(entry.id)}><strong>{entry.name}</strong><span className="muted small figures">{entry.level}, {entry.minutes} minutes{done[entry.id] ? `, done ${done[entry.id]} ${done[entry.id] === 1 ? "time" : "times"}` : ""}</span></button></li>)}</ul>
+        <article className="stack drill"><h2>{drill.name}</h2><p className="lead">{drill.why}</p><ol className="steps">{drill.steps.map((step) => <li key={step}>{step}</li>)}</ol><Timer key={drill.id} drill={drill} /></article>
       </section>
-
-      <section className="grid gap-6 xl:grid-cols-2">
-        <article className="rounded-3xl border border-slate-200/10 bg-slate-900/70 p-5">
-          <SectionHeader
-            eyebrow="Quick Reads"
-            title="Field Guides"
-            subtitle="Actionable short reads you can use before your next ride."
-          />
-          <div className="space-y-3">
-            {quickGuides.map((guide) => (
-              <div
-                key={guide.id}
-                className="rounded-2xl border border-slate-200/10 bg-slate-950/50 p-4"
-              >
-                <p className="text-xs uppercase tracking-[0.1em] text-cyan-200/75">{guide.category}</p>
-                <h3 className="mt-1 text-lg font-semibold text-white">{guide.title}</h3>
-                <p className="mt-1 text-sm text-slate-300">{guide.summary}</p>
-                <p className="mt-2 text-xs text-slate-400">{guide.readTime}</p>
-              </div>
-            ))}
-          </div>
-        </article>
-
-        <article className="rounded-3xl border border-slate-200/10 bg-slate-900/70 p-5">
-          <SectionHeader
-            eyebrow="Practice"
-            title="Session Drills"
-            subtitle="Repeat these drills weekly to improve control consistency."
-          />
-          <div className="space-y-3">
-            {practiceDrills.map((drill) => (
-              <div
-                key={drill.id}
-                className="rounded-2xl border border-slate-200/10 bg-slate-950/50 p-4"
-              >
-                <h3 className="text-lg font-semibold text-white">{drill.name}</h3>
-                <p className="text-sm text-slate-300">Focus: {drill.focus}</p>
-                <p className="text-xs text-slate-400">{drill.durationMinutes} min per session</p>
-              </div>
-            ))}
-          </div>
-        </article>
+      <section className="section wrap"><div className="section-head"><h2>Short guides</h2></div>
+        <div className="guides">{guides.map((guide) => <details key={guide.id}><summary><h3>{guide.name}</h3></summary><ul>{guide.points.map((point) => <li key={point}>{point}</li>)}</ul></details>)}</div>
+        <p className="small muted">Practise in an empty, dry area, off public roads, in full gear. These pages do not replace a trained instructor.</p>
       </section>
-    </div>
+    </>
   );
 }

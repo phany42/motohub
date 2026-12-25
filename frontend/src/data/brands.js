@@ -1,0 +1,15 @@
+export const brands = [
+  { slug: "royal-enfield", name: "Royal Enfield", country: "India", founded: 1901, wiki: "Royal Enfield (India)", known: "Long-stroke singles and the 650 twins" },
+  { slug: "yamaha", name: "Yamaha", country: "Japan", founded: 1955, wiki: "Yamaha Motor Company", known: "High-revving 155s with variable valves" },
+  { slug: "honda", name: "Honda", country: "Japan", founded: 1948, wiki: "Honda", known: "The Activa, and engines that just keep going" },
+  { slug: "ktm", name: "KTM", country: "Austria", founded: 1934, wiki: "KTM", known: "Light trellis frames and sharp singles" },
+  { slug: "tvs", name: "TVS", country: "India", founded: 1978, wiki: "TVS Motor Company", known: "The Apache range, raced since the 1980s" },
+  { slug: "hero", name: "Hero", country: "India", founded: 1984, wiki: "Hero MotoCorp", known: "The Splendor and other mileage kings" },
+  { slug: "suzuki", name: "Suzuki", country: "Japan", founded: 1909, wiki: "Suzuki", known: "The Hayabusa and smooth oil-cooled 250s" },
+  { slug: "kawasaki", name: "Kawasaki", country: "Japan", founded: 1896, wiki: "Kawasaki Motors", known: "Ninjas, in green" },
+  { slug: "triumph", name: "Triumph", country: "United Kingdom", founded: 1902, wiki: "Triumph Motorcycles Ltd", known: "Triples, and the 400s built in India" },
+  { slug: "bmw", name: "BMW Motorrad", country: "Germany", founded: 1923, wiki: "BMW Motorrad", known: "Boxer twins and the GS line" },
+  { slug: "ducati", name: "Ducati", country: "Italy", founded: 1926, wiki: "Ducati", known: "Desmodromic valves and red paint" },
+  { slug: "harley-davidson", name: "Harley-Davidson", country: "United States", founded: 1903, wiki: "Harley-Davidson", known: "Big V-twins and low seats" },
+  { slug: "bajaj", name: "Bajaj", country: "India", founded: 1945, wiki: "Bajaj Auto", known: "The Pulsar family and the electric Chetak" },
+].map((brand) => ({ ...brand, logo: `/brands/${brand.slug}.svg` }));

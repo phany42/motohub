@@ -1,0 +1,67 @@
+/* Opening screens. Colours come from the paint field, timings from the motion tokens. */
+.wide-title { text-wrap: initial; }
+.wide-line { display: block; white-space: nowrap; }
+.wide-line > span { animation: open-out var(--story) backwards; animation-delay: calc(var(--i) * 22ms); }
+@keyframes open-out { from { font-stretch: 75%; } }
+.wide-title[data-rev="a"] .wide-line > span { animation: rev-a 640ms ease-in-out; animation-delay: calc(var(--i) * 18ms); }
+.wide-title[data-rev="b"] .wide-line > span { animation: rev-b 640ms ease-in-out; animation-delay: calc(var(--i) * 18ms); }
+/* Two copies, because an animation only restarts when its name changes. */
+@keyframes rev-a { 25% { font-stretch: 78%; } 50% { font-stretch: 122%; } 75% { font-stretch: 98%; } }
+@keyframes rev-b { 25% { font-stretch: 78%; } 50% { font-stretch: 122%; } 75% { font-stretch: 98%; } }
+body:has(.intro:not([data-done])) .wide-line > span { animation-play-state: paused; }
+
+.page-hero { position: relative; overflow: clip; min-height: min(41rem, 78svh); margin-bottom: var(--s6); display: grid; }
+.page-hero:has(+ .live) { margin-bottom: 0; }
+.page-hero[data-size="low"] { min-height: min(35rem, 68svh); }
+.page-hero > * { grid-area: 1 / 1; min-width: 0; }
+.page-hero-scene { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y; }
+.page-hero-words { position: relative; pointer-events: none; padding-block: var(--s7); }
+.page-hero-words > .stack { gap: var(--s5); justify-items: start; width: fit-content; max-width: 100%; }
+.page-hero-words :is(a, button, select, .field) { pointer-events: auto; }
+.page-hero-words .lead { max-width: 34ch; animation: settle var(--smooth); }
+.page-hero-note { max-width: 40ch; font-size: var(--t-small); }
+.page-hero-result { font-size: var(--f-large); font-weight: 800; font-stretch: var(--narrow-type); line-height: 0.9; }
+
+/* The home page: country behind the bike. */
+.hero-back { position: absolute; inset: 0; }
+.hero-hills { position: sticky; top: 0; width: 100%; height: 100vh; height: 100svh; pointer-events: none; }
+.hero[data-flat] .hero-back { display: none; }
+
+/* On tall screens the ground stops at the line under the gears, and the words sit on plain paint. */
+@media (max-width: 54rem), (max-aspect-ratio: 21/20) {
+  .hero-open { position: relative; isolation: isolate; }
+  .hero-open::before { content: ""; position: absolute; z-index: -1; inset: auto calc(-1 * var(--gutter)) 0; height: var(--below); background: var(--paint); }
+}
+
+/* The rev counter on a bike's page. */
+.bay-dial { display: grid; gap: var(--s3); justify-items: start; margin-bottom: auto; width: 100%; }
+.bay-dial canvas { width: min(100%, 21rem, 52svh); aspect-ratio: 1.62; }
+.bay-dial p { min-height: 1.5em; }
+.bay-dial button { touch-action: none; user-select: none; -webkit-user-select: none; }
+
+/* A new paint floods out from the swatch that was pressed. */
+:root[data-flood] { transition: none; }
+:root[data-flood]::view-transition-old(root) { animation: none; }
+:root[data-flood]::view-transition-new(root) { mix-blend-mode: normal; animation: flood var(--fill); }
+@keyframes flood { from { clip-path: circle(0 at var(--flood-x) var(--flood-y)); } to { clip-path: circle(var(--flood-r) at var(--flood-x) var(--flood-y)); } }
+
+/* Compare keeps a clear strip under its words, as deep as the lanes drawn on it. */
+.page-hero[data-size="race"] { min-height: 0; }
+.page-hero[data-size="race"] .page-hero-words { padding-bottom: calc(var(--lanes) * var(--lane) + var(--s7)); }
+.page-hero { --lane: 6rem; }
+
+@media (max-width: 1000px) {
+  .page-hero { --lane: 4.5rem; }
+  .page-hero { min-height: min(44rem, 88svh); }
+  .page-hero[data-size="low"] { min-height: min(34rem, 72svh); }
+  .page-hero-words { padding-block: var(--s6); }
+  .page-hero-words > .stack { gap: var(--s4); }
+}
+.race-row { align-items: end; }
+/* Short laptop screens: the dial moves beside its words, so the buttons below stay in view. */
+@media (max-height: 52rem) and (min-width: 1001px) {
+  .bay-dial { grid-template-columns: 13rem minmax(0, 1fr); align-items: center; gap: var(--s2) var(--s5); }
+  .bay-dial canvas { width: 100%; grid-row: span 2; }
+  .bay-dial p { align-self: end; }
+  .bay-dial button { align-self: start; }
+}

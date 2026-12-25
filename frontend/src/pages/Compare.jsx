@@ -1,378 +1,113 @@
-import React, { useMemo, useState } from "react";
-import { Link } from "react-router-dom";
-import { Plus, RefreshCcw, Trash2, Trophy } from "lucide-react";
-import PageHero from "../components/common/PageHero";
-import SectionHeader from "../components/common/SectionHeader";
-import EmptyState from "../components/common/EmptyState";
-import SmartImage from "../components/common/SmartImage";
-import { allBikes } from "../data/bikes";
-import {
-  clearCompareSlugs,
-  getCompareSlugs,
-  MAX_COMPARE_BIKES,
-  toggleCompareSlug,
-  removeCompareSlug,
-} from "../utils/compareStorage";
-import { formatCurrency } from "../utils/format";
-import { useAlert } from "../context/AlertContext";
+import { useEffect, useMemo, useState } from "react";
+import { Link, useSearchParams } from "react-router-dom";
+import { X } from "lucide-react";
+import { bikes, brands, getBike, getBikes } from "../data/bikes";
+import { costOf } from "../lib/cost";
+import { inr, num, priceRange } from "../lib/format";
+import { COMPARE_LIMIT, setState, toggleCompare, useStore } from "../lib/store";
+import { makeDrag, PLAY, quarterMile, RIDER_KG } from "../heroes/drag";
+import { PageHero } from "../heroes/PageHero";
+import { play } from "../lib/sounds";
+import { BikePhoto, PageHead } from "../shell/bikes";
+import { Button, Empty, Field } from "../ui";
 
-const tableRows = [
-  ["Price", (bike) => formatCurrency(bike.priceInr)],
-  ["Engine", (bike) => `${bike.engineCc} cc`],
-  ["Power", (bike) => `${bike.horsepower} hp`],
-  ["Torque", (bike) => `${bike.torqueNm} Nm`],
-  ["Mileage", (bike) => `${bike.mileageKmpl} kmpl`],
-  ["Top speed", (bike) => `${bike.topSpeedKph} km/h`],
-  ["Weight", (bike) => `${bike.kerbWeightKg} kg`],
-  ["Seat height", (bike) => `${bike.seatHeightMm} mm`],
-  ["Transmission", (bike) => bike.transmission],
-  ["Cooling", (bike) => bike.cooling],
+const show = (suffix) => (value) => `${num(value)}${suffix}`;
+// "up" means more is better, "down" means less is better. Rows without a side have no winner.
+const ROWS = [
+  ["Price from", (b) => b.priceLow, inr, "down"],
+  ["On-road, about", (b, c) => c.onRoad, inr, "down"],
+  ["Loan per month", (b, c) => c.monthly, inr, "down"],
+  ["Energy per km", (b, c) => c.perKm, (v) => `₹${v.toFixed(2)}`, "down"],
+  ["Engine", (b) => b.cc, show(" cc")],
+  ["Power", (b) => b.hp, show(" hp"), "up"],
+  ["Torque", (b) => b.nm, show(" Nm"), "up"],
+  ["Weight", (b) => b.weight, show(" kg"), "down"],
+  ["Power per tonne", (b) => b.hp && b.weight && Math.round((b.hp / b.weight) * 1000), show(" hp"), "up"],
+  ["Mileage", (b) => b.kmpl, show(" km/l"), "up"],
+  ["Full tank or charge", (b) => b.fullTankKm, show(" km"), "up"],
+  ["Top speed", (b) => b.topSpeed, show(" km/h"), "up"],
+  ["Seat height", (b) => b.seat, show(" mm")],
+  ["Ground clearance", (b) => b.clearance, show(" mm"), "up"],
+  ["Gearbox", (b) => b.gearbox, String],
+  ["Brakes", (b) => b.brakes, String],
+  ["Front suspension", (b) => b.frontSuspension, String],
 ];
 
-function averageScore(parts) {
-  if (!parts.length) {
-    return 0;
-  }
-  return parts.reduce((sum, value) => sum + value, 0) / parts.length;
+function AddBike({ taken }) {
+  return (
+    <Field label="Add a bike" value="" onChange={(event) => event.target.value && toggleCompare(event.target.value)}>
+      <option value="">Choose one</option>
+      {brands.map((brand) => <optgroup key={brand.slug} label={brand.name}>{bikes.filter((bike) => bike.brand === brand.slug && !taken.includes(bike.slug)).map((bike) => <option key={bike.slug} value={bike.slug}>{bike.name}</option>)}</optgroup>)}
+    </Field>
+  );
 }
 
-function normalizeHigher(value, min, max) {
-  if (max === min) {
-    return 70;
-  }
-  const ratio = (value - min) / (max - min);
-  return 40 + ratio * 60;
-}
-
-function normalizeLower(value, min, max) {
-  if (max === min) {
-    return 70;
-  }
-  const ratio = (max - value) / (max - min);
-  return 40 + ratio * 60;
+function Race({ list, children }) {
+  const [go, setGo] = useState(0);
+  const racers = list.filter((bike) => bike.hp && bike.weight);
+  const slugs = racers.map((bike) => bike.slug).join();
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const lanes = useMemo(() => racers.map((bike) => ({ bike, race: quarterMile(bike), color: bike.colors[0]?.hex[0] })), [slugs]);
+  useEffect(() => { setGo(0); }, [slugs]);
+  const data = useMemo(() => ({ lanes, go }), [lanes, go]);
+  const order = [...lanes].sort((a, b) => a.race.seconds - b.race.seconds);
+  return (
+    <PageHero lines={["Compare"]} lead="Up to three bikes side by side. The best figure in each row is marked, where more or less is clearly better." make={makeDrag} data={data} size="race" style={{ "--lanes": lanes.length }}>
+      <div className="row race-row">{children}{lanes.length > 0 && <Button kind="main" onClick={() => { play("rev"); setGo(go + 1); }}>{go ? "Race again" : "Race them"}</Button>}</div>
+      {lanes.length > 0 && <p className="page-hero-note">A quarter mile, estimated from claimed power and weight with a {RIDER_KG} kg rider. Shown {PLAY} times faster than life.</p>}
+      <p className="hidden-text" role="status">{go > 0 && order.map(({ bike, race }) => `${bike.name}, ${race.seconds.toFixed(1)} seconds`).join(". ")}</p>
+    </PageHero>
+  );
 }
 
 export default function Compare() {
-  const [search, setSearch] = useState("");
-  const [compareSlugs, setCompareSlugs] = useState(() => getCompareSlugs());
-  const { showAlert } = useAlert();
+  const [params, setParams] = useSearchParams();
+  const slugs = useStore((state) => state.compare);
+  const settings = useStore((state) => state.cost);
 
-  const selectedBikes = useMemo(
-    () => compareSlugs.map((slug) => allBikes.find((bike) => bike.slug === slug)).filter(Boolean),
-    [compareSlugs]
-  );
+  // A shared link carries its bikes. After that the address follows the list.
+  useEffect(() => {
+    const shared = (params.get("bikes") || "").split(",").filter(getBike);
+    if (shared.length) setState({ compare: shared });
+    // Only on arrival.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  useEffect(() => { setParams(slugs.length ? { bikes: slugs.join(",") } : {}, { replace: true }); }, [slugs, setParams]);
 
-  const searchable = useMemo(() => {
-    const normalized = search.trim().toLowerCase();
-    return allBikes
-      .filter((bike) => !compareSlugs.includes(bike.slug))
-      .filter((bike) => {
-        if (!normalized) {
-          return true;
-        }
-        return `${bike.name} ${bike.brand} ${bike.segmentName}`
-          .toLowerCase()
-          .includes(normalized);
-      })
-      .slice(0, 14);
-  }, [compareSlugs, search]);
-
-  const scoreBySlug = useMemo(() => {
-    if (!selectedBikes.length) {
-      return {};
-    }
-
-    const range = {
-      price: selectedBikes.map((bike) => bike.priceInr),
-      mileage: selectedBikes.map((bike) => bike.mileageKmpl),
-      power: selectedBikes.map((bike) => bike.horsepower),
-      torque: selectedBikes.map((bike) => bike.torqueNm),
-      topSpeed: selectedBikes.map((bike) => bike.topSpeedKph),
-      weight: selectedBikes.map((bike) => bike.kerbWeightKg),
-      seatHeight: selectedBikes.map((bike) => bike.seatHeightMm),
-      tank: selectedBikes.map((bike) => bike.fuelTankL),
-      rating: selectedBikes.map((bike) => bike.rating),
-      inventory: selectedBikes.map((bike) => bike.inventory),
-    };
-
-    const bounds = Object.fromEntries(
-      Object.entries(range).map(([key, values]) => [key, [Math.min(...values), Math.max(...values)]])
-    );
-
-    const bySlug = {};
-    for (const bike of selectedBikes) {
-      const valueScore = averageScore([
-        normalizeLower(bike.priceInr, ...bounds.price),
-        normalizeHigher(bike.mileageKmpl, ...bounds.mileage),
-        normalizeHigher(bike.rating, ...bounds.rating),
-        normalizeHigher(bike.inventory, ...bounds.inventory),
-      ]);
-
-      const performanceScore = averageScore([
-        normalizeHigher(bike.horsepower, ...bounds.power),
-        normalizeHigher(bike.torqueNm, ...bounds.torque),
-        normalizeHigher(bike.topSpeedKph, ...bounds.topSpeed),
-      ]);
-
-      const comfortScore = averageScore([
-        normalizeLower(bike.kerbWeightKg, ...bounds.weight),
-        normalizeLower(Math.abs(bike.seatHeightMm - 805), 0, Math.max(1, ...selectedBikes.map((item) => Math.abs(item.seatHeightMm - 805)))),
-        normalizeHigher(bike.fuelTankL, ...bounds.tank),
-      ]);
-
-      const ownershipScore = averageScore([
-        normalizeLower(bike.priceInr, ...bounds.price),
-        normalizeHigher(bike.mileageKmpl, ...bounds.mileage),
-        normalizeLower(bike.kerbWeightKg, ...bounds.weight),
-      ]);
-
-      const overall = valueScore * 0.28 + performanceScore * 0.3 + comfortScore * 0.22 + ownershipScore * 0.2;
-
-      bySlug[bike.slug] = {
-        valueScore: Math.round(valueScore),
-        performanceScore: Math.round(performanceScore),
-        comfortScore: Math.round(comfortScore),
-        ownershipScore: Math.round(ownershipScore),
-        overallScore: Math.round(overall),
-      };
-    }
-
-    return bySlug;
-  }, [selectedBikes]);
-
-  const bestOverallSlug = useMemo(() => {
-    return selectedBikes
-      .slice()
-      .sort((left, right) => (scoreBySlug[right.slug]?.overallScore || 0) - (scoreBySlug[left.slug]?.overallScore || 0))[0]
-      ?.slug;
-  }, [scoreBySlug, selectedBikes]);
-
-  const matrixTemplate = `minmax(170px, 220px) repeat(${Math.max(selectedBikes.length, 1)}, minmax(220px, 1fr))`;
-  const matrixMinWidth = 220 + Math.max(selectedBikes.length, 1) * 240;
-
-  const handleToggle = (slug) => {
-    const result = toggleCompareSlug(slug, MAX_COMPARE_BIKES);
-    setCompareSlugs(result.slugs);
-
-    if (result.status === "added") {
-      showAlert("Bike added to compare", "success");
-      return;
-    }
-
-    if (result.status === "removed") {
-      showAlert("Bike removed from compare", "info");
-      return;
-    }
-
-    showAlert(`Compare list limit is ${MAX_COMPARE_BIKES}`, "error");
-  };
-
-  const clearAll = () => {
-    setCompareSlugs(clearCompareSlugs());
-    showAlert("Compare list cleared", "info");
-  };
-
+  const list = getBikes(slugs);
+  const costs = list.map((bike) => costOf(bike, settings));
   return (
-    <div className="space-y-10">
-      <PageHero
-        compact
-        badge="Comparison Center"
-        title="Multi Bike Compare"
-        subtitle={`Add up to ${MAX_COMPARE_BIKES} bikes and benchmark specs with weighted value, performance, comfort, and ownership scoring.`}
-        image="https://picsum.photos/seed/motohub-compare-hero/1500/680"
-      >
-        <div className="flex flex-wrap items-center gap-3 text-sm">
-          <span className="rounded-full border border-cyan-300/35 bg-cyan-400/10 px-3 py-1 text-cyan-100">
-            {selectedBikes.length} bikes selected
-          </span>
-          <button
-            type="button"
-            onClick={clearAll}
-            className="inline-flex items-center gap-1 rounded-full border border-slate-200/20 px-3 py-1 text-slate-100"
-          >
-            <RefreshCcw className="h-3.5 w-3.5" />
-            Clear all
-          </button>
-        </div>
-      </PageHero>
-
-      <section className="grid gap-6 xl:grid-cols-[340px_1fr]">
-        <aside className="rounded-3xl border border-slate-200/10 bg-slate-900/65 p-4">
-          <SectionHeader
-            eyebrow="Selector"
-            title="Add Bikes"
-            subtitle="Use search to add models to your compare matrix."
-          />
-
-          <input
-            value={search}
-            onChange={(event) => setSearch(event.target.value)}
-            placeholder="Search bike to compare"
-            className="w-full rounded-xl border border-slate-200/15 bg-slate-950/60 px-4 py-3 text-sm text-slate-100 outline-none placeholder:text-slate-500"
-          />
-
-          <div className="mt-4 max-h-[620px] space-y-2 overflow-y-auto pr-1 scrollbar-thin">
-            {searchable.map((bike) => (
-              <button
-                key={bike.slug}
-                type="button"
-                onClick={() => handleToggle(bike.slug)}
-                className="flex w-full items-center gap-3 rounded-2xl border border-slate-200/10 bg-slate-950/45 p-2 text-left hover:bg-slate-900"
-              >
-                <SmartImage
-                  src={bike.image}
-                  alt={bike.name}
-                  wrapperClassName="h-16 w-20 rounded-lg overflow-hidden bg-slate-900/70"
-                  className="h-16 w-20 object-contain p-1"
-                />
-                <div className="min-w-0 flex-1">
-                  <p className="truncate text-sm font-semibold text-white">{bike.name}</p>
-                  <p className="truncate text-xs text-slate-400">{bike.brand}</p>
-                </div>
-                <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-cyan-300/35 bg-cyan-400/10 text-cyan-200">
-                  <Plus className="h-4 w-4" />
-                </span>
-              </button>
-            ))}
+    <>
+      {list.length ? (
+        <Race list={list}>{list.length < COMPARE_LIMIT && <div className="compare-add"><AddBike taken={slugs} /></div>}</Race>
+      ) : (
+        <PageHead title="Compare">Up to three bikes side by side. The best figure in each row is marked, where more or less is clearly better.</PageHead>
+      )}
+      <div className="wrap page-end">
+        {!list.length ? (
+          <Empty title="Nothing to compare yet" action={<div className="compare-add"><AddBike taken={slugs} /></div>}>Choose a bike here, or tap the scales on any bike card.</Empty>
+        ) : (
+          <div className="compare-scroll" tabIndex={0} role="region" aria-label="Comparison table">
+            <table className="compare" style={{ "--n": list.length }}>
+              <thead><tr><td />{list.map((bike) => (
+                <th key={bike.slug} scope="col">
+                  <Button kind="quiet" icon={X} label={`Remove ${bike.name}`} onClick={() => toggleCompare(bike.slug)} />
+                  <Link to={bike.path}><BikePhoto bike={bike} /><span className="muted small">{bike.brandName}</span><h2>{bike.name}</h2></Link>
+                  <span className="small muted figures">{priceRange(bike)}</span>
+                </th>
+              ))}</tr></thead>
+              <tbody>{ROWS.map(([name, read, format, side]) => {
+                const values = list.map((bike, index) => read(bike, costs[index]) ?? null);
+                const numbers = values.filter((value) => value !== null);
+                const top = side && numbers.length > 1 && new Set(numbers).size > 1 ? Math[side === "up" ? "max" : "min"](...numbers) : null;
+                if (!numbers.length) return null;
+                return <tr key={name}><th scope="row">{name}</th>{values.map((value, index) => <td key={list[index].slug} data-best={top !== null && value === top ? "" : undefined}>{value === null || value === false ? <span className="muted">Not published</span> : <>{format(value)}{top !== null && value === top && <span className="hidden-text"> (best)</span>}</>}</td>)}</tr>;
+              })}</tbody>
+            </table>
           </div>
-        </aside>
-
-        <div className="space-y-5">
-          {selectedBikes.length === 0 ? (
-            <EmptyState
-              title="No bikes selected"
-              description="Add bikes from the selector panel to generate the compare matrix."
-              action={
-                <Link to="/browse" className="rounded-xl border border-slate-200/20 px-4 py-2 text-sm text-slate-100">
-                  Browse catalog
-                </Link>
-              }
-            />
-          ) : (
-            <div className="space-y-4">
-              <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
-                {selectedBikes.map((bike) => {
-                  const score = scoreBySlug[bike.slug] || {};
-                  const isTop = bike.slug === bestOverallSlug;
-                  return (
-                    <article
-                      key={`score-${bike.slug}`}
-                      className={`rounded-2xl border p-4 ${
-                        isTop
-                          ? "border-amber-300/45 bg-amber-400/10"
-                          : "border-slate-200/10 bg-slate-900/60"
-                      }`}
-                    >
-                      <div className="flex items-start justify-between gap-2">
-                        <div>
-                          <p className="text-sm font-semibold text-white">{bike.name}</p>
-                          <p className="text-xs text-slate-300">{bike.brand}</p>
-                        </div>
-                        {isTop ? (
-                          <span className="inline-flex items-center gap-1 rounded-full border border-amber-300/45 bg-amber-400/12 px-2 py-1 text-[10px] uppercase tracking-[0.08em] text-amber-100">
-                            <Trophy className="h-3.5 w-3.5" />
-                            Top
-                          </span>
-                        ) : null}
-                      </div>
-                      <div className="mt-3 grid grid-cols-2 gap-2 text-xs">
-                        <div className="rounded-lg border border-slate-200/10 bg-slate-950/45 px-2 py-2">
-                          <p className="text-slate-400">Value</p>
-                          <p className="font-semibold text-cyan-100">{score.valueScore || 0}</p>
-                        </div>
-                        <div className="rounded-lg border border-slate-200/10 bg-slate-950/45 px-2 py-2">
-                          <p className="text-slate-400">Performance</p>
-                          <p className="font-semibold text-cyan-100">{score.performanceScore || 0}</p>
-                        </div>
-                        <div className="rounded-lg border border-slate-200/10 bg-slate-950/45 px-2 py-2">
-                          <p className="text-slate-400">Comfort</p>
-                          <p className="font-semibold text-cyan-100">{score.comfortScore || 0}</p>
-                        </div>
-                        <div className="rounded-lg border border-slate-200/10 bg-slate-950/45 px-2 py-2">
-                          <p className="text-slate-400">Ownership</p>
-                          <p className="font-semibold text-cyan-100">{score.ownershipScore || 0}</p>
-                        </div>
-                      </div>
-                      <div className="mt-3 rounded-lg border border-orange-300/35 bg-orange-400/10 px-3 py-2">
-                        <p className="text-[10px] uppercase tracking-[0.08em] text-orange-100/80">Overall score</p>
-                        <p className="text-lg font-bold text-orange-100">{score.overallScore || 0}/100</p>
-                      </div>
-                    </article>
-                  );
-                })}
-              </div>
-
-              <div className="overflow-x-auto rounded-3xl border border-slate-200/10 bg-slate-900/65">
-                <div
-                  className="grid"
-                  style={{
-                    gridTemplateColumns: matrixTemplate,
-                    minWidth: `${matrixMinWidth}px`,
-                  }}
-                >
-                  <div className="px-4 py-4 text-xs font-semibold uppercase tracking-[0.14em] text-slate-400 bg-slate-950/55">
-                    Specification
-                  </div>
-                  {selectedBikes.map((bike) => (
-                    <div
-                      key={`head-${bike.slug}`}
-                      className="border-l border-slate-200/10 bg-slate-950/55 px-3 py-3"
-                    >
-                      <SmartImage
-                        src={bike.image}
-                        alt={bike.name}
-                        wrapperClassName="h-32 w-full rounded-xl overflow-hidden bg-slate-900/70"
-                        className="h-32 w-full object-contain p-2"
-                      />
-                      <p className="mt-2 text-lg font-semibold text-white">{bike.name}</p>
-                      <p className="text-sm text-slate-300">{bike.brand}</p>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setCompareSlugs(removeCompareSlug(bike.slug));
-                          showAlert(`${bike.name} removed`, "info");
-                        }}
-                        className="bike-tap mt-2 inline-flex items-center gap-1 rounded-lg border border-rose-300/35 bg-rose-400/10 px-2.5 py-1 text-xs text-rose-100"
-                      >
-                        <Trash2 className="h-3.5 w-3.5" />
-                        Remove
-                      </button>
-                    </div>
-                  ))}
-
-                  <div className="border-t border-slate-200/10 bg-slate-950/42 px-4 py-3 text-sm font-semibold text-slate-200">
-                    Overall score
-                  </div>
-                  {selectedBikes.map((bike) => (
-                    <div
-                      key={`overall-${bike.slug}`}
-                      className="border-l border-t border-slate-200/10 px-4 py-3 text-sm font-semibold text-orange-100"
-                    >
-                      {(scoreBySlug[bike.slug]?.overallScore || 0)}/100
-                    </div>
-                  ))}
-
-                  {tableRows.map(([label, fn]) => (
-                    <React.Fragment key={label}>
-                      <div className="border-t border-slate-200/10 bg-slate-950/42 px-4 py-3 text-sm font-semibold text-slate-200">
-                        {label}
-                      </div>
-                      {selectedBikes.map((bike) => (
-                        <div
-                          key={`${label}-${bike.slug}`}
-                          className="border-l border-t border-slate-200/10 px-4 py-3 text-sm text-slate-300"
-                        >
-                          {fn(bike)}
-                        </div>
-                      ))}
-                    </React.Fragment>
-                  ))}
-                </div>
-              </div>
-            </div>
-          )}
-        </div>
-      </section>
-    </div>
+        )}
+        {list.length > 0 && <p className="small muted">On-road, loan and energy figures use the settings on each bike’s cost section, and are estimates.</p>}
+      </div>
+    </>
   );
 }
